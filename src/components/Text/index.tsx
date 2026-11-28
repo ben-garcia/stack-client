@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { TextProps } from './types';
 import './styles.scss';
 
-const Text: React.FC<TextProps> = ({
+const Text: FC<TextProps> = ({
   ariaLabel = undefined,
   children,
   className = '',
@@ -28,30 +28,25 @@ const Text: React.FC<TextProps> = ({
     classesToAdd += ` text--${textPosition}`;
   }
 
-  // p tag is rendered by default
-  let elementToRender;
+  let ElementToRender: TextProps['tag'];
 
   if (tag === 'span') {
-    elementToRender = (
-      <span aria-label={ariaLabel} id={modalId} className={classesToAdd}>
-        {children}
-      </span>
-    );
+    ElementToRender = 'span';
   } else if (tag === 'div') {
-    elementToRender = (
-      <div aria-label={ariaLabel} id={modalId} className={classesToAdd}>
-        {children}
-      </div>
-    );
+    ElementToRender = 'div';
   } else {
-    elementToRender = (
-      <p aria-label={ariaLabel} id={modalId} className={classesToAdd}>
-        {children}
-      </p>
-    );
+    ElementToRender = 'p';
   }
 
-  return elementToRender;
+  return (
+    <ElementToRender
+      aria-label={ariaLabel}
+      id={modalId}
+      className={classesToAdd}
+    >
+      {children}
+    </ElementToRender>
+  );
 };
 
 export default Text;
