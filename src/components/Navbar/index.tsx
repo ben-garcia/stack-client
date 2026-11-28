@@ -9,6 +9,7 @@ import './styles.scss';
  * @see NavbarItem
  */
 const Navbar: NavbarComponent = ({
+  ariaLabel = undefined,
   className = '',
   direction = 'row',
   children,
@@ -20,8 +21,11 @@ const Navbar: NavbarComponent = ({
   }
 
   return (
-    <nav className={`navigation navigation--${directionToRender} ${className}`}>
-      <ul className="navigation__inner">{children}</ul>
+    <nav
+      aria-label={ariaLabel}
+      className={`navigation navigation--${directionToRender} ${className}`}
+    >
+      <ul className="navigation__items">{children}</ul>
     </nav>
   );
 };

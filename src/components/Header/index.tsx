@@ -76,7 +76,7 @@ const Header: React.FC<HeaderProps & { modalId?: string }> = ({
       headingClassNamesToAdd += ' header__heading--xxl';
       headingToRender = (
         <h1
-          id={`modal-${modalId}__label`}
+          id={modalId ? `modal-${modalId}__label` : undefined}
           className={`header__heading ${headingClassNamesToAdd}`}
         >
           {heading}

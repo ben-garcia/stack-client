@@ -1,17 +1,32 @@
+@import '../../sass/variables';
+@import '../../sass/mixins';
+
 .navigation {
-  &__inner {
+  &--column {
+    flex-direction: column;
+  }
+
+  &--row {
+    flex-direction: row;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-right: 2rem;
+
+    @include media-query($breakpoint-sm) {
+      padding-right: 0.2rem;
+      margin-right: 0;
+    }
+
+  }
+
+  &__items {
     list-style: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: #fff;
   }
-}
-
-.navigation--row {
-  flex-direction: row;
-}
-
-.navigation--column {
-  flex-direction: column;
 }

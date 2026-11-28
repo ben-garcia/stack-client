@@ -8,8 +8,9 @@ const Text: React.FC<TextProps> = ({
   children,
   className = '',
   modalId = undefined,
-  tag = 'p',
   size = 'md',
+  tag = 'p',
+  textPosition = undefined,
 }) => {
   let classesToAdd: string = 'text';
 
@@ -17,10 +18,14 @@ const Text: React.FC<TextProps> = ({
     classesToAdd += ` ${className}`;
   }
 
-  if (size !== 'md') {
-    classesToAdd += ` text--${size}`;
-  } else {
+  if (size === 'md') {
     classesToAdd += ' text--md';
+  } else {
+    classesToAdd += ` text--${size}`;
+  }
+
+  if (textPosition !== undefined) {
+    classesToAdd += ` text--${textPosition}`;
   }
 
   // p tag is rendered by default

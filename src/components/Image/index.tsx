@@ -10,7 +10,13 @@ const Image: React.FC<ImageProps> = ({
   className = '',
 }) => {
   return (
-    <img src={src} alt={alt} className={`image image--${size} ${className}`} />
+    <img
+      src={src}
+      alt={alt}
+      className={`image image--${size}${
+        className.trim() !== '' ? className : ''
+      }`}
+    />
   );
 };
 
