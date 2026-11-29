@@ -158,27 +158,28 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
       >
         Invite people who are part of your team.
       </Text>
+
       <Form onSubmit={handleSubmit}>
-        <Form.Group className="invite-people-form__group">
+        <Form.Group>
           {usernames.map(
             (u: Username, index: number) =>
               u.visible && (
                 <div
                   key={`${u.key}--${u.id}`}
-                  className="invite-people-form__inner"
+                  className="invite-people-form__group"
                 >
                   <Form.Input
                     inputId={`username-${u.id}`}
                     label="Username"
                     onChange={handleChange}
-                    ref={el => {
+                    ref={(el: HTMLInputElement) => {
                       inputRefs.current[index] = el;
                     }}
                     type="text"
                     value={values[`username-${u.id}`]}
                   />
+
                   <Button
-                    type="button"
                     color="transparent"
                     onClick={hideInput}
                     className="invite-people-form__delete-button"
@@ -194,8 +195,8 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
               )
           )}
         </Form.Group>
+
         <Button
-          type="button"
           color="transparent"
           onClick={() => {
             setUsernames([
@@ -222,9 +223,11 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
             Add another
           </Text>
         </Button>
+
         <Text className="invite-people-form__message">
           New members will automatically join public channels.
         </Text>
+
         <Button type="submit">
           {isSubmitting ? (
             <Icon color="white" isLoading size="sm" type="spinner" />

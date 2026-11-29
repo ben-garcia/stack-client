@@ -75,7 +75,7 @@ const ViewWrapper: FC<ViewWrapperProps> = ({ className = '' }) => {
             {!workspaces.isLoading && workspaces.list.length === 0 && (
               <header className="center-items">
                 <h1 className="visually-hidden">Workspace Home</h1>
-                <Text tag="p">You don&apos;t have any workspaces yet!</Text>
+                <Text tag="p">{`You don't have any workspaces yet!`}</Text>
               </header>
             )}
 

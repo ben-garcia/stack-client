@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 import { PlaceholderProps } from './types';
 import './styles.scss';
@@ -14,7 +14,7 @@ const Placeholder: React.FC<PlaceholderProps> = ({
   const classesToAdd = ['placeholder', className.trim()]
     .filter(Boolean)
     .join(' ');
-  let jsxToRender: React.ReactNode;
+  let jsxToRender: ReactNode;
   const styles = { height: '', width: '' };
 
   if (height.trim() !== '') styles.height = height;

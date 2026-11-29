@@ -1,12 +1,9 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import './styles.scss';
 import { NavbarItemProps } from './types';
 
-const NavbarItem: React.FC<NavbarItemProps> = ({
-  asActions = false,
-  children,
-}) => {
+const NavbarItem: FC<NavbarItemProps> = ({ asActions = false, children }) => {
   return (
     <li className="navigation__item">
       {asActions ? (

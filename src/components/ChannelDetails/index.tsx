@@ -34,11 +34,9 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
   const [membersDropdownIsOpen, setMembersDropdownIsOpen] = useState<
     boolean | undefined
   >(channelDetails.withMembers);
-  let classesToAdd: string = 'channel-details';
-
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = ['channel-details', className?.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   useEffect(() => {
     let viewWrapper: HTMLElement | null;
@@ -73,22 +71,20 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
 
   return (
     <section aria-label="Channel Details" className={classesToAdd}>
-      <div className="channel-details__inner">
-        <div className="channel-details__inside">
+      <div className="channel-details__header">
+        <header className="channel-details__heading">
           <h2 className="channel-details__text">Details</h2>
 
           <Text className="channel-details__channel-name" tag="span" size="xm">
             {`# ${currentChannel.name}`}
           </Text>
-        </div>
+        </header>
 
         <Button
           ariaLabel="Close channel details"
-          className="channel-details__close-button"
           color="transparent"
           onClick={() => dispatch(closeChannelDetails())}
           ref={closeButtonRef}
-          type="button"
         >
           <Icon
             className="channel-details__close-icon"
@@ -98,13 +94,12 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
         </Button>
       </div>
 
-      <div className="channel-details__container">
-        <div className="channel-details__inner-two">
+      <div className="channel-details__content">
+        <div className="channel-details__inner">
           <Button
-            className="channel-details__add-people-button"
+            className="channel-details__add-people-cta"
             color="transparent"
             onClick={() => dispatch(openAddPeopleModal())}
-            type="button"
             title={`Add people to #${currentChannel.name}`}
             ariaLabel={`Add people to #${currentChannel.name}`}
           >
@@ -133,7 +128,6 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
               }
               setAboutDropdownIsOpen(!aboutDropdownIsOpen);
             }}
-            type="button"
           >
             <Text size="sm" tag="span">
               About
@@ -190,7 +184,6 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
                   className="channel-details__edit-button"
                   color="transparent"
                   onClick={() => dispatch(openEditChannelTopicModal())}
-                  type="button"
                 >
                   <Text size="sm" tag="span">
                     (edit)
@@ -229,7 +222,6 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
                 className="channel-details__edit-button"
                 color="transparent"
                 onClick={() => dispatch(openEditChannelDescriptionModal())}
-                type="button"
               >
                 <Text size="sm" tag="span">
                   (edit)
@@ -237,7 +229,7 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
               </Button>
             </div>
 
-            <Text className="channel-details__created" size="sm" tag="p">
+            <Text className="channel-details__date-created" size="sm" tag="p">
               {`Created ${printFormattedDate(
                 currentChannel.createdAt as string
               )}`}
@@ -258,13 +250,12 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
               }
               setMembersDropdownIsOpen(!membersDropdownIsOpen);
             }}
-            type="button"
           >
             <Text size="sm" tag="span">
               Members
             </Text>
 
-            <div className="channel-details__inner-three">
+            <div className="channel-details__members-info">
               <Text
                 ariaLabel={`${members.length}${
                   members.length === 1 ? ' member' : ' members'

@@ -29,30 +29,20 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    let classesToAdd: string = 'button';
-
-    // color prop should either be 'primary' | 'transparent'
-    if (color === 'transparent') {
-      classesToAdd += ' button--transparent';
-    } else {
-      classesToAdd += ' button--primary';
-    }
+    const classesToAdd = [
+      'button',
+      `button--${color}`,
+      disabled ? 'button--disabled' : '',
+      className?.trim(),
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     // make sure onClick prop is a function
     if (onClick && typeof onClick !== 'function') {
       throw new TypeError(
         `onClick prop must be a function. You passed in a ${typeof onClick}`
       );
-    }
-
-    // className to add
-    if (className.trim() !== '') {
-      classesToAdd += ` ${className}`;
-    }
-
-    // determine if the button should be disabled
-    if (disabled) {
-      classesToAdd += ' button--disabled';
     }
 
     // props to pass along

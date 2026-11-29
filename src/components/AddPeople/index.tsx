@@ -1,4 +1,4 @@
-import React, { useEffect, useState, FormEvent } from 'react';
+import React, { FC, useEffect, useState, FormEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, Form, Icon, Text } from 'components';
@@ -12,7 +12,7 @@ import { Teammate } from 'store/teammates/types';
 import { AddPeopleProps } from './types';
 import './styles.scss';
 
-const AddPeople: React.FC<AddPeopleProps> = ({ modalId = undefined }) => {
+const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
   const dispatch = useDispatch();
   const {
     currentChannelId,
@@ -92,6 +92,7 @@ const AddPeople: React.FC<AddPeopleProps> = ({ modalId = undefined }) => {
           {channelName}
         </Text>
       </Text>
+
       <div className="form__inner">
         {membersToAdd.map((t, i) => {
           const active = usernames.includes(t.username);
@@ -126,10 +127,10 @@ const AddPeople: React.FC<AddPeopleProps> = ({ modalId = undefined }) => {
         })}
       </div>
 
-      <Text className="form__message" size="xm">
+      <Text className="form__message" size="sm">
         To add a teammate, who is not on Stack, you will need to
         <Button
-          className="form__open-invite-button"
+          className="form__invite-people-cta"
           type="button"
           color="transparent"
           onClick={() => {

@@ -3,7 +3,7 @@
 .channel-details {
   z-index: 1000;
 
-  &__inner {
+  &__header {
     align-items: center;
     border-bottom: $border-line;
     border-left: $border-line;
@@ -13,21 +13,21 @@
     padding: 0 1rem;
   }
 
-  &__inside,
-  &__container {
+  &__heading,
+  &__content {
     display: flex;
     flex-direction: column;
     padding-left: 0.4rem;
   }
 
-  &__container {
+  &__content {
     border-left: $border-line;
     height: calc(100vh - 4rem);
     overflow: hidden scroll;
     scrollbar-width: none;
   }
 
-  &__inner-two {
+  &__inner {
     align-items: center;
     border-bottom: $border-line;
     display: flex;
@@ -36,7 +36,7 @@
     margin-bottom: 0.3rem;
   }
 
-  &__inner-three {
+  &__members-info {
     align-items: center;
     display: flex;
     justify-content: center;
@@ -53,20 +53,11 @@
     opacity: 0.7;
   }
 
-  &__close-button {
-    align-self: center;
-    height: 30px;
-
-    &:hover {
-      background-color: rgba($color-dark-grey, 0.1);
-    }
-  }
-
   &__close-icon {
     font-size: 0.8rem !important;
   }
 
-  &__add-people-button {
+  &__add-people-cta {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -111,12 +102,12 @@
 
   &__topic,
   &__description,
-  &__created {
+  &__date-created {
     padding-left: 0.5rem;
   }
 
   &__description,
-  &__created {
+  &__date-created {
     margin-top: 1.5rem;
   }
 

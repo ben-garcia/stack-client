@@ -3,12 +3,7 @@
 .create-channel {
   color: rgba($color-dark-grey, 1);
 
-  &__sub-header {
-    font-size: 0.9rem;
-  }
-
   &__message {
-    max-width: 430px;
     align-self: flex-start;
 
     &:nth-child(3) {

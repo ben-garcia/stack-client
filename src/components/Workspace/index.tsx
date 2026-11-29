@@ -22,29 +22,26 @@ const Workspace: React.FC<WorkspaceProps> = ({ className = '' }) => {
     boolean
   >(false);
   const [logoutModalIsOpen, setLogoutModalIsOpen] = useState<boolean>(false);
-  let classesToAdd: string = 'workspace';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'workspace']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <section className={classesToAdd}>
+    <section aria-label="Curent workspace" className={classesToAdd}>
       <Button
         ariaLabel={`Current Workspace: ${workspaceName}. ${username}. Click to open logout modal.`}
         ariaExpanded={logoutModalIsOpen}
-        className="workspace__inner"
+        className="workspace__logout-trigger"
         color="transparent"
         onClick={() => setLogoutModalIsOpen(!logoutModalIsOpen)}
-        type="button"
       >
-        <div className="workspace__inner-two">
+        <div className="workspace__inner">
           <Text tag="span" size="md" className="workspace__name">
             {workspaceName || 'No workspace yet'}
           </Text>
 
           <Icon
-            className="workspace__chevron-down-icon"
+            className="workspace__icon-chevron-down"
             color="white"
             size="xm"
             type="chevron-down"
@@ -56,7 +53,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ className = '' }) => {
             type="circle"
             size="xm"
             color="green"
-            className="workspace__circle-icon"
+            className="workspace__icon-circle"
           />
 
           <Text tag="span" className="workspace__username">

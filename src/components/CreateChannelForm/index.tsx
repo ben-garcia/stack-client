@@ -201,13 +201,11 @@ const CreateChannelForm: FC<CreateChannelFormProps> = ({
 
   return (
     <div className="create-channel">
-      <Text
-        modalId={`modal-${modalId}__description`}
-        className="create-channel__sub-header"
-      >
+      <Text modalId={`modal-${modalId}__description`}>
         Channels are where your team communicates. They’re best when organized
         around a topic — #marketing, for example.
       </Text>
+
       <Form onSubmit={handleSubmit}>
         <Form.Group flexDirection="column">
           <Form.Input

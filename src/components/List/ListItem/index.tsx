@@ -12,19 +12,14 @@ const ListItem: React.FC<ListItemProps> = ({
   hover = true,
   role = undefined,
 }) => {
-  let classesToAdd: string = 'list__item';
-
-  if (hover) {
-    classesToAdd += ' list__item--hoverable';
-  }
-
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
-
-  if (active) {
-    classesToAdd += ' list__item--active';
-  }
+  const classesToAdd = [
+    className.trim(),
+    `${active ? 'list__item--active' : ''}`,
+    'list__item',
+    `${hover ? 'list__item--hoverable' : ''}`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <li

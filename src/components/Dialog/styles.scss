@@ -6,21 +6,21 @@
     margin: 0.3rem 0 !important;
   }
 
-  .dialog-list {
+  &__items {
     margin: 0.3rem 0;
     list-style-type: circle;
     list-style-position: inside;
-
-    &__item {
-      display: inline;
-    }
   }
-}
 
-.dialog--success {
-  color: #21ba45;
-}
+  &__item {
+    display: inline;
+  }
 
-.dialog--failure {
-  color: #d7373f;
+  &--success {
+    color: #21ba45;
+  }
+
+  &--failure {
+    color: #d7373f;
+  }
 }

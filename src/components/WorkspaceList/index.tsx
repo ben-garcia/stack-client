@@ -18,7 +18,7 @@ import './styles.scss';
 
 const WorkspaceList: React.FC<WorkspaceListProps> = ({
   workspaces,
-  className,
+  className = '',
 }) => {
   const dispatch: Dispatch = useDispatch();
   const { currentWorkspace } = useSelector((state: AppState) => ({
@@ -28,11 +28,9 @@ const WorkspaceList: React.FC<WorkspaceListProps> = ({
     workspaces,
     currentWorkspace
   );
-  let classesToAdd: string = 'workspace-list';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'workspace-list']
+    .filter(Boolean)
+    .join(' ');
 
   const saveWorkspace = (workspace: Workspace) => {
     // make sure the user hasn't clicked on the current workspace
@@ -78,7 +76,7 @@ const WorkspaceList: React.FC<WorkspaceListProps> = ({
       <div
         aria-label="Workspaces"
         aria-orientation="vertical"
-        className="workspace-list__list"
+        className="workspace-list__items"
         /* NOTE: Using custom widget because it needs to be interactive.
          *       Using <ul> and <li> would cause the focus to escape the
          *       workspace list. The issue was, the list(ul,li) element
@@ -92,7 +90,7 @@ const WorkspaceList: React.FC<WorkspaceListProps> = ({
               w.id === currentWorkspace.id ? ', Active' : ''
             }`}
             ariaSelected={w.id === currentWorkspace.id}
-            className="workspace-list__button"
+            className="workspace-list__item"
             color="transparent"
             key={w.id}
             // NOTE: React uses event delegation under the hood, so no need to

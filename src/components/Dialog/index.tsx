@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 
 import { DialogProps } from './types';
 import { Header, Text } from '..';
@@ -11,26 +11,20 @@ const Dialog: React.FC<DialogProps> = ({
   failure = false,
   className = '',
 }) => {
-  let classesToAdd: string = 'dialog';
-  let contentToRender: React.ReactNode;
-
-  if (success && !failure) {
-    classesToAdd += ' dialog--success';
-  }
-
-  if (failure && !success) {
-    classesToAdd += ' dialog--failure';
-  }
-
-  // if the className prop isn't empty
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [
+    className.trim(),
+    'dialog',
+    `${success && !failure ? 'dialog--success' : ''}`,
+    `${failure && !success ? 'dialog--failure' : ''}`,
+  ]
+    .filter(Boolean)
+    .join(' ');
+  let contentToRender: ReactNode;
 
   // check if content being passed in an array
   if (Array.isArray(content)) {
     contentToRender = (
-      <ul className="dialog-list">
+      <ul className="dialog__items">
         {content.map(error => (
           <li key={error}>
             <Text tag="div" className="dialog-list__item">

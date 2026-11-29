@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { FormGroupProps } from './types';
 import './styles.scss';
@@ -6,22 +6,20 @@ import './styles.scss';
 /**
  * FromGroup displays a collection of related input fields.
  */
-const FormGroup: React.FC<FormGroupProps> = ({
+const FormGroup: FC<FormGroupProps> = ({
   children,
   className = '',
   flexDirection = 'row',
 }) => {
-  let classNamesToAdd: string = 'form__group';
+  const classesToAdd = [
+    'form__group',
+    className?.trim(),
+    `form__group--${flexDirection}`,
+  ]
+    .filter(name => name !== '' && !name.includes('undefined'))
+    .join(' ');
 
-  if (className.trim() !== '') {
-    classNamesToAdd += ` ${className}`;
-  }
-
-  if (flexDirection === 'column') {
-    classNamesToAdd += ' form__group--column';
-  }
-
-  return <fieldset className={classNamesToAdd}>{children}</fieldset>;
+  return <fieldset className={classesToAdd}>{children}</fieldset>;
 };
 
 export default FormGroup;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { useSelector } from 'react-redux';
 
 import {
@@ -12,9 +12,7 @@ import { AppState } from 'store';
 import { WorkspaceSidebarProps } from './types';
 import './styles.scss';
 
-const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
-  className = '',
-}) => {
+const WorkspaceSidebar: FC<WorkspaceSidebarProps> = ({ className = '' }) => {
   const { channels, currentWorkspace, teammates } = useSelector(
     (state: AppState) => ({
       channels: state.channels,
@@ -29,20 +27,14 @@ const WorkspaceSidebar: React.FC<WorkspaceSidebarProps> = ({
   return (
     <nav aria-label="Workspace Navigation" className={classesToAdd}>
       {channels.isLoading || teammates.isLoading ? (
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '15px',
-            height: '100%',
-          }}
-        >
+        <div className="workspace-sidebar__placeholder">
           <Placeholder
             height="40px"
             color="light"
             numberOfTags={1}
             type="info"
           />
+
           <Placeholder color="light" numberOfTags={2} type="list" />
         </div>
       ) : (

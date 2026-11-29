@@ -33,7 +33,6 @@ const MenuDrawer: React.FC = () => {
         className="menu-drawer__button"
         color="transparent"
         onClick={() => logout()}
-        type="button"
       >
         Logout
       </Button>

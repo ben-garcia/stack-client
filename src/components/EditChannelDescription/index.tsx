@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
@@ -11,7 +11,7 @@ import { closeEditChannelDescriptionModal } from 'store/editChannelDescriptionMo
 import { EditChannelDescriptionProps } from './types';
 import './styles.scss';
 
-const EditChannelDescription: React.FC<EditChannelDescriptionProps> = ({
+const EditChannelDescription: FC<EditChannelDescriptionProps> = ({
   value,
   modalId = undefined,
 }) => {

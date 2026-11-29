@@ -1,19 +1,29 @@
 @import '../../sass/variables';
 
-.invite-people-form__inner {
-  display: flex;
-  width: 100%;
-}
-
 .invite-people-form {
   width: 100%;
 
-  &__group {
-    max-height: 240px;
-  }
-
   &__sub-header {
     color: $color-dark-grey;
+  }
+
+  &__group {
+    display: flex;
+    width: 100%;
+  }
+
+  &__delete-button {
+    align-self: center;
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+
+    &:hover {
+      background-color: rgba($color-dark-grey, 0.1);
+    }
+  }
+
+  &__times-icon {
+    opacity: 0.6;
   }
 
   &__add-input-button {
@@ -47,23 +57,5 @@
     align-self: flex-start;
     margin: 0.5rem 0;
     color: $color-dark-grey;
-  }
-}
-
-.invite-people-form__delete-button {
-  align-self: center;
-  margin-left: 0.5rem;
-  font-size: 0.8rem;
-
-  &:hover {
-    background-color: rgba($color-dark-grey, 0.1);
-  }
-
-  .invite-people-form__times-icon {
-    opacity: 0.6;
-  }
-
-  &:hover .invite-people-form__times-icon {
-    opacity: 1;
   }
 }

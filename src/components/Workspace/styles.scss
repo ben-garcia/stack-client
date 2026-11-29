@@ -7,7 +7,22 @@
   padding: 0.7rem 1rem 0.05rem;
   position: relative;
 
-  &__chevron-down-icon {
+  &__logout-trigger {
+    display: flex;
+    flex-direction: column;
+    color: $background-color;
+    overflow: hidden;
+    max-width: 140px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover .workspace__username,
+    &:hover .workspace__chevron-down-icon {
+      opacity: 1;
+    }
+  }
+
+  &__icon-chevron-down {
     font-size: 0.5rem;
     margin-left: 0.2rem;
     opacity: 0.7;
@@ -24,22 +39,8 @@
     text-overflow: ellipsis;
   }
 
-  &__inner {
-    display: flex;
-    flex-direction: column;
-    color: $background-color;
-    overflow: hidden;
-    max-width: 140px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 
-    &:hover .workspace__username,
-    &:hover .workspace__chevron-down-icon {
-      opacity: 1;
-    }
-  }
-
-  &__inner-two {
+  &__inner{
     display: flex;
     align-items: baseline;
   }
@@ -54,7 +55,7 @@
     margin-bottom: 0.3rem;
   }
 
-  &__circle-icon {
+  &__icon-circle {
     background-color: #2bac76;
     border-radius: 50%;
     margin-right: 0.5rem;

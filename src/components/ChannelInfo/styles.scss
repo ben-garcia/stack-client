@@ -1,6 +1,6 @@
 @import '../../sass/variables';
 
-.channel {
+.channel-info {
   padding-top: 0.8rem;
   width: 100%;
   border-bottom: $border-line;
@@ -10,7 +10,7 @@
     font-weight: 600;
   }
 
-  &__icon-sm {
+  &__icon-hash {
     font-size: 1rem !important;
     margin-right: 0.2rem;
   }
@@ -25,7 +25,7 @@
     margin-right: 0.3rem;
   }
 
-  &__edit-topic {
+  &__edit-topic-cta {
     padding: 0;
     font-size: 0.8rem;
     color: $color-blue-active;
@@ -35,30 +35,15 @@
     }
   }
 
-  &__add-topic {
+  &__topic {
     margin-left: 0.2rem;
-    margin-right: 0.3rem;
+    margin-right: 0.1rem;
     border-radius: 5px;
     padding: 2px 0 2px 2px;
     cursor: default;
   }
 
   &__inner {
-    display: flex;
-  }
-
-  &__inner-two {
-    display: flex;
-
-    &::before {
-      content: '|';
-      color: rgba($color-dark-grey, 0.5);
-      margin-left: 0.2rem;
-    }
-  }
-
-  &__inner-inside {
-    flex-shrink: 0;
     display: flex;
     align-items: center;
   }
@@ -79,6 +64,10 @@
     &:hover {
       color: $color-blue-active;
     }
+  }
+
+  &__seperator {
+    margin-left: 0.3rem;
   }
 
   &__topic {

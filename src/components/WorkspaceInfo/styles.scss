@@ -5,40 +5,40 @@
   display: flex;
   flex-direction: row;
 
-  &__inner-right {
+  &__hamburger-button {
+    align-self: center;
+    padding: 0.3rem;
+  }
+
+  &__container {
+    border-bottom: 1px solid #ccc;
+    display: flex;
+    padding-right: 0.6rem;
+  }
+
+  &__inner {
     margin-left: 0.5rem;
   }
-}
 
-.hamburger-button {
-  align-self: center;
-  padding: 0.3rem;
-}
+  &__details-button {
+    align-items: center;
+    align-self: center;
+    display: flex;
+    justify-content: center;
 
-.container {
-  border-bottom: 1px solid #ccc;
-  display: flex;
-  padding-right: 0.6rem;
-}
-
-.details-button {
-  align-items: center;
-  align-self: center;
-  display: flex;
-  justify-content: center;
-
-  @include media-query($breakpoint-sm) {
-    &__text {
-      display: none;
+    @include media-query($breakpoint-sm) {
+      &__text {
+        display: none;
+      }
     }
-  }
 
-  &:hover {
-    background-color: rgba($color-dark-grey, 0.1);
-  }
+    &:hover {
+      background-color: rgba($color-dark-grey, 0.1);
+    }
 
-  &__icon,
-  &__text {
-    margin: 0 0.2rem;
+    &__icon,
+    &__text {
+      margin: 0 0.2rem;
+    }
   }
 }

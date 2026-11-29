@@ -12,21 +12,14 @@ const Text: FC<TextProps> = ({
   tag = 'p',
   textPosition = undefined,
 }) => {
-  let classesToAdd: string = 'text';
-
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
-
-  if (size === 'md') {
-    classesToAdd += ' text--md';
-  } else {
-    classesToAdd += ` text--${size}`;
-  }
-
-  if (textPosition !== undefined) {
-    classesToAdd += ` text--${textPosition}`;
-  }
+  const classesToAdd = [
+    className.trim(),
+    'text',
+    `text--${size}`,
+    `${textPosition ? `text--${textPosition}` : ''}`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   let ElementToRender: TextProps['tag'];
 

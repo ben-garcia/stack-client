@@ -12,11 +12,7 @@ const List: ListComponent = ({
   children,
   tabIndex = undefined,
 }) => {
-  let classesToAdd: string = 'list';
-
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'list'].filter(Boolean).join(' ');
 
   return (
     <ul

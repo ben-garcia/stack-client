@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
@@ -15,7 +15,7 @@ import { addWorkspace } from 'store/workspaces';
 import { CreateWorkspaceFormProps } from './types';
 import './styles.scss';
 
-const CreateWorkspaceForm: React.FC<CreateWorkspaceFormProps & {
+const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
   // eslint-disable-next-line
   modalId?: string;
 }> = ({ createWorkspaceFormIsOpen, modalId = undefined }) => {
@@ -134,10 +134,7 @@ const CreateWorkspaceForm: React.FC<CreateWorkspaceFormProps & {
 
   return (
     <div className="create-workspace">
-      <Text
-        modalId={`modal-${modalId}__description`}
-        className="create-workspace__sub-header"
-      >
+      <Text modalId={`modal-${modalId}__description`}>
         Workspaces are where you set up your team for a particular project. Then
         you can split up the work via channels.
       </Text>
@@ -167,11 +164,7 @@ const CreateWorkspaceForm: React.FC<CreateWorkspaceFormProps & {
             creation. To keep the you current workspace, leave unchecked.
           </Text>
 
-          <Button
-            className="create-workspace__submit-button"
-            disabled={submitButtonIsDisabled && !isSubmitting}
-            type="submit"
-          >
+          <Button disabled={submitButtonIsDisabled && !isSubmitting}>
             {isSubmitting ? (
               <Icon color="white" isLoading size="sm" type="spinner" />
             ) : (

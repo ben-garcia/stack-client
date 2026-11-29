@@ -9,15 +9,10 @@ const Image: React.FC<ImageProps> = ({
   size = 'md',
   className = '',
 }) => {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className={`image image--${size}${
-        className.trim() !== '' ? className : ''
-      }`}
-    />
-  );
+  const classesToAdd = [className.trim(), 'image', `image--${size}`]
+    .filter(Boolean)
+    .join(' ');
+  return <img src={src} alt={alt} className={classesToAdd} />;
 };
 
 export default Image;

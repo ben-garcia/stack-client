@@ -23,11 +23,9 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
   const [containerScrollHeight, setContainerScrollHeight] = useState<
     number | undefined
   >(containerRef.current?.scrollHeight);
-  let classesToAdd: string = 'scrollbar-wrapper';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'scrollbar']
+    .filter(Boolean)
+    .join(' ');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -101,7 +99,7 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
   return (
     <div className={classesToAdd} style={containerStyles}>
       <div
-        className="scrollbar-wrapper__container"
+        className="scrollbar__container"
         onMouseEnter={() => {
           if (!scrollbarIsVisible) {
             setScrollbarIsVisible(true);
@@ -114,7 +112,7 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
         }}
       >
         <div
-          className="scrollbar-wrapper__content"
+          className="scrollbar__content"
           onScroll={(e: React.UIEvent<HTMLDivElement>) => {
             if (scrollbarRef.current) {
               const { scrollHeight, scrollTop } = e.currentTarget;
@@ -129,7 +127,7 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
 
         <div
           aria-hidden="true"
-          className="scrollbar-track"
+          className="scrollbar__track"
           style={scrollbarStyles}
         >
           {/* show scrollbar only when the scrollable area is greater than
@@ -141,8 +139,8 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
             <div
               className={
                 scrollbarIsVisible || scrollbarIsBeingDragged
-                  ? `scrollbar scrollbar--${color} scrollbar--visible`
-                  : `scrollbar scrollbar--${color} scrollbar--invisible`
+                  ? `scrollbar__slider scrollbar__slider--${color} scrollbar__slider--visible`
+                  : `scrollbar__slider scrollbar__slider--${color} scrollbar__slider--invisible`
               }
               onMouseDown={(e: React.MouseEvent<HTMLDivElement>) => {
                 // prevent text selection when dragging

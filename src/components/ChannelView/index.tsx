@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
@@ -20,7 +20,7 @@ import { printFormattedDate } from 'utils';
 import { ChannelViewProps } from './types';
 import './styles.scss';
 
-const ChannelView: React.FC<ChannelViewProps> = ({ className = '' }) => {
+const ChannelView: FC<ChannelViewProps> = ({ className = '' }) => {
   const dispatch: Dispatch = useDispatch();
   const {
     addPeopleModalIsOpen,
@@ -31,58 +31,44 @@ const ChannelView: React.FC<ChannelViewProps> = ({ className = '' }) => {
     currentChannel: state.currentChannel,
     editChannelDescriptionModalIsOpen: state.editChannelDescriptionModalIsOpen,
   }));
-  let classesToAdd: string = 'channel-view';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = ['channel-view', className?.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <header className={classesToAdd}>
-      <h1>
-        <Icon className="channel-view__hash-icon" type="hash" size="xm" />
-        <Text className="channel-view__name" tag="span">
-          {currentChannel.name}
-        </Text>
-      </h1>
+    <section aria-labelledby="channel-view-heading" className={classesToAdd}>
+      <header>
+        <h1 id="channel-view-heading">
+          <Icon className="channel-view__hash-icon" type="hash" size="xm" />
+          <Text className="channel-view__header" tag="span">
+            {currentChannel.name}
+          </Text>
+        </h1>
+      </header>
 
-      <div className="channel-view__inner">
-        <Text tag="span" size="sm">
+      <div>
+        <Text tag="div">
           You created this channel on
-        </Text>
-
-        <time
-          className="channel-view__created-at"
-          dateTime={currentChannel.createdAt?.split('T')[0]}
-        >
-          {printFormattedDate(currentChannel.createdAt!)}
-          <span>.</span>
-        </time>
-
-        <Text tag="span" size="sm">
+          <time
+            className="channel-view__date-created"
+            dateTime={currentChannel.createdAt?.split('T')[0]}
+          >
+            {`${printFormattedDate(currentChannel.createdAt!)}.`}
+          </time>
           This is the very beginning of the
-        </Text>
-
-        <strong className="channel-view__inner-two">
-          <Icon type="hash" size="sm" />
-          <Text tag="span">{currentChannel.name}</Text>
-        </strong>
-
-        {currentChannel.description && (
-          <div className="channel-view__inner-three">
-            <Text tag="span" size="sm">
+          <Text className="channel-view__channel-name" tag="div">
+            <Icon className="channel-view__icon-hash" type="hash" size="sm" />
+            <Text tag="span">{currentChannel.name}</Text>
+          </Text>
+          {currentChannel.description && (
+            <div className="channel-view__description">
               Description:
-            </Text>
-
-            <Text className="channel-view__description" tag="span">
-              {currentChannel.description}
-            </Text>
-
-            <Text tag="span">
+              <Text className="channel-view__description" tag="span">
+                {currentChannel.description}
+              </Text>
               (
               <Button
-                className="channel-view__edit-button"
-                type="button"
+                className="channel-view__edit-desc-cta"
                 color="transparent"
                 title="Edit Channel Description"
                 onClick={() => dispatch(openEditChannelDescriptionModal())}
@@ -92,23 +78,23 @@ const ChannelView: React.FC<ChannelViewProps> = ({ className = '' }) => {
                 </Text>
               </Button>
               )
-            </Text>
+              {editChannelDescriptionModalIsOpen && (
+                <Modal
+                  header="Edit channel description"
+                  size="md"
+                  onClose={() => dispatch(closeEditChannelDescriptionModal())}
+                >
+                  <EditChannelDescription value={currentChannel?.description} />
+                </Modal>
+              )}
+            </div>
+          )}
+        </Text>
 
-            {editChannelDescriptionModalIsOpen && (
-              <Modal
-                header="Edit channel description"
-                size="md"
-                onClose={() => dispatch(closeEditChannelDescriptionModal())}
-              >
-                <EditChannelDescription value={currentChannel?.description} />
-              </Modal>
-            )}
-          </div>
-        )}
-        <div className="channel-view__inner-four">
-          <Icon type="user" size="xm" />
+        <div className="channel-view__add-people">
+          <Icon className="channel-view__icon-user" type="user" size="xm" />
           <Button
-            className="channel-view__user-icon"
+            className="channel-view__add-people-cta"
             type="button"
             color="transparent"
             onClick={() => dispatch(openAddPeopleModal())}
@@ -129,7 +115,7 @@ const ChannelView: React.FC<ChannelViewProps> = ({ className = '' }) => {
           )}
         </div>
       </div>
-    </header>
+    </section>
   );
 };
 

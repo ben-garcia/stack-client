@@ -18,6 +18,7 @@
       user-select: none;
     }
 
+
     &__username {
       font-weight: 700;
     }
@@ -27,17 +28,17 @@
       margin-left: 0.4rem;
     }
 
-    &__inner,
-    &__inner-two {
+    &__container,
+    &__body {
       display: flex;
     }
 
-    &__inner-two {
+    &__body {
       flex-direction: column;
       margin-left: 0.3rem;
     }
 
-    .message__inner-three {
+    &__inner {
       display: flex;
       align-items: center;
 
@@ -60,7 +61,7 @@
     }
   }
 
-  &__item {
+  &__items {
     padding: 0.1rem;
   }
 }

@@ -32,11 +32,9 @@ const ChannelList: React.FC<ChannelListProps> = ({ className = '' }) => {
   const [createChannelFormIsOpen, setCreateChannelFormIsOpen] = useState<
     boolean
   >(false);
-  let classesToAdd: string = 'channel-list';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = ['channel-list', className?.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   const saveChannel = (channel: Channel) => {
     // make sure it's not calling the function with the current channel
@@ -60,18 +58,19 @@ const ChannelList: React.FC<ChannelListProps> = ({ className = '' }) => {
 
   return (
     <section aria-labelledby="channels-heading" className={classesToAdd}>
-      <div className="channel-list__inner">
-        <h2 id="channels-heading" className="channel-list__header">
-          Channels
-        </h2>
+      <div className="channel-list__header">
+        <header>
+          <h2 id="channels-heading" className="channel-list__heading">
+            Channels
+          </h2>
+        </header>
 
         <Button
           ariaLabel="Create a new Channel"
-          className="channel-list__add-button"
+          className="channel-list__add-channel-cta"
           color="transparent"
           onClick={() => setCreateChannelFormIsOpen(true)}
           title="Create a new Channel"
-          type="button"
         >
           <Icon type="plus" color="white" size="sm" />
         </Button>
@@ -80,14 +79,14 @@ const ChannelList: React.FC<ChannelListProps> = ({ className = '' }) => {
       <div
         aria-labelledby="channels-heading"
         aria-orientation="vertical"
+        className="channel-list__items"
         role="listbox"
-        style={{ padding: '0.3rem' }}
       >
         {channels.map((c, i) => (
           <Button
             ariaLabel={`${c.name}, ${c.private ? 'private' : 'public'} channel`}
             ariaSelected={c.id === currentChannel.id}
-            className="channel-list__button"
+            className="channel-list__item"
             color="transparent"
             key={c.id}
             onClick={() => {
@@ -103,13 +102,13 @@ const ChannelList: React.FC<ChannelListProps> = ({ className = '' }) => {
             title={`${c.name}, ${c.private ? 'private' : 'public'} channel`}
           >
             <Icon
-              className="channel-list__icon"
+              className="channel-list__icon-hash"
               color="white"
               type={c.private ? 'lock' : 'hash'}
               size="xm"
             />
 
-            <Text className="channel-list__name" tag="span" size="sm">
+            <Text className="channel-list__channel-name" tag="span" size="sm">
               {c.name}
             </Text>
           </Button>

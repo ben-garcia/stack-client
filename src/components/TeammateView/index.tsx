@@ -14,23 +14,27 @@ const TeammateView: React.FC<ViewWrapperProps> = ({ className = '' }) => {
       user: state.user,
     })
   );
-  let classesToAdd: string = '';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'teammate-view']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={classesToAdd.trim() !== '' ? classesToAdd : undefined}>
+    <section
+      aria-labelledby="channel-view-heading"
+      className={classesToAdd.trim() !== '' ? classesToAdd : undefined}
+    >
       {currentChannel.id || currentTeammate.id ? (
-        <div className="teammate-view">
-          <Icon className="teammate-view__user-icon" type="user" size="lg" />
-          <Text className="teammate-view__username" tag="span">
-            {currentTeammate.username}
-          </Text>
-        </div>
+        <header className="teammate-view__header">
+          <h1 id="channel-view-heading">
+            <Icon className="teammate-view__user-icon" type="user" size="md" />
+            <Text className="teammate-view__username" tag="span">
+              {currentTeammate.username}
+            </Text>
+          </h1>
+        </header>
       ) : null}
-      <div className="teammate-view__inner channel-view__inner">
+
+      <div>
         {user.id === currentTeammate.id && (
           <Text size="sm">
             <Text className="teammate-view__message" tag="span" size="sm">
@@ -41,6 +45,7 @@ const TeammateView: React.FC<ViewWrapperProps> = ({ className = '' }) => {
             to supply both sides of the conversation.
           </Text>
         )}
+
         {currentTeammate.id ? (
           <Text size="sm">
             This is the very beginning of your direct message history with
@@ -54,7 +59,7 @@ const TeammateView: React.FC<ViewWrapperProps> = ({ className = '' }) => {
           </Text>
         ) : null}
       </div>
-    </div>
+    </section>
   );
 };
 

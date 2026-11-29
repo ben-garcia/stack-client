@@ -1,4 +1,4 @@
-.scrollbar-wrapper {
+.scrollbar {
   height: 100%;
   width: 100%;
 
@@ -19,13 +19,13 @@
   }
 }
 
-.scrollbar-track {
+.scrollbar__track {
   height: 100%;
   position: relative;
   width: 15px;
 }
 
-.scrollbar {
+.scrollbar__slider {
   position: absolute;
   top: 0;
   width: 100%;

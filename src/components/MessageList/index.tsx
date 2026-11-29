@@ -221,7 +221,7 @@ const MessageList: React.FC = () => {
                 running on Wayland. So, role="listbox" is a fallback that
                 real-world chat apps use to force keyboard navigation. */}
       <div
-        className="list message-list"
+        className="message-list"
         role="listbox"
         aria-label="Channel messages"
         tabIndex={-1}
@@ -241,6 +241,7 @@ const MessageList: React.FC = () => {
             </div>
 
             {group.items.map(({ message, index, showUserHeader }) => (
+              // TODO: refactor into a <Message> component.
               <div
                 key={message.id}
                 role="option"
@@ -248,7 +249,7 @@ const MessageList: React.FC = () => {
                 aria-label={`Message from ${message.user.username} at ${getTime(
                   message.createdAt
                 )}: ${message.content}`}
-                className="message message-list__item message__wrapper"
+                className="message message-list__items message__wrapper"
                 onKeyDown={e => handleKeyDown(e, index)}
                 ref={el => {
                   messageRefs.current[index] = el;
@@ -256,7 +257,7 @@ const MessageList: React.FC = () => {
                 tabIndex={safeFocusedIndex === index ? 0 : -1}
               >
                 {showUserHeader ? (
-                  <div className="message__inner">
+                  <div className="message__container">
                     <Icon
                       className="user-icon"
                       type="user"
@@ -267,7 +268,7 @@ const MessageList: React.FC = () => {
                       }
                     />
 
-                    <div className="message__inner-two">
+                    <div className="message__body">
                       <div>
                         <Text
                           className="message__username"
@@ -294,18 +295,14 @@ const MessageList: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="message__inner-three">
+                  <div className="message__inner">
                     <Text className="hover-timestamp" size="xm" tag="span">
                       <time dateTime={message.createdAt}>
                         {getTime(message.createdAt, false)}
                       </time>
                     </Text>
 
-                    <Text
-                      tag="p"
-                      className="message__content left-margin"
-                      size="sm"
-                    >
+                    <Text className="message__content left-margin" size="sm">
                       {message.content}
                     </Text>
                   </div>

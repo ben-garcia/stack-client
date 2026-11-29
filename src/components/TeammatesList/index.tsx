@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
@@ -18,7 +18,7 @@ import { Teammate } from 'store/teammates/types';
 import { TeammatesListProps } from './types';
 import './styles.scss';
 
-const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
+const TeammatesList: FC<TeammatesListProps> = ({ className = '' }) => {
   const dispatch: Dispatch = useDispatch();
   const {
     currentTeammate,
@@ -37,11 +37,9 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
     teammates,
     currentTeammate
   );
-  let classesToAdd: string = 'teammates-list';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'teammate-list']
+    .filter(Boolean)
+    .join(' ');
 
   const saveTeammate = (teammate: Teammate) => {
     // if the user clicked on the current teammate
@@ -74,18 +72,17 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
 
   return (
     <section aria-labelledby="teammates-heading" className={classesToAdd}>
-      <div className="teammates-list__inner">
-        <h2 id="teammates-heading" className="teammates-list__header">
+      <div className="teammate-list__heading">
+        <h2 id="teammates-heading" className="teammate-list__header">
           Teammates
         </h2>
 
         <Button
           ariaLabel="Invite People"
-          className="teammates-list__add-button"
+          className="teammate-list__add-people-cta"
           color="transparent"
           onClick={() => dispatch(openInvitePeopleModal())}
           title="Invite People"
-          type="button"
         >
           <Icon type="plus" color="white" size="sm" />
         </Button>
@@ -94,8 +91,8 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
       <div
         aria-labelledby="teammates-heading"
         aria-orientation="vertical"
+        className="teammate-list__items"
         role="listbox"
-        style={{ padding: '0.3rem' }}
       >
         {teammates.map((t, i) => (
           <Button
@@ -103,7 +100,7 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
               t.active || t.id === user.id ? 'Active' : 'Away'
             }`}
             ariaSelected={t.id === currentTeammate.id}
-            className="teammates-list__button"
+            className="teammate-list__item"
             color="transparent"
             key={t.id}
             onClick={() => {
@@ -117,7 +114,6 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
             role="option"
             tabIndex={focusedIndex === i ? 0 : -1}
             title={t.active || t.id === user.id ? 'Active' : 'Away'}
-            type="button"
           >
             <Icon
               type="circle"
@@ -125,12 +121,12 @@ const TeammatesList: React.FC<TeammatesListProps> = ({ className = '' }) => {
               color={t.active || user.id === t.id ? 'green' : 'white'}
               className={
                 t.active || user.id === t.id
-                  ? 'teammates-list__icon teammates-list__icon--active'
-                  : 'teammates-list__icon'
+                  ? 'teammate-list__icon teammate-list__icon--active'
+                  : 'teammate-list__icon'
               }
             />
 
-            <Text className="teammates-list__username" size="sm" tag="span">
+            <Text className="teammate-list__username" size="sm" tag="span">
               {t.username}
               {user.id === t.id ? ` (You)` : ''}
             </Text>

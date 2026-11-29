@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, EditChannelTopic, Icon, Modal, Text } from 'components';
@@ -11,10 +11,7 @@ import {
 import { ChannelInfoProps } from './types';
 import './styles.scss';
 
-const ChannelInfo: React.FC<ChannelInfoProps> = ({
-  channel,
-  className = '',
-}) => {
+const ChannelInfo: FC<ChannelInfoProps> = ({ channel, className = '' }) => {
   const dispatch = useDispatch();
   const {
     currentChannel,
@@ -25,30 +22,29 @@ const ChannelInfo: React.FC<ChannelInfoProps> = ({
     editChannelTopicModalIsOpen: state.editChannelTopicModalIsOpen,
     membersSize: state.members.list.length,
   }));
-  let classesToAdd: string = 'channel';
-
-  if (className?.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = ['channel-info', className?.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <section className={classesToAdd}>
-      <div className="channel__name">
+      <div className="channel-info__name">
         <Icon
           type={channel?.private ? 'lock' : 'hash'}
           color="black"
           size="xm"
-          className="channel__icon-sm"
+          className="channel-info__icon-hash"
         />
+
         <Text tag="div" size="md">
           {channel?.name}
         </Text>
       </div>
 
-      <div className="channel__inner">
-        <div className="channel__inner-inside">
+      <div className="channel-info__inner">
+        <div>
           <Button
-            className="channel__members-button"
+            className="channel-info__members-button"
             color="transparent"
             onClick={() => dispatch(openChannelDetailsWithMembers())}
             title="View member list"
@@ -58,18 +54,23 @@ const ChannelInfo: React.FC<ChannelInfoProps> = ({
               type="user"
               color="black"
               size="xm"
-              className="channel__icon-user"
+              className="channel-info__icon-user"
             />
-            <Text tag="span" size="xm" className="channel__members-count">
+
+            <Text tag="span" size="xm" className="channel-info__members-count">
               {membersSize}
             </Text>
           </Button>
         </div>
 
-        <div className="channel__inner-two">
-          <div className="channel__add-topic">
+        <span aria-hidden="true" className="channel-info__seperator">
+          |
+        </span>
+
+        <div className="channel-info__inner">
+          <div className="channel-info__topic">
             {currentChannel?.topic ? (
-              <Text tag="div" className="channel__topic" size="md">
+              <Text tag="div" className="channel-info__topic" size="md">
                 {currentChannel?.topic}
               </Text>
             ) : (
@@ -77,9 +78,10 @@ const ChannelInfo: React.FC<ChannelInfoProps> = ({
                 <Icon
                   type="pencil"
                   size="xm"
-                  className="channel__icon-pencil"
+                  className="channel-info__icon-pencil"
                 />
-                <Text className="channel__topic" tag="span" size="sm">
+
+                <Text className="channel-info__topic" tag="span" size="sm">
                   Add a topic
                 </Text>
               </div>
@@ -89,7 +91,7 @@ const ChannelInfo: React.FC<ChannelInfoProps> = ({
           <Button
             ariaLabel="Edit channel topic"
             color="transparent"
-            className="channel__edit-topic"
+            className="channel-info__edit-topic-cta"
             onClick={() => dispatch(openEditChannelTopicModal())}
             title="Edit channel topic"
           >

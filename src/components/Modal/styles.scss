@@ -6,7 +6,7 @@
   src: url('../../assets/fonts/coolvetica-rg.ttf') format('truetype');
 }
 
-.modal-background {
+.modal-overlay {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,6 +16,14 @@
   left: 0;
   top: 0;
   z-index: 1000;
+
+  &--dark {
+    background-color: rgb(0 0 0 / 75%);
+  }
+
+  &--transparent {
+    background-color: transparent;
+  }
 }
 
 .modal-container {
@@ -28,7 +36,9 @@
   top: 0;
   width: 100vw;
   z-index: 1000;
-  pointer-events: none; /* let clicks pass through the container and land directly on the background overlay. */
+
+  /* let clicks pass through the container and land directly on the background overlay. */
+  pointer-events: none;
 }
 
 .modal {
@@ -41,18 +51,31 @@
   border-radius: 5px;
   background-color: $background-color;
   padding: 1rem;
-  pointer-events: auto; /* restores normal behavior. */
+  pointer-events: auto;
+
+  /* restores normal behavior. */
   box-shadow: rgb(0 0 0 / 20%) 1px 3px 3px 0,
     rgb(0 0 0 / 20%) 1px 3px 15px 2px;
 
-  &__button-close {
+  &--sm {
+    width: 576px;
+  }
+
+  &--md {
+    width: 768px;
+  }
+
+  &--lg {
+    width: 998px;
+  }
+
+  &--fullscreen {
+    width: 95vw;
+  }
+
+  &__close-button {
     align-self: flex-end;
     opacity: 0.5;
-
-    &:hover {
-      opacity: 1;
-      background-color: rgba($color-dark-grey, 0.1);
-    }
   }
 
   &__header {
@@ -61,28 +84,4 @@
     font-family: Coolvetica, Helvertica, sans-serif;
     width: 100%;
   }
-}
-
-.modal-background--dark {
-  background-color: rgb(0 0 0 / 75%);
-}
-
-.modal-background--transparent {
-  background-color: transparent;
-}
-
-.modal--sm {
-  width: 576px;
-}
-
-.modal--md {
-  width: 768px;
-}
-
-.modal--lg {
-  width: 998px;
-}
-
-.modal--fullscreen {
-  width: 95vw;
 }

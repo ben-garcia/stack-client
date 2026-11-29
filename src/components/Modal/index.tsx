@@ -1,15 +1,23 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+  FC,
+  cloneElement,
+  isValidElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import { createPortal } from 'react-dom';
 
+import { Button, Header, Icon } from '..';
 import { ModalProps } from './types';
 import './styles.scss';
-import { Button, Header, Icon } from '..';
 
-const Modal: React.FC<ModalProps> = ({
+const Modal: FC<ModalProps> = ({
   nonModal = false,
   header = '',
   children,
-  size = '',
+  size = 'md',
   className = '',
   onClose = () => {},
   background = true,
@@ -18,8 +26,6 @@ const Modal: React.FC<ModalProps> = ({
   // Track the element that triggered to modal, so that focus can return
   // when modal is closed.
   const triggerRef = useRef<HTMLElement | null>(null);
-  // Track of all classes to add to the modal
-  let classesToAdd: string = 'modal';
   const modalId = useMemo(
     () =>
       Math.random()
@@ -27,6 +33,9 @@ const Modal: React.FC<ModalProps> = ({
         .substring(2, 8),
     []
   );
+  const classesToAdd = [className.trim(), 'modal', `modal--${size}`]
+    .filter(Boolean)
+    .join(' ');
 
   useEffect(() => {
     // Modal needs to be the only interactive element.
@@ -53,16 +62,6 @@ const Modal: React.FC<ModalProps> = ({
       if (triggerRef.current) triggerRef.current.focus();
     };
   }, []);
-
-  // make sure className isn't empty
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
-
-  // if size is specified
-  if (size?.trim() !== '') {
-    classesToAdd += ` modal--${size}`;
-  }
 
   const handleKeypress = useCallback(
     (event: KeyboardEvent) => {
@@ -124,11 +123,12 @@ const Modal: React.FC<ModalProps> = ({
         aria-hidden="true"
         className={
           background
-            ? 'modal-background modal-background--dark'
-            : 'modal-background modal-background--transparent'
+            ? 'modal-overlay modal-overlay--dark'
+            : 'modal-overlay modal-overlay--transparent'
         }
         onClick={handleClick}
       />
+
       <div className="modal-container">
         <section
           aria-modal="true"
@@ -143,8 +143,7 @@ const Modal: React.FC<ModalProps> = ({
           {header?.trim() !== '' && (
             <Button
               ariaLabel="Close the modal"
-              type="button"
-              className="modal__button-close"
+              className="modal__close-button"
               color="transparent"
               onClick={onClose}
             >
@@ -167,8 +166,8 @@ const Modal: React.FC<ModalProps> = ({
           )}
 
           {React.Children.map(children, child => {
-            if (React.isValidElement<any>(child)) {
-              return React.cloneElement(child, { modalId });
+            if (isValidElement<any>(child)) {
+              return cloneElement(child, { modalId });
             }
             return child;
           })}

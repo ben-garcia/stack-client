@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { FC } from 'react';
 
 import { Dialog, Icon, Text } from 'components';
 import { FormCheckboxProps } from './types';
 import './styles.scss';
 
-const FormCheckbox: React.FC<FormCheckboxProps> = ({
+const FormCheckbox: FC<FormCheckboxProps> = ({
   label,
   inputId,
   className = '',
@@ -13,11 +13,9 @@ const FormCheckbox: React.FC<FormCheckboxProps> = ({
   onBlur,
   value = '',
 }) => {
-  let classesToAdd: string = 'form__field';
-
-  if (className.trim() !== '') {
-    classesToAdd += ` ${className}`;
-  }
+  const classesToAdd = ['form__field', className?.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={classesToAdd}>
@@ -27,6 +25,7 @@ const FormCheckbox: React.FC<FormCheckboxProps> = ({
             {label}
           </Text>
         </label>
+
         <input
           type="checkbox"
           onChange={onChange}
@@ -36,6 +35,7 @@ const FormCheckbox: React.FC<FormCheckboxProps> = ({
           id={inputId}
           value={value}
         />
+
         <div className="checkbox-hack">
           <Icon
             type="checkmark"
@@ -44,8 +44,9 @@ const FormCheckbox: React.FC<FormCheckboxProps> = ({
             className="checkbox-hack__checkmark"
           />
         </div>
+
         {error !== '' && error.length > 0 && (
-          <Dialog failure className="field-error" content={error} />
+          <Dialog failure className="form__field--error" content={error} />
         )}
       </div>
     </div>

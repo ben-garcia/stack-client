@@ -1,9 +1,9 @@
 @import '../../sass/variables';
 
 .teammate-view {
-  align-items: center;
-  display: flex;
-  margin: 0.8rem 0;
+  &__header {
+    margin: 0.8rem 0;
+  }
 
   &__username {
     margin: 0 0.3rem;
@@ -12,10 +12,6 @@
   &__circle-icon {
     background-color: $color-green;
     border-radius: 50%;
-  }
-
-  &__inner {
-    font-size: 0.9rem;
   }
 
   &__message {

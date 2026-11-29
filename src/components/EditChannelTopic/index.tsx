@@ -64,10 +64,7 @@ const EditChannelTopic: React.FC<EditChannelTopicProps> = ({
 
   return (
     <Form onSubmit={handleSubmit}>
-      <Text
-        modalId={`modal-${modalId}__description`}
-        className="form__description"
-      >
+      <Text modalId={`modal-${modalId}__topic`} className="form__description">
         Update the channel topic.
       </Text>
       <textarea

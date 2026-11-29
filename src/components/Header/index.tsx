@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { FC, ReactElement } from 'react';
 
-import './styles.scss';
 import { HeaderProps } from './types';
+import './styles.scss';
 
 // eslint-disable-next-line
-const Header: React.FC<HeaderProps & { modalId?: string }> = ({
+const Header: FC<HeaderProps & { modalId?: string }> = ({
   className = '',
   heading,
   as = 'h1',
@@ -12,12 +12,7 @@ const Header: React.FC<HeaderProps & { modalId?: string }> = ({
   children,
   modalId = undefined,
 }) => {
-  // classnames that are to be added to the heading itself.
-  let classNamesToAdd: string = 'header';
-
-  if (className?.trim() !== '') {
-    classNamesToAdd += ` ${className}`;
-  }
+  const classesToAdd = [className.trim(), 'header'].filter(Boolean).join(' ');
 
   // classnames to the heading element which is dependent on headerPosition prop.
   let headingClassNamesToAdd: string = 'header__heading--center';
@@ -29,7 +24,7 @@ const Header: React.FC<HeaderProps & { modalId?: string }> = ({
   }
 
   // variable will contain the correct heading tag.
-  let headingToRender: React.ReactElement;
+  let headingToRender: ReactElement;
 
   switch (as) {
     case 'h2':
@@ -85,7 +80,7 @@ const Header: React.FC<HeaderProps & { modalId?: string }> = ({
   }
 
   return (
-    <header className={classNamesToAdd}>
+    <header className={classesToAdd}>
       {headingToRender}
       {children}
     </header>

@@ -14,17 +14,16 @@ const Navbar: NavbarComponent = ({
   direction = 'row',
   children,
 }) => {
-  let directionToRender: string = 'row';
-
-  if (direction === 'column') {
-    directionToRender = 'column';
-  }
+  const classesToAdd = [
+    className.trim(),
+    'navigation',
+    `navigation--${direction}`,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <nav
-      aria-label={ariaLabel}
-      className={`navigation navigation--${directionToRender} ${className}`}
-    >
+    <nav aria-label={ariaLabel} className={classesToAdd}>
       <ul className="navigation__items">{children}</ul>
     </nav>
   );

@@ -21,22 +21,20 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
   ) => {
     const errorId = `${inputId}__error-message`;
     const hasError = Array.isArray(error) ? error.length > 0 : error !== '';
-    let classNamesToAdd: string = 'form__field';
-
-    if (className?.trim() !== '') {
-      classNamesToAdd += ` ${className}`;
-    }
+    const classesToAdd = ['form__field', className?.trim()]
+      .filter(Boolean)
+      .join(' ');
 
     return (
-      <div className={classNamesToAdd}>
-        <label className="field-label" htmlFor={inputId}>
+      <div className={classesToAdd}>
+        <label className="form__label" htmlFor={inputId}>
           {label}
           {required ? (
-            <Text tag="span" size="xm" className="field-label__message">
+            <Text tag="span" size="xm" className="form__message">
               {' (Required)'}
             </Text>
           ) : (
-            <Text tag="span" size="xm" className="field-label__message">
+            <Text tag="span" size="xm" className="form__message">
               {' (Optional)'}
             </Text>
           )}
@@ -44,7 +42,7 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
         <input
           aria-describedby={hasError ? errorId : undefined}
           aria-invalid={hasError}
-          className="field-input"
+          className="form__input"
           id={inputId}
           onChange={onChange}
           onBlur={onBlur}
@@ -57,7 +55,7 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           this div must be in the DOM. */}
         <div aria-live="polite" id={errorId}>
           {hasError && (
-            <Dialog failure className="field-error" content={error} />
+            <Dialog failure className="form__field--error" content={error} />
           )}
         </div>
       </div>

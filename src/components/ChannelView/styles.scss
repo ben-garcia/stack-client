@@ -1,42 +1,42 @@
 @import '../../sass/variables';
 
 .channel-view {
-  flex: auto;
-
-  &__inner {
-    margin: 0.8rem 0;
-  }
-
-  /* channel */
   &__name,
-  &__created-at,
+  &__date-created,
   &__description {
     margin: 0 0.3rem;
   }
 
-  &__name {
+  &__header {
     font-size: 1.5rem !important;
   }
 
-  &__inner-two {
+  &__channel-name {
+    display: inline;
     margin: 0 0.3rem;
     font-size: 0.8rem;
   }
 
-  &__inner-three {
+  &__description {
     display: inline;
   }
 
-  &__inner-four {
+  &__add-people-cta {
     margin-top: 0.5rem;
   }
 
-  &__user-icon {
-    margin-left: 0.3rem;
+  &__icon-hash {
+    font-size: 0.8rem !important;
+    margin-right: 0.2rem;
   }
 
-  &__edit-button,
-  &__user-icon {
+  &__icon-user {
+    font-size: 0.8rem;
+    margin: 0 0.3rem;
+  }
+
+  &__edit-desc-cta,
+  &__add-people-cta {
     padding: 0;
     color: $color-blue-active;
 

@@ -3,15 +3,15 @@
 .list__item {
   padding-left: 0.25rem;
   padding-right: 0.25rem;
-}
 
-.list__item--hoverable {
-  &:hover:not(.list__item--active) {
-    cursor: pointer;
-    background-color: $primary-color-hover;
+  &--hoverable {
+    &:hover:not(.list__item--active) {
+      cursor: pointer;
+      background-color: $primary-color-hover;
+    }
   }
-}
 
-.list__item--active {
-  background-color: $color-blue-active;
+  &--active {
+    background-color: $color-blue-active;
+  }
 }

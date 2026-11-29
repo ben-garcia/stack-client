@@ -2,29 +2,18 @@
 
 .channel-list {
   &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 1rem;
+  }
+
+  &__heading {
     font-size: 1.2rem;
     align-self: center;
   }
 
-  &__inner {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.3rem 1rem;
-  }
-
-  &__icon {
-    align-self: center;
-    opacity: 0.3;
-    margin-right: 0.5rem;
-  }
-
-  &__name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__add-button {
+  &__add-channel-cta {
     align-items: center;
     cursor: pointer;
     display: flex;
@@ -40,7 +29,11 @@
     }
   }
 
-  &__button {
+  &__items {
+    padding: 0.3rem;
+  }
+
+  &__item {
     color: rgba($background-color, 0.8);
     margin: 0.2rem 0;
     width: 100%;
@@ -53,5 +46,17 @@
     &:hover:not([aria-selected="true"]) {
       background-color: $primary-color-hover;
     }
+  }
+
+  &__icon-hash {
+    align-self: center;
+    opacity: 0.3;
+    margin-right: 0.5rem;
+  }
+
+  &__channel-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
