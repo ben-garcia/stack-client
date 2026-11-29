@@ -1,4 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  ChangeEvent,
+  FC,
+  FormEvent,
+  SyntheticEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
@@ -11,7 +19,7 @@ import { Teammate } from 'store/teammates/types';
 import { InvitePeopleFormProps, Username, UsernameValues } from './types';
 import './styles.scss';
 
-const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
+const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
   modalId = undefined,
 }) => {
   const dispatch: Dispatch = useDispatch();
@@ -35,7 +43,7 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
   // References for all rendered inputs.
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setIsSubmitting(true);
@@ -115,7 +123,7 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
     }
   };
 
-  const hideInput = (e: React.SyntheticEvent) => {
+  const hideInput = (e: SyntheticEvent) => {
     if (usernames.length > 1) {
       const usernameId = Number(
         e.currentTarget.getAttribute('data-usernameid')
@@ -131,7 +139,7 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
       setUsernames([...usernames]);
     }
   };
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const id = Number(e.target.name.split('-')[1]);
 
     setValues({
@@ -142,8 +150,8 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
 
   useEffect(() => {
     const { length } = Object.values(values);
-
     inputRefs.current = inputRefs.current.slice(0, length);
+
     // Using setTimeout here to focus the initial input.
     setTimeout(() => {
       inputRefs.current[length - 1]!.focus();
@@ -180,10 +188,17 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
                   />
 
                   <Button
-                    color="transparent"
-                    onClick={hideInput}
                     className="invite-people-form__delete-button"
+                    color="transparent"
                     customAttribute={{ usernameId: `${u.id}` }}
+                    onClick={hideInput}
+                    /* NOTE: NO NOT REMOVE
+                             Historically, button element was designed primarily
+                             to submit forms. So, browsers treat type="submit" as fallback
+                             when it's omitted or invalid.
+                             OMITTING IT CAUSES THE FORM TO SUBMIT AND CLOSES THE MODAL.
+                   */
+                    type="button"
                   >
                     <Icon
                       type="times"
@@ -197,6 +212,7 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
         </Form.Group>
 
         <Button
+          className="invite-people-form__add-input-button"
           color="transparent"
           onClick={() => {
             setUsernames([
@@ -212,7 +228,15 @@ const InvitePeopleForm: React.FC<InvitePeopleFormProps> = ({
               [`username-${usernames.length + 1}`]: '',
             });
           }}
-          className="invite-people-form__add-input-button"
+          /* NOTE: NO NOT REMOVE
+                   Historically, button element was designed primarily
+                   to submit forms. So, browsers treat type="submit" as fallback
+                   when it's omitted or invalid.
+                   OMITTING IT CAUSES THE FORM TO SUBMIT INSTEAD OF ADDING A
+                   NEW INPUT FIELD.
+                   Fixes: Uncaught TypeError: can't access property "focus", inputRefs.current[(length - 1)] is null  
+          */
+          type="button"
         >
           <Icon
             type="plus"
