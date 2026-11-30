@@ -62,10 +62,8 @@ describe('<CreateChannelForm />', () => {
   });
 
   it('should render the correct sub header', () => {
-    const textWrapper: ReactWrapper = wrapper.find(
-      'Text.create-channel__sub-header'
-    );
-    expect(textWrapper.first().text()).toMatch(
+    const textWrapper: ReactWrapper = wrapper.find('p').first();
+    expect(textWrapper.text()).toMatch(
       'Channels are where your team communicates. They’re best when organized around a topic — #marketing, for example.'
     );
   });

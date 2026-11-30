@@ -65,15 +65,15 @@ describe('<ChannelDetails />', () => {
     expect(wrapper.find('Text.channel-details__channel-name').text()).toBe(
       `# ${mockState.currentChannel.name}`
     );
-    expect(wrapper.find('button.channel-details__close-button').exists()).toBe(
-      true
-    );
+    expect(
+      wrapper.find('button[aria-label="Close channel details"]').exists()
+    ).toBe(true);
   });
 
   it('should render "add-people" button with "Add"', () => {
-    expect(
-      wrapper.find('button.channel-details__add-people-button').text()
-    ).toBe('Add');
+    expect(wrapper.find('button.channel-details__add-people-cta').text()).toBe(
+      'Add'
+    );
   });
 
   describe('about section', () => {
@@ -103,7 +103,7 @@ describe('<ChannelDetails />', () => {
     });
 
     it('should render "Created" text', () => {
-      expect(wrapper.find('Text.channel-details__created').text()).toBe(
+      expect(wrapper.find('Text.channel-details__date-created').text()).toBe(
         'Created Today'
       );
     });
@@ -150,7 +150,10 @@ describe('<ChannelDetails />', () => {
         type: 'CLOSE_CHANNEL_DETAILS',
       };
 
-      newWrapper.find('button.channel-details__close-button').simulate('click');
+      newWrapper
+        .find('button[type="button"]')
+        .first()
+        .simulate('click');
 
       expect(newStore.dispatch).toHaveBeenCalledTimes(1);
       expect(newStore.dispatch).toHaveBeenCalledWith(
@@ -164,7 +167,7 @@ describe('<ChannelDetails />', () => {
       };
 
       newWrapper
-        .find('button.channel-details__add-people-button')
+        .find('button.channel-details__add-people-cta')
         .simulate('click');
 
       expect(newStore.dispatch).toHaveBeenCalledTimes(1);

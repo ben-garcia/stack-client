@@ -1,4 +1,4 @@
-import { shallow, ShallowWrapper } from 'enzyme';
+import { mount, shallow, ShallowWrapper } from 'enzyme';
 import React from 'react';
 
 import FormInput from '.';
@@ -22,24 +22,33 @@ describe('<FormInput />', () => {
 
   describe('render a label element', () => {
     it('should contain "(Optional)" by default', () => {
-      const labelWrapper = wrapper.find('label');
+      const newWrapper = mount(
+        <FormInput
+          inputId="input-id"
+          label="this is a label"
+          required={false}
+          type="text"
+        />
+      );
+
+      const labelWrapper = newWrapper.find('label');
 
       expect(
         labelWrapper
-          .find('Text.field-label__message')
-          .dive()
+          .find('.form__message')
+          .first()
           .text()
-      ).toBe(' (Required)');
+      ).toBe(' (Optional)');
       expect(labelWrapper.text()).toMatch(/label/);
       expect(labelWrapper.prop('htmlFor')).toBe('input-id');
     });
 
     it('should contain with "(Required)" when "required" prop is set to false', () => {
-      const newWrapper = shallow(
+      const newWrapper = mount(
         <FormInput
           inputId="secret-id"
           label="this is a label"
-          required={false}
+          required
           type="text"
         />
       );
@@ -47,10 +56,10 @@ describe('<FormInput />', () => {
 
       expect(
         labelWrapper
-          .find('Text.field-label__message')
-          .dive()
+          .find('.form__message')
+          .first()
           .text()
-      ).toBe(' (Optional)');
+      ).toBe(' (Required)');
       expect(labelWrapper.text()).toMatch(/this is a label/);
       expect(labelWrapper.prop('htmlFor')).toBe('secret-id');
     });

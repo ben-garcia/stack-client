@@ -25,7 +25,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       role = undefined,
       tabIndex = undefined,
       title = undefined,
-      type = undefined,
+      type = 'button',
     },
     ref
   ) => {

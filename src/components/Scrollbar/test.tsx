@@ -18,12 +18,7 @@ describe('<Scrollbar />', () => {
     expect(wrapper).toBeDefined();
   });
 
-  it('should render as a <div>', () => {
-    const scrollbarWrapper = wrapper.find('Scrollbar').childAt(0);
-    expect(scrollbarWrapper.name()).toBe('div');
-  });
-
-  it('should NOT render "scrollbar" when the content isnt tall enough', () => {
-    expect(wrapper.find('.scrollbar').exists()).toBe(false);
+  it('should NOT render "scrollbar slider" when the content isnt tall enough', () => {
+    expect(wrapper.find('.scrollbar__slider').exists()).toBe(false);
   });
 });

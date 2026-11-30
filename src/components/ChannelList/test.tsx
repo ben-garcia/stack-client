@@ -39,9 +39,7 @@ describe('<ChannelList />', () => {
     const newWrapper = mountComponent(
       createStore(channelsReducer, stateWithThreeChannels as any)
     );
-    const textWrapper: ReactWrapper = newWrapper.find(
-      'span.channel-list__name'
-    );
+    const textWrapper: ReactWrapper = newWrapper.find('button[role="option"]');
 
     expect(textWrapper.text()).toBe('channelName');
   });

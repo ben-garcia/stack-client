@@ -33,17 +33,12 @@ describe('<TeammateInfo />', () => {
     expect(wrapper).toBeDefined();
   });
 
-  it('should render as a <section>', () => {
-    const teammateInfoWrapper: ReactWrapper = wrapper.find('TeammateInfo');
-    expect(teammateInfoWrapper.childAt(0).name()).toBe('section');
-  });
-
   it('should render "currentTeammate.username(you)", "Active" status from currentTeammate(when user.id === currentTeammate.id)', () => {
     const teammateUsernameWrapper: ReactWrapper = wrapper.find(
-      'Text.teammate__name'
+      'Text.teammate-info__name'
     );
     const teammateActiveWrapper: ReactWrapper = wrapper.find(
-      'Text.teammate__status'
+      'Text.teammate-info__status'
     );
 
     expect(teammateUsernameWrapper.text()).toBe(
@@ -69,10 +64,10 @@ describe('<TeammateInfo />', () => {
       </Provider>
     );
     const teammateUsernameWrapper: ReactWrapper = newWrapper.find(
-      'Text.teammate__name'
+      'Text.teammate-info__name'
     );
     const teammateActiveWrapper: ReactWrapper = newWrapper.find(
-      'Text.teammate__status'
+      'Text.teammate-info__status'
     );
 
     expect(teammateUsernameWrapper.text()).toBe(

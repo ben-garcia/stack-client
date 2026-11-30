@@ -164,7 +164,10 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
             creation. To keep the you current workspace, leave unchecked.
           </Text>
 
-          <Button disabled={submitButtonIsDisabled && !isSubmitting}>
+          <Button
+            disabled={submitButtonIsDisabled && !isSubmitting}
+            type="submit"
+          >
             {isSubmitting ? (
               <Icon color="white" isLoading size="sm" type="spinner" />
             ) : (

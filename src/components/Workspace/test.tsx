@@ -74,7 +74,7 @@ describe('<Workspace />', () => {
       expect(wrapper.find('Modal').exists()).toBe(false);
       expect(wrapper.find('MenuDrawer').exists()).toBe(false);
 
-      wrapper.find('button.workspace__inner').simulate('click');
+      wrapper.find('button.workspace__logout-trigger').simulate('click');
 
       expect(wrapper.find('Modal').exists()).toBe(true);
       expect(wrapper.find('MenuDrawer').exists()).toBe(true);

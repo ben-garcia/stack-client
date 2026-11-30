@@ -105,7 +105,7 @@ describe('<TeammatesList />', () => {
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
 
-    newWrapper.find('button.teammates-list__button').simulate('click');
+    newWrapper.find('button[role="option"]').simulate('click');
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(4);
     expect(storeWithSpy.dispatch).toHaveBeenNthCalledWith(
@@ -140,8 +140,8 @@ describe('<TeammatesList />', () => {
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
 
     newWrapper
-      .find('button.teammates-list__button')
-      .at(1)
+      .find('button[role="option"]')
+      .last()
       .simulate('click');
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);

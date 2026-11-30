@@ -64,7 +64,7 @@ describe('<WorkspaceInfo />', () => {
 
   it('should render "Details" button when there is a currentChannel and no currentTeammate', () => {
     const channelDetailsButtonWrapper: ReactWrapper = wrapper.find(
-      'Text.details-button__text'
+      'button[aria-label="Show channel details"]'
     );
 
     expect(channelDetailsButtonWrapper.exists()).toBe(true);
@@ -111,7 +111,7 @@ describe('<WorkspaceInfo />', () => {
 
     it('should render hamburger button when viewport.isPhone === true', () => {
       const hamburgerButtonWrapper: ReactWrapper = newWrapper.find(
-        'button.hamburger-button'
+        'button[aria-label="Open sidebar menu"]'
       );
 
       expect(hamburgerButtonWrapper.exists()).toBe(true);
@@ -131,7 +131,9 @@ describe('<WorkspaceInfo />', () => {
         type: 'OPEN_MOBILE_SIDEBAR',
       };
 
-      wrapperNew.find('button.hamburger-button').simulate('click');
+      wrapperNew
+        .find('button[aria-label="Open sidebar menu"]')
+        .simulate('click');
 
       expect(storeMock.dispatch).toHaveBeenCalledTimes(1);
       expect(storeMock.dispatch).toHaveBeenCalledWith(
@@ -147,7 +149,7 @@ describe('<WorkspaceInfo />', () => {
       const storeMock = createStore(rootReducer, newState as any);
       const wrapperNew = mountComponent(storeMock);
       const hamburgerButtonWrapper: ReactWrapper = wrapperNew.find(
-        'button.hamburger-button'
+        'button[aria-label="Open sidebar menu"]'
       );
 
       expect(hamburgerButtonWrapper.exists()).toBe(true);
@@ -167,7 +169,9 @@ describe('<WorkspaceInfo />', () => {
         type: 'OPEN_MOBILE_SIDEBAR',
       };
 
-      wrapperNew.find('button.hamburger-button').simulate('click');
+      wrapperNew
+        .find('button[aria-label="Open sidebar menu"]')
+        .simulate('click');
 
       expect(storeMock.dispatch).toHaveBeenCalledTimes(1);
       expect(storeMock.dispatch).toHaveBeenCalledWith(
@@ -208,7 +212,9 @@ describe('<WorkspaceInfo />', () => {
       type: 'OPEN_CHANNEL_DETAILS',
     };
 
-    newWrapper.find('button.details-button').simulate('click');
+    newWrapper
+      .find('button[aria-label="Show channel details"]')
+      .simulate('click');
 
     expect(newMockStore.dispatch).toHaveBeenCalledTimes(1);
     expect(newMockStore.dispatch).toHaveBeenCalledWith(

@@ -71,24 +71,28 @@ describe('<ChannelView />', () => {
     wrapper = mountComponent();
   });
 
-  it('should be defined', () => {
-    expect(wrapper).toBeDefined();
-  });
-
   it('should render currentChannel.name', () => {
-    expect(wrapper.find('Text.channel-view__name').text()).toBe(
+    expect(wrapper.find('div.channel-view__channel-name').text()).toBe(
       mockState.currentChannel.name
     );
   });
 
   it('should render currentChannel.createdAt', () => {
-    expect(wrapper.find('div.channel-view__inner').text()).toMatch(
-      'You created this channel onToday'
-    );
+    expect(
+      wrapper
+        .find('div.text')
+        .first()
+        .text()
+    ).toMatch('You created this channel onToday');
   });
 
   it('should render currentChannel.description', () => {
-    expect(wrapper.find('div.channel-view__inner').text()).toMatch(
+    expect(
+      wrapper
+        .find('div.text')
+        .first()
+        .text()
+    ).toContain(
       `This is the very beginning of the${mockState.currentChannel.name}`
     );
   });
@@ -104,7 +108,9 @@ describe('<ChannelView />', () => {
 
     const newWrapper = mountComponent(newStore);
 
-    newWrapper.find('button.channel-view__edit-button').simulate('click');
+    newWrapper
+      .find('button[title="Edit Channel Description"]')
+      .simulate('click');
 
     expect(newStore.dispatch).toHaveBeenCalledTimes(1);
     expect(newStore.dispatch).toHaveBeenCalledWith(
@@ -123,7 +129,9 @@ describe('<ChannelView />', () => {
       expect(wrapper.find('Modal').exists()).toBe(false);
       expect(wrapper.find('EditChannelDescription').exists()).toBe(false);
 
-      wrapper.find('button.channel-view__edit-button').simulate('click');
+      wrapper
+        .find('button[title="Edit Channel Description"]')
+        .simulate('click');
 
       expect(wrapper.find('Modal').exists()).toBe(true);
       expect(wrapper.find('EditChannelDescription').exists()).toBe(true);
@@ -132,7 +140,7 @@ describe('<ChannelView />', () => {
     it('should render <Modal> with <AddPeople> when "user-icon" is clicked', () => {
       expect(wrapper.find('AddPeople').exists()).toBe(false);
 
-      wrapper.find('button.channel-view__user-icon').simulate('click');
+      wrapper.find('button[title="Add people to channel."]').simulate('click');
 
       expect(wrapper.find('AddPeople').exists()).toBe(true);
     });

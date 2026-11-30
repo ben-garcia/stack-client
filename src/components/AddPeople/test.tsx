@@ -96,7 +96,7 @@ describe('<AddPeople />', () => {
 
     const newWrapper = mountComponent(newStore);
 
-    newWrapper.find('button.form__open-invite-button').simulate('click');
+    newWrapper.find('button.form__invite-people-cta').simulate('click');
 
     expect(newStore.dispatch).toHaveBeenCalledTimes(2);
     expect(newStore.dispatch).toHaveBeenNthCalledWith(

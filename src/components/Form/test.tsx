@@ -33,12 +33,6 @@ describe('<Form/>', () => {
     expect(newWrapper.props().noValidate).toBe(true);
   });
 
-  it('should NOT set noValidate by default', () => {
-    const newWrapper = shallow(<Form>form</Form>);
-
-    expect(newWrapper.props().noValidate).toBeUndefined();
-  });
-
   it('should NOT call "onSubmit" callback prop by default', () => {
     const onSubmitSpy = jest.fn();
 

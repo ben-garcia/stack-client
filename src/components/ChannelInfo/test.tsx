@@ -55,13 +55,13 @@ describe('<ChannelInfo />', () => {
 
   it('should render name, topic from currentChannel and membersSize', () => {
     const channelTopicWrapper: ReactWrapper = wrapper.find(
-      'Text.channel__topic'
+      'Text.channel-info__topic'
     );
     const channelNameWrapper: ReactWrapper = wrapper
-      .find('.channel__name')
-      .find('Text');
+      .find('div.channel-info__name')
+      .find('div.text');
     const membersSizeWrapper: ReactWrapper = wrapper.find(
-      'Text.channel__members-count'
+      'span.channel-info__members-count'
     );
     const { topic: expectedChannelTopic } = mockState.currentChannel;
 
@@ -84,13 +84,13 @@ describe('<ChannelInfo />', () => {
       </Provider>
     );
     const channelTopicWrapper: ReactWrapper = newWrapper.find(
-      'Text.channel__topic'
+      'div.channel-info__topic'
     );
     const channelNameWrapper: ReactWrapper = newWrapper
-      .find('.channel__name')
-      .find('Text');
+      .find('div.channel-info__name')
+      .find('div.text');
     const membersSizeWrapper: ReactWrapper = newWrapper.find(
-      'Text.channel__members-count'
+      'span.channel-info__members-count'
     );
 
     expect(channelTopicWrapper.text()).toBe('Add a topic');
@@ -112,7 +112,9 @@ describe('<ChannelInfo />', () => {
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
 
-    newWrapper.find('button.channel__edit-topic').simulate('click');
+    newWrapper
+      .find('button[aria-label="Edit channel topic"]')
+      .simulate('click');
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(1);
     expect(storeWithSpy.dispatch).toHaveBeenNthCalledWith(
@@ -131,7 +133,7 @@ describe('<ChannelInfo />', () => {
     expect(wrapper.find('Modal').length).toBe(0);
     expect(wrapper.find('Modal').find('EditChannelTopic').length).toBe(0);
 
-    wrapper.find('button.channel__edit-topic').simulate('click');
+    wrapper.find('button[aria-label="Edit channel topic"]').simulate('click');
 
     expect(wrapper.find('Modal').length).toBe(1);
     expect(wrapper.find('Modal').find('EditChannelTopic').length).toBe(1);

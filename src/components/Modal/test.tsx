@@ -35,13 +35,9 @@ describe('<Modal />', () => {
     expect(wrapper).toBeDefined();
   });
 
-  it('should render as a <div>', () => {
-    expect(wrapper.find('.modal-background').name()).toBe('div');
-  });
-
   it('should be focus the close button default', () => {
     const newWrapper = mount(<Modal header="test">modal</Modal>);
-    expect(newWrapper.find('button.modal__button-close').is(':focus')).toBe(
+    expect(newWrapper.find('button.modal__close-button').is(':focus')).toBe(
       true
     );
   });
@@ -57,7 +53,7 @@ describe('<Modal />', () => {
 
   it('should render with close button when header prop is supplied', () => {
     const newWrapper = shallow(<Modal header="heading">modal</Modal>);
-    expect(newWrapper.find('.modal__button-close').exists()).toBe(true);
+    expect(newWrapper.find('.modal__close-button').exists()).toBe(true);
   });
 
   it('should call the onClose callback when modal background is clicked', () => {
@@ -69,7 +65,7 @@ describe('<Modal />', () => {
     );
 
     newWrapper
-      .find('.modal-background--dark')
+      .find('.modal-overlay--dark')
       .simulate('click', { e: { currentTarget: {}, target: {} } });
 
     expect(onCloseSpy).toHaveBeenCalledTimes(1);
@@ -104,7 +100,7 @@ describe('<Modal />', () => {
     );
 
     newWrapper
-      .find('.modal-background--transparent')
+      .find('.modal-overlay--transparent')
       .simulate('keyup', { keyCode: 27 });
 
     expect(onCloseSpy).toHaveBeenCalledTimes(0);

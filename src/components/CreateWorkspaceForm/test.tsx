@@ -62,9 +62,7 @@ describe('<CreateWorkspaceForm />', () => {
   });
 
   it('should render the correct sub header', () => {
-    const textWrapper: ReactWrapper = wrapper.find(
-      'Text.create-workspace__sub-header'
-    );
+    const textWrapper: ReactWrapper = wrapper.find('p');
     expect(textWrapper.first().text()).toBe(
       'Workspaces are where you set up your team for a particular project. Then you can split up the work via channels.'
     );
