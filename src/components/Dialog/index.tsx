@@ -27,7 +27,7 @@ const Dialog: React.FC<DialogProps> = ({
       <ul className="dialog__items">
         {content.map(error => (
           <li key={error}>
-            <Text tag="div" className="dialog-list__item">
+            <Text tag="div" className="dialog__item">
               {error}
             </Text>
           </li>
