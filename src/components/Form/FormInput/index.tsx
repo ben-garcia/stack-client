@@ -12,8 +12,9 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
       inputId,
       className = '',
       error = [],
-      onChange,
       onBlur,
+      onChange,
+      onFocus,
       value = '',
       required = true,
     },
@@ -30,11 +31,11 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
         <label className="form__label" htmlFor={inputId}>
           {label}
           {required ? (
-            <Text tag="span" size="xm" className="form__message">
+            <Text ariaHidden className="form__message" tag="span" size="xm">
               {' (Required)'}
             </Text>
           ) : (
-            <Text tag="span" size="xm" className="form__message">
+            <Text ariaHidden className="form__message" tag="span" size="xm">
               {' (Optional)'}
             </Text>
           )}
@@ -44,20 +45,19 @@ const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           aria-invalid={hasError}
           className="form__input"
           id={inputId}
-          onChange={onChange}
           onBlur={onBlur}
+          onChange={onChange}
+          onFocus={onFocus}
           name={inputId}
           ref={ref}
           type={type}
           value={value}
         />
-        {/* In order for screen readers to announce the error,
-          this div must be in the DOM. */}
-        <div aria-live="polite" id={errorId}>
-          {hasError && (
+        {hasError && (
+          <div aria-live="polite" aria-atomic="true" id={errorId}>
             <Dialog failure className="form__field--error" content={error} />
-          )}
-        </div>
+          </div>
+        )}
       </div>
     );
   }
