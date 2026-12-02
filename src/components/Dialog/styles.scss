@@ -8,12 +8,13 @@
 
   &__items {
     margin: 0.3rem 0;
-    list-style-type: circle;
+    list-style-type: disc;
     list-style-position: inside;
   }
 
   &__item {
     display: inline;
+    font-weight: 700;
   }
 
   &--success {

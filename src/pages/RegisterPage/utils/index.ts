@@ -10,13 +10,13 @@ export const emailSchema: yup.StringSchema<string> = yup
 export const usernameSchema: yup.StringSchema<string> = yup
   .string()
   .trim()
-  .min(5, 'minumum length of 6')
+  .min(6, 'minumum length of 6')
   .required();
 
 export const passwordSchema: yup.StringSchema<string> = yup
   .string()
   .trim()
-  .min(5, 'minumum length of 6')
+  .min(6, 'minumum length of 6')
   .required();
 
 export const newUserSchema: yup.ObjectSchema<User> = yup.object().shape({

@@ -20,10 +20,13 @@ const useInitialFocus = <T extends HTMLElement>() => {
   useEffect(() => {
     if (!initialRef.current) return;
 
-    setTimeout(() => {
+    const timerId = setTimeout(() => {
       initialRef.current!.focus();
     }, 0);
-  }, [initialRef.current]);
+
+    // eslint-disable-next-line
+    return () => clearTimeout(timerId);
+  }, []);
 
   return initialRef;
 };

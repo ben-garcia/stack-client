@@ -1,13 +1,56 @@
-import React, { useState } from 'react';
+import React, {
+  ChangeEvent,
+  FC,
+  FocusEvent,
+  FormEvent,
+  useRef,
+  useState,
+} from 'react';
 
 import { sendRequest } from 'api';
-import { Button, Form, Icon, Text } from 'components';
+import { Button, Dialog, Form, Icon, Text } from 'components';
 import useInitialFocus from 'hooks/useInitialFocus';
 import { emailSchema, usernameSchema, passwordSchema } from './utils';
 import { RegisterPageProps, User, UserErrors } from './types';
 import './styles.scss';
 
-const RegisterPage: React.FC<RegisterPageProps> = ({
+type FieldName = 'email' | 'username' | 'password';
+type FieldBooleanMap = Record<FieldName, boolean>;
+type SchemaType =
+  | typeof emailSchema
+  | typeof usernameSchema
+  | typeof passwordSchema;
+type FieldSchemaMap = Record<FieldName, SchemaType>;
+
+const emptyErrors: UserErrors = {
+  email: [],
+  username: [],
+  password: [],
+  response: [],
+};
+
+// Track that each field has been focused.
+// when true, validation is triggered on input change.
+const initialFieldMap: FieldBooleanMap = {
+  email: false,
+  username: false,
+  password: false,
+};
+
+const allFieldMap: FieldBooleanMap = {
+  email: true,
+  username: true,
+  password: true,
+};
+
+// Map field to it's validation schema
+const fieldSchemaMap: FieldSchemaMap = {
+  email: emailSchema,
+  username: usernameSchema,
+  password: passwordSchema,
+};
+
+const RegisterPage: FC<RegisterPageProps> = ({
   setRegisterModalIsOpen,
   setLoginModalIsOpen,
   modalId = undefined,
@@ -17,235 +60,168 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
     username: '',
     password: '',
   });
-  const [errors, setErrors] = useState<UserErrors>({
-    email: [],
-    username: [],
-    password: [],
-    response: [],
-  });
-  const [buttonIsDisabled, setButtonIsDisabled] = useState<boolean>(true);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [errors, setErrors] = useState<UserErrors>(emptyErrors);
+  const [focusedFields, setFocusedFields] = useState<FieldBooleanMap>(
+    initialFieldMap
+  );
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const emailInitialRef = useInitialFocus<HTMLInputElement>();
 
-  /**
-   *
-   * @param targetName name of the target
-   *
-   * returns all errors when validating
-   */
-  const validateField = async (targetName: string) => {
+  // Tracks whether each field has already had its first focus event.
+  const initialFocusSeenRef = useRef<FieldBooleanMap>({ ...initialFieldMap });
+
+  const isFieldName = (name: string): name is FieldName =>
+    name === 'email' || name === 'username' || name === 'password';
+
+  const validateField = async (
+    field: FieldName,
+    value: string
+  ): Promise<string[]> => {
     try {
-      if (targetName === 'email') {
-        await emailSchema.validate(user.email, { abortEarly: false });
-      } else if (targetName === 'username') {
-        await usernameSchema.validate(user.username, { abortEarly: false });
-      } else if (targetName === 'password') {
-        await passwordSchema.validate(user.password, { abortEarly: false });
-      }
+      await fieldSchemaMap[field].validate(value, { abortEarly: false });
+      setErrors(prev => ({
+        ...prev,
+        [field]: [],
+      }));
+      return [];
     } catch (err) {
-      if (targetName === 'email') {
-        setErrors({
-          ...errors,
-          email: [...(err as any).errors],
-        });
-      } else if (targetName === 'username') {
-        setErrors({
-          ...errors,
-          username: [...(err as any).errors],
-        });
-      } else if (targetName === 'password') {
-        setErrors({
-          ...errors,
-          password: [...(err as any).errors],
-        });
-      }
-      setIsSubmitting(false);
+      const fieldErrors: string[] = Array.isArray((err as any)?.errors)
+        ? (err as any).errors
+        : ['Invalid value'];
+      setErrors(prev => ({
+        ...prev,
+        [field]: fieldErrors,
+      }));
+      return fieldErrors;
     }
   };
 
-  /**
-   *
-   * @param targetName e.target.name
-   *
-   * @return true if input in valid,
-   * false if input is not valid, or null otherwise
-   *
-   */
-  const isFieldValid = (targetName: string) => {
-    if (targetName === 'email') {
-      return emailSchema.isValidSync(user.email);
+  const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
+    const field = e.target.name;
+    if (!isFieldName(field)) return;
+
+    if (!initialFocusSeenRef.current[field]) {
+      // Field has been focused.
+      initialFocusSeenRef.current[field] = true;
+      return;
     }
-    if (targetName === 'username') {
-      return usernameSchema.isValidSync(user.username);
-    }
-    if (targetName === 'password') {
-      return passwordSchema.isValidSync(user.password);
-    }
-    return null;
+
+    setFocusedFields(prev => ({
+      ...prev,
+      [field]: true,
+    }));
   };
 
-  /**
-   *
-   * @param e React.ChangeEvent<HTMLInputElement>
-   *
-   * update state
-   */
+  const handleChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const field = e.target.name;
+    const newValue = e.target.value;
+    if (!isFieldName(field)) return;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // if there are any errors, then submit button must be disabled
-    if (
-      errors.email.length > 0 ||
-      errors.username.length > 0 ||
-      errors.password.length > 0
-    ) {
-      setButtonIsDisabled(true);
-    }
-
-    if (
-      isFieldValid('email') &&
-      isFieldValid('username') &&
-      isFieldValid('password')
-    ) {
-      setErrors({
-        email: [],
-        username: [],
-        password: [],
-        response: [],
-      });
-      setButtonIsDisabled(false);
-    }
-
-    if (e.target.name === 'email') {
-      setUser({
-        ...user,
-        email: e.target.value,
-      });
-      if (isFieldValid('email')) {
-        setErrors({
-          ...errors,
-          email: [],
-        });
-      } else {
-        validateField('email');
-      }
-    } else if (e.target.name === 'username') {
-      setUser({
-        ...user,
-        username: e.target.value,
-      });
-      if (isFieldValid('username')) {
-        setErrors({
-          ...errors,
-          username: [],
-        });
-      } else {
-        validateField('username');
-      }
-    } else if (e.target.name === 'password') {
-      setUser({
-        ...user,
-        password: e.target.value,
-      });
-      if (isFieldValid('password')) {
-        setErrors({
-          ...errors,
-          password: [],
-        });
-      } else {
-        validateField('password');
-      }
-    }
-  };
-
-  /**
-   *
-   * @param e FocusEvent<HTMLInputElement>
-   */
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) =>
-    validateField(e.target.name);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+    setUser(prev => ({
+      ...prev,
+      [field]: newValue,
+    }));
 
     if (errors.response.length > 0) {
-      setErrors({
-        email: [],
-        username: [],
-        password: [],
+      setErrors(prev => ({
+        ...prev,
         response: [],
-      });
+      }));
+    }
+
+    if (focusedFields[field]) {
+      // validated ONLY if field has previously been focused.
+      await validateField(field, newValue);
+    }
+  };
+
+  const handleBlur = async (e: FocusEvent<HTMLInputElement>) => {
+    const field = e.target.name;
+    if (!isFieldName(field)) return;
+
+    // await validateField(field, user[field]);
+    await validateField(field, e.target.value);
+  };
+
+  const isFormValid =
+    emailSchema.isValidSync(user.email) &&
+    usernameSchema.isValidSync(user.username) &&
+    passwordSchema.isValidSync(user.password);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); // prevent page relaad
+
+    if (isSubmitting) return; // prevent simultaneous submitting
+
+    // reset state
+    initialFocusSeenRef.current = { ...allFieldMap };
+    setFocusedFields(allFieldMap);
+    setErrors(prev => ({
+      ...prev,
+      response: [],
+    }));
+    setIsSubmitting(true);
+
+    const [emailErrs, usernameErrs, passwordErrs] = await Promise.all([
+      validateField('email', user.email),
+      validateField('username', user.username),
+      validateField('password', user.password),
+    ]);
+
+    if (
+      emailErrs.length > 0 ||
+      usernameErrs.length > 0 ||
+      passwordErrs.length > 0
+    ) {
+      setIsSubmitting(false);
+      return;
     }
 
     try {
-      // disable the button
-      setButtonIsDisabled(true);
-      // show loading spinner icon
-      setIsSubmitting(true);
+      await sendRequest({
+        method: 'POST',
+        url: '/auth/register',
+        data: { ...user },
+      });
 
-      await validateField(user.email);
-      await validateField(user.username);
-      await validateField(user.password);
-
-      if (!buttonIsDisabled) {
-        await sendRequest({
-          method: 'POST',
-          url: '/auth/register',
-          data: {
-            ...user,
-          },
-        });
-
-        // close the register modal and show the login modal
-        setRegisterModalIsOpen(false);
-        setLoginModalIsOpen(true);
-      }
+      setIsSubmitting(false);
+      setRegisterModalIsOpen(false);
+      setLoginModalIsOpen(true);
     } catch (err) {
       // eslint-disable-next-line
       console.log('handleSubmit error: ', { err });
 
-      if ((err as any).response) {
-        if (typeof (err as any).response.data.error !== 'string') {
-          setErrors({
-            email: [],
-            username: [],
-            password: [],
-            response: [...(err as any).response.data.error],
-          });
-        } else {
-          setErrors({
-            email: [],
-            username: [],
-            password: [],
-            response: [(err as any).response.data.error],
-          });
-        }
-      } else {
-        setErrors({
-          email: [],
-          username: [],
-          password: [],
-          response: [(err as any).message],
-        });
-      }
+      const apiError = (err as any)?.response?.data?.error;
+      // eslint-disable-next-line
+      const responseErrors = Array.isArray(apiError)
+        ? apiError
+        : typeof apiError === 'string'
+        ? [apiError]
+        : [(err as Error)?.message || 'Registration failed. Please try again.'];
+
+      setErrors(prev => ({
+        ...prev,
+        response: responseErrors,
+      }));
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div role="alert" className="register-page">
+    <div className="register-page">
+      {/* Render api response error messages. */}
       {errors.response.length > 0 && (
-        <div className="register-page__error">
-          {errors.response.map((err: string) => (
-            <Text key={err}>{err}</Text>
-          ))}
+        <div role="alert" className="register-page__error">
+          <Dialog content={errors.response} failure />
         </div>
       )}
+
       <Form onSubmit={handleSubmit}>
         <Text
           modalId={`modal-${modalId}__description`}
           className="form__description"
         >
-          Create you account.
+          Create your account.
         </Text>
 
         <Form.Group className="form-group" flexDirection="column">
@@ -254,6 +230,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
             className="form-input"
             inputId="email"
             label="email"
+            onFocus={handleFocus}
             onChange={handleChange}
             onBlur={handleBlur}
             ref={emailInitialRef}
@@ -266,6 +243,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
             error={errors.username}
             inputId="username"
             label="username"
+            onFocus={handleFocus}
             onChange={handleChange}
             onBlur={handleBlur}
             type="text"
@@ -274,6 +252,7 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
 
           <Form.Input
             className="form-input"
+            onFocus={handleFocus}
             onChange={handleChange}
             onBlur={handleBlur}
             inputId="password"
@@ -285,18 +264,18 @@ const RegisterPage: React.FC<RegisterPageProps> = ({
         </Form.Group>
 
         <Button
+          type="button"
           className="register-page__test-account-button"
           color="transparent"
           onClick={() => {
             setRegisterModalIsOpen(false);
             setLoginModalIsOpen(true);
           }}
-          type="button"
         >
           Login using a test account!
         </Button>
 
-        <Button type="submit" disabled={buttonIsDisabled && !isSubmitting}>
+        <Button type="submit" disabled={isSubmitting || !isFormValid}>
           {isSubmitting ? (
             <Icon color="white" isLoading size="sm" type="spinner" />
           ) : (
