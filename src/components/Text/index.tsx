@@ -5,6 +5,7 @@ import './styles.scss';
 
 const Text: FC<TextProps> = ({
   ariaLabel = undefined,
+  ariaHidden = undefined,
   children,
   className = '',
   modalId = undefined,
@@ -34,6 +35,7 @@ const Text: FC<TextProps> = ({
   return (
     <ElementToRender
       aria-label={ariaLabel}
+      aria-hidden={ariaHidden}
       id={modalId}
       className={classesToAdd}
     >

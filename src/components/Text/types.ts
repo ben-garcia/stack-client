@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 
 export interface TextProps {
   ariaLabel?: string;
+  ariaHidden?: boolean;
   children: ReactNode;
   className?: string;
   modalId?: string;
