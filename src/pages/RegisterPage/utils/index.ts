@@ -1,26 +1,27 @@
 import * as yup from 'yup';
 
-import { User } from '../types';
-
-export const emailSchema: yup.StringSchema<string> = yup
-  .string()
-  .email()
-  .required();
-
-export const usernameSchema: yup.StringSchema<string> = yup
+const emailSchema: yup.StringSchema<string> = yup
   .string()
   .trim()
-  .min(6, 'minumum length of 6')
-  .required();
+  .email('Email must be a valid email address.')
+  .required('Email is a required field.');
 
-export const passwordSchema: yup.StringSchema<string> = yup
+const usernameSchema: yup.StringSchema<string> = yup
   .string()
   .trim()
-  .min(6, 'minumum length of 6')
-  .required();
+  .min(6, 'Username must be at least 6 characters long.')
+  .required('Username is a required field.');
 
-export const newUserSchema: yup.ObjectSchema<User> = yup.object().shape({
+const passwordSchema: yup.StringSchema<string> = yup
+  .string()
+  .trim()
+  .min(6, 'Password must be at least 6 characters long.')
+  .required('Password is a required field.');
+
+const userSchema = {
   email: emailSchema,
   username: usernameSchema,
   password: passwordSchema,
-});
+};
+
+export default userSchema;
