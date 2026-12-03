@@ -49,7 +49,7 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
       setWorkspaceNameError('');
     } else {
       setSubmitButtonIsDisabled(true);
-      setWorkspaceNameError('Required');
+      setWorkspaceNameError('Name is a required field.');
     }
     setWorkspaceName(e.target.value);
   };
