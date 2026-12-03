@@ -2,6 +2,7 @@ import {
   ChangeEvent,
   FocusEvent,
   FormEvent,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -94,6 +95,16 @@ const useForm = <T extends Record<string, string>>(
   const initialFocusSeenRef = useRef<Fields<T>>(
     createInitialFields(initialFieldValues)
   );
+  // Track when component is unmounted.
+  // FIXES: Warning: Can't perform a React state update on an unmounted component.
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   const isFieldName = (name: string): name is Extract<keyof T, string> =>
     Object.prototype.hasOwnProperty.call(initialFieldValues, name);
@@ -114,15 +125,14 @@ const useForm = <T extends Record<string, string>>(
   ): Promise<string[]> => {
     try {
       await schema[field].validate(value, { abortEarly: false });
-      setFieldErrors(field, []);
+      if (isMountedRef.current) setFieldErrors(field, []);
       return [];
     } catch (error) {
       const yupError = error as { errors?: unknown };
       const fieldErrors: string[] = Array.isArray(yupError?.errors)
         ? yupError.errors.map(String)
         : ['Invalid value'];
-
-      setFieldErrors(field, fieldErrors);
+      if (isMountedRef.current) setFieldErrors(field, fieldErrors);
       return fieldErrors;
     }
   };
@@ -192,19 +202,21 @@ const useForm = <T extends Record<string, string>>(
     );
 
     if (hasValidationErrors) {
-      setIsSubmitting(false);
+      if (isMountedRef.current) setIsSubmitting(false);
       return;
     }
 
     try {
       await onSubmit(values);
     } catch (err) {
-      setErrors(prev => ({
-        ...prev,
-        response: extractApiErrors(err),
-      }));
+      if (isMountedRef.current) {
+        setErrors(prev => ({
+          ...prev,
+          response: extractApiErrors(err),
+        }));
+      }
     } finally {
-      setIsSubmitting(false);
+      if (isMountedRef.current) setIsSubmitting(false);
     }
   };
 
