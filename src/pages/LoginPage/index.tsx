@@ -1,127 +1,76 @@
-import React, { useState } from 'react';
+import React, { FC } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
+import { Button, Dialog, Form, Icon, Text } from 'components';
 import useInitialFocus from 'hooks/useInitialFocus';
-import { Button, Form, Icon, Text } from 'components';
+import useForm from 'hooks/useForm';
+import { userSchema } from 'utils';
 import { userLoggedIn } from 'store/user';
 import { requestUserWorkspaces } from 'store/workspaces';
-import { LoginPageProps, User, UserErrors } from './types';
+import { LoginPageProps, User } from './types';
 import './styles.scss';
 
-const LoginPage: React.FC<LoginPageProps> = ({
+const initialUser: User = {
+  email: '',
+  password: '',
+};
+
+const partialUserSchema = {
+  email: userSchema.email,
+  password: userSchema.password,
+};
+
+const LoginPage: FC<LoginPageProps> = ({
   setRegisterModalIsOpen,
   setLoginModalIsOpen,
   modalId = undefined,
 }) => {
   const dispatch: Dispatch = useDispatch();
-  const [user, setUser] = useState<User>({
-    email: '',
-    password: '',
-  });
-  const [errors, setErrors] = useState<UserErrors>({
-    email: [],
-    password: [],
-    response: [],
-  });
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const emailInitialRef = useInitialFocus<HTMLInputElement>();
   const history = useHistory();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUser({
-      ...user,
-      [e.target.name]: e.target.value,
+  const onSubmit = async (values: User) => {
+    const {
+      data: { user },
+    } = await sendRequest({
+      method: 'POST',
+      url: '/auth/login',
+      data: values,
     });
+
+    // save user to localStorage
+    localStorage.setItem('user', JSON.stringify(user));
+
+    // dispatch the action to update the user.isLoggedIn
+    dispatch(userLoggedIn(user));
+
+    // dispatch the action to get user's workspaces
+    dispatch(requestUserWorkspaces());
+
+    // when a successfull response from the server
+    // redirect to dashboard
+    history.replace('/dashboard');
   };
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    // prevent page reload
-    e.preventDefault();
-
-    if (user.email.length < 6) {
-      // set the email error
-      setErrors(previousState => ({
-        ...previousState,
-        email: ['Email must be at least 6 characters long'],
-      }));
-    }
-
-    if (user.password.length < 6) {
-      // set the password error
-      setErrors(previousState => ({
-        ...previousState,
-        password: ['Password must be at least 6 characters long'],
-      }));
-    }
-
-    if (errors.email.length > 0 && user.email.length >= 6) {
-      // reset email error message
-      setErrors({
-        ...errors,
-        email: [],
-      });
-    }
-
-    if (errors.password.length > 0 && user.password.length >= 6) {
-      // reset password error message
-      setErrors({
-        ...errors,
-        password: [],
-      });
-    }
-
-    // send the request when length requirements have been met
-    if (user.email.length >= 6 && user.password.length >= 6) {
-      try {
-        setIsSubmitting(true);
-
-        const response = await sendRequest({
-          method: 'POST',
-          url: '/auth/login',
-          data: {
-            ...user,
-          },
-        });
-
-        // save user to localStorage
-        localStorage.setItem('user', JSON.stringify(response.data.user));
-
-        // dispatch the action to update the user.isLoggedIn
-        dispatch(userLoggedIn(response.data.user));
-
-        // dispatch the action to get user's workspaces
-        dispatch(requestUserWorkspaces());
-
-        // when a successfull response from the server
-        // redirect to dashboard
-        history.replace('/dashboard');
-      } catch (err) {
-        // eslint-disable-next-line
-        console.log('handleSubmit error: ', { err });
-        if ((err as any).response) {
-          setErrors({
-            email: [],
-            password: [],
-            response: [(err as any).response.data.error],
-          });
-        } else {
-          setErrors({
-            email: [],
-            password: [],
-            response: [(err as any).message],
-          });
-        }
-        setIsSubmitting(false);
-      }
-    }
-  };
-
+  const {
+    errors,
+    handleBlur,
+    handleChange,
+    handleFocus,
+    handleSubmit,
+    isSubmitting,
+    isFormValid,
+    values: user,
+  } = useForm<User>(initialUser, partialUserSchema, onSubmit);
   return (
-    <div role="alert" className="login-page">
-      {errors.response.length > 0 && (
-        <div className="login-page__error">{errors.response[0]}</div>
+    <div className="login-page">
+      {/* Render api response error messages. */}
+      {errors.response && errors.response.length > 0 && (
+        <div role="alert" className="login-page__error">
+          <Dialog content={errors.response} failure />
+        </div>
       )}
 
       <Form onSubmit={handleSubmit}>
@@ -138,7 +87,9 @@ const LoginPage: React.FC<LoginPageProps> = ({
             error={errors.email}
             inputId="email"
             label="email"
+            onBlur={handleBlur}
             onChange={handleChange}
+            onFocus={handleFocus}
             ref={emailInitialRef}
             type="email"
             value={user.email}
@@ -149,9 +100,11 @@ const LoginPage: React.FC<LoginPageProps> = ({
             error={errors.password}
             inputId="password"
             label="password"
+            onFocus={handleFocus}
             onChange={handleChange}
-            value={user.password}
+            onBlur={handleBlur}
             type="password"
+            value={user.password}
           />
         </Form.Group>
 
@@ -181,7 +134,7 @@ const LoginPage: React.FC<LoginPageProps> = ({
           </div>
         </div>
 
-        <Button type="submit">
+        <Button type="submit" disabled={isSubmitting || !isFormValid}>
           {isSubmitting ? (
             <Icon color="white" isLoading size="sm" type="spinner" />
           ) : (

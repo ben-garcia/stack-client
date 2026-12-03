@@ -4,7 +4,7 @@ import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
 import useInitialFocus from 'hooks/useInitialFocus';
 import useForm from 'hooks/useForm';
-import userSchema from './utils';
+import { userSchema } from 'utils';
 import { RegisterPageProps, User } from './types';
 import './styles.scss';
 
@@ -60,8 +60,8 @@ const RegisterPage: FC<RegisterPageProps> = ({
 
         <Form.Group className="form-group" flexDirection="column">
           <Form.Input
-            error={errors.email}
             className="form-input"
+            error={errors.email}
             inputId="email"
             label="email"
             onFocus={handleFocus}
