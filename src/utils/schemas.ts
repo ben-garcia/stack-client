@@ -35,3 +35,20 @@ const workspaceNameSchema: yup.StringSchema<string> = yup
 export const workspaceSchema = {
   name: workspaceNameSchema,
 };
+
+// CreateChannelForm
+const channelNameSchema: yup.StringSchema<string> = yup
+  .string()
+  .trim()
+  .min(4, 'Name must be at least 4 characters long.')
+  .required('Name is a required field.');
+
+const channelDescriptionSchema: yup.StringSchema<string> = yup
+  .string()
+  .trim()
+  .required('Description is a required field.');
+
+export const channelSchema = {
+  description: channelDescriptionSchema,
+  name: channelNameSchema,
+};

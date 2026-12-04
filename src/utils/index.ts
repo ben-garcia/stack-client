@@ -1,2 +1,2 @@
 export { getTime, printFormattedDate } from './dateTime';
-export { userSchema, workspaceSchema } from './schemas';
+export { channelSchema, userSchema, workspaceSchema } from './schemas';
