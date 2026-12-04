@@ -121,12 +121,24 @@
     color: $color-blue-active;
   }
 
-  &__member-count {
+  &__members-info {
+    background-color: rgba($color-dark-grey, 0.05);
+    padding: 0.2rem;
+  }
+
+  &__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__members-badge {
     background-color: $primary-color;
     border-radius: 100%;
     color: $background-color;
     font-size: 0.75rem;
     font-weight: 700;
+    display: inline-block;
     height: 15px;
     margin-right: 0.7rem;
     width: 15px;

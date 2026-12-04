@@ -255,12 +255,12 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
               Members
             </Text>
 
-            <div className="channel-details__members-info">
+            <div className="channel-details__container">
               <Text
                 ariaLabel={`${members.length}${
                   members.length === 1 ? ' member' : ' members'
                 }`}
-                className="channel-details__member-count"
+                className="channel-details__members-badge"
                 size="xm"
                 tag="span"
               >
