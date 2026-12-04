@@ -125,6 +125,7 @@ const useForm = <T extends Record<string, string>>(
   ): Promise<string[]> => {
     try {
       await schema[field].validate(value, { abortEarly: false });
+
       if (isMountedRef.current) setFieldErrors(field, []);
       return [];
     } catch (error) {
@@ -132,34 +133,35 @@ const useForm = <T extends Record<string, string>>(
       const fieldErrors: string[] = Array.isArray(yupError?.errors)
         ? yupError.errors.map(String)
         : ['Invalid value'];
+
       if (isMountedRef.current) setFieldErrors(field, fieldErrors);
       return fieldErrors;
     }
   };
 
   const handleBlur = async (e: FocusEvent<HTMLInputElement>) => {
-    const field = e.target.name;
+    const { name: field, value } = e.target;
     if (!isFieldName(field)) return;
 
-    await validateField(field, e.target.value);
+    await validateField(field, value);
   };
 
   const handleChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    if (!isFieldName(name)) return;
+    const { name: field, value } = e.target;
+    if (!isFieldName(field)) return;
 
     setValues(prev => ({
       ...prev,
-      [name]: value,
+      [field]: value,
     }));
 
-    if (focusedFields[name]) {
-      await validateField(name, value);
+    if (focusedFields[field]) {
+      await validateField(field, value);
     }
   };
 
   const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
-    const field = e.target.name;
+    const { name: field } = e.target;
     if (!isFieldName(field)) return;
 
     if (!initialFocusSeenRef.current[field]) {

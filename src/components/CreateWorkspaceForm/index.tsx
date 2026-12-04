@@ -1,11 +1,13 @@
-import React, { FC, useState } from 'react';
+import React, { FC, useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
-import { Button, Form, Icon, Text } from 'components';
+import { Button, Dialog, Form, Icon, Text } from 'components';
 import useInitialFocus from 'hooks/useInitialFocus';
+import useForm from 'hooks/useForm';
 import { AppState } from 'store';
+import { workspaceSchema } from 'utils';
 import { clearChannels } from 'store/channels';
 import { clearDirectMessages } from 'store/directMessages';
 import { clearChannelMessages } from 'store/channelMessages';
@@ -15,6 +17,14 @@ import { addWorkspace } from 'store/workspaces';
 import { CreateWorkspaceFormProps } from './types';
 import './styles.scss';
 
+type Workspace = {
+  name: string;
+};
+
+const initialWorkspace = {
+  name: '',
+};
+
 const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
   // eslint-disable-next-line
   modalId?: string;
@@ -23,114 +33,83 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
   const { user } = useSelector((state: AppState) => ({
     user: state.user,
   }));
-  const [workspaceName, setWorkspaceName] = useState<string>('');
-  const [openWorkspace, setOpenWorkspace] = useState<boolean>(false);
-  const [workspaceNameError, setWorkspaceNameError] = useState<string>('');
-  const [submitButtonIsDisabled, setSubmitButtonIsDisabled] = useState<boolean>(
-    true
-  );
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const nameInitialRef = useInitialFocus<HTMLInputElement>();
+  const [shouldOpenWorkspace, setShouldOpenWorkspace] = useState(false);
+  const onSubmit = useCallback(
+    async (values: Workspace) => {
+      if (user.username === 'stackguest' || user.username === 'stacktestuser') {
+        const workspace = {
+          id: Math.random(),
+          name: values.name,
+          ownerId: user.id as number,
+          createdAt: Date.now().toString(),
+          updatedAt: Date.now().toString(),
+        };
+        // dispatch to the store
+        dispatch(addWorkspace(workspace));
+        // close the modal
+        createWorkspaceFormIsOpen(false);
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    if (e.target.value === '') {
-      setWorkspaceNameError('Required');
-    }
-  };
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // check if the event refers to the checkbox
-    if (e.target.name === 'open') {
-      setOpenWorkspace(e.target.checked);
-      // no need to continue
-      return;
-    }
-    if (workspaceName.length > 0) {
-      setSubmitButtonIsDisabled(false);
-      setWorkspaceNameError('');
-    } else {
-      setSubmitButtonIsDisabled(true);
-      setWorkspaceNameError('Name is a required field.');
-    }
-    setWorkspaceName(e.target.value);
-  };
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    setIsSubmitting(true);
-
-    if (workspaceName.length > 0 && !workspaceNameError) {
-      try {
-        if (
-          user.username === 'stackguest' ||
-          user.username === 'stacktestuser'
-        ) {
-          const workspace = {
-            id: Math.random(),
-            name: workspaceName,
-            ownerId: user.id as number,
-            createdAt: Date.now().toString(),
-            updatedAt: Date.now().toString(),
-          };
-          // dispatch to the store
-          dispatch(addWorkspace(workspace));
-          // close the modal
-          createWorkspaceFormIsOpen(false);
-
-          // check whether the newly created workspace should open
-          if (openWorkspace) {
-            dispatch(getCurrentWorkspace(workspace));
-            // remove the list of channels from the previous workspace
-            dispatch(clearChannels());
-            // remove the list of teammates from the previous workspace
-            dispatch(clearTeammates());
-            // remove the current messages(if any) from the previous workspace
-            dispatch(clearChannelMessages());
-            // remove the current direct messages(if any) from the previous workspace
-            dispatch(clearDirectMessages());
-          }
-        } else {
-          // submit request
-          const {
-            data: { workspace },
-          } = await sendRequest({
-            method: 'POST',
-            url: '/workspaces',
-            data: {
-              name: workspaceName,
-              owner: user.id,
-            },
-          });
-
-          // dispatch action to add it to the store
-          dispatch(addWorkspace(workspace));
-          // close the modal
-          createWorkspaceFormIsOpen(false);
-
-          // check whether the newly created workspace should open
-          if (openWorkspace) {
-            // save current workspace to localStorage
-            localStorage.setItem('currentWorkspace', JSON.stringify(workspace));
-
-            dispatch(getCurrentWorkspace(workspace));
-            // remove the list of channels from the previous workspace
-            dispatch(clearChannels());
-            // remove the list of teammates from the previous workspace
-            dispatch(clearTeammates());
-            // get the list of teammates(which is only the user)
-            dispatch(requestWorkspaceTeammates());
-            // remove the current messages(if any) from the previous workspace
-            dispatch(clearChannelMessages());
-            // remove the current direct messages(if any) from the previous workspace
-            dispatch(clearDirectMessages());
-          }
+        // check whether the newly created workspace should open
+        if (shouldOpenWorkspace) {
+          dispatch(getCurrentWorkspace(workspace));
+          // remove the list of channels from the previous workspace
+          dispatch(clearChannels());
+          // remove the list of teammates from the previous workspace
+          dispatch(clearTeammates());
+          // remove the current messages(if any) from the previous workspace
+          dispatch(clearChannelMessages());
+          // remove the current direct messages(if any) from the previous workspace
+          dispatch(clearDirectMessages());
         }
-      } catch (err) {
-        // eslint-disable-next-line
-        console.log('CreateWorkspaceForm submit Error: ', { err });
-        setIsSubmitting(false);
+      } else {
+        const {
+          data: { workspace },
+        } = await sendRequest({
+          method: 'POST',
+          url: '/workspaces',
+          data: {
+            name: values.name,
+            owner: user.id,
+          },
+        });
+
+        // dispatch action to add it to the store
+        dispatch(addWorkspace(workspace));
+        // close the modal
+        createWorkspaceFormIsOpen(false);
+
+        // check whether the newly created workspace should open
+        if (shouldOpenWorkspace) {
+          // save current workspace to localStorage
+          localStorage.setItem('currentWorkspace', JSON.stringify(workspace));
+
+          dispatch(getCurrentWorkspace(workspace));
+          // remove the list of channels from the previous workspace
+          dispatch(clearChannels());
+          // remove the list of teammates from the previous workspace
+          dispatch(clearTeammates());
+          // get the list of teammates(which is only the user)
+          dispatch(requestWorkspaceTeammates());
+          // remove the current messages(if any) from the previous workspace
+          dispatch(clearChannelMessages());
+          // remove the current direct messages(if any) from the previous workspace
+          dispatch(clearDirectMessages());
+        }
       }
-    }
-  };
+    },
+    [shouldOpenWorkspace]
+  );
+  const {
+    errors,
+    handleBlur,
+    handleChange,
+    handleFocus,
+    handleSubmit,
+    isFormValid,
+    isSubmitting,
+    values: workspace,
+  } = useForm<Workspace>(initialWorkspace, workspaceSchema, onSubmit);
+  const nameInitialRef = useInitialFocus<HTMLInputElement>();
 
   return (
     <div className="create-workspace">
@@ -139,24 +118,32 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
         you can split up the work via channels.
       </Text>
 
+      {/* Render api response error messages. */}
+      {errors.response && errors.response.length > 0 && (
+        <div role="alert" className="create-workspace__error">
+          <Dialog content={errors.response} failure />
+        </div>
+      )}
+
       <Form onSubmit={handleSubmit}>
         <Form.Group flexDirection="column">
           <Form.Input
-            error={workspaceNameError}
+            error={errors.name}
             label="Name"
             inputId="name"
+            onBlur={handleBlur}
             onChange={handleChange}
+            onFocus={handleFocus}
             ref={nameInitialRef}
             type="text"
-            value={workspaceName}
+            value={workspace.name}
           />
 
           <Form.Checkbox
-            onBlur={handleBlur}
-            onChange={handleChange}
+            onChange={() => setShouldOpenWorkspace(prev => !prev)}
             inputId="open"
             label="Open Workspace"
-            value={`${openWorkspace}`}
+            value={`${shouldOpenWorkspace}`}
           />
 
           <Text className="create-workspace__message">
@@ -164,10 +151,7 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
             creation. To keep the you current workspace, leave unchecked.
           </Text>
 
-          <Button
-            disabled={submitButtonIsDisabled && !isSubmitting}
-            type="submit"
-          >
+          <Button disabled={isSubmitting || !isFormValid} type="submit">
             {isSubmitting ? (
               <Icon color="white" isLoading size="sm" type="spinner" />
             ) : (
