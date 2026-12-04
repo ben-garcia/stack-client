@@ -111,7 +111,7 @@ describe('<ChannelDetails />', () => {
 
   describe('members section', () => {
     it('should render the number of nembers', () => {
-      expect(wrapper.find('Text.channel-details__member-count').text()).toBe(
+      expect(wrapper.find('Text.channel-details__members-badge').text()).toBe(
         mockState.members.list.length.toString()
       );
     });

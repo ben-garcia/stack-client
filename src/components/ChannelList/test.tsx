@@ -10,6 +10,7 @@ import ChannelList from '.';
 describe('<ChannelList />', () => {
   const mockState = {
     currentChannel: { id: 1 },
+    currentWorkspace: { id: 1 },
     channels: {
       list: [],
     },
@@ -138,6 +139,7 @@ describe('<ChannelList />', () => {
         list: [{ id: 10 }],
       },
       currentChannel: { id: 1 },
+      currentWorkspace: { id: 1 },
       directMessages: { list: [] },
       teammates: { list: [] },
     };
