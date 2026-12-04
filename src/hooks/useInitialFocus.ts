@@ -18,9 +18,8 @@ const useInitialFocus = <T extends HTMLElement>() => {
   const initialRef = useRef<T | null>(null);
 
   useEffect(() => {
-    if (!initialRef.current) return;
-
     const timerId = setTimeout(() => {
+      if (!initialRef.current) return;
       initialRef.current!.focus();
     }, 0);
 
