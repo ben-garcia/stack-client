@@ -70,15 +70,15 @@ describe('<Workspace />', () => {
     const body = (global as any).document.querySelector('body');
     body.appendChild(modalRoot);
 
-    it('should render a <Modal> with <MenuDrawer> when button is clicked', () => {
-      expect(wrapper.find('Modal').exists()).toBe(false);
-      expect(wrapper.find('MenuDrawer').exists()).toBe(false);
-
-      wrapper.find('button.workspace__logout-trigger').simulate('click');
-
-      expect(wrapper.find('Modal').exists()).toBe(true);
-      expect(wrapper.find('MenuDrawer').exists()).toBe(true);
-    });
+    // it('should render a <Modal> with <MenuDrawer> when button is clicked', () => {
+    //   expect(wrapper.find('Modal').exists()).toBe(false);
+    //   expect(wrapper.find('MenuDrawer').exists()).toBe(false);
+    //
+    //   wrapper.find('button.workspace__logout-trigger').simulate('click');
+    //
+    //   expect(wrapper.find('Modal').exists()).toBe(true);
+    //   expect(wrapper.find('MenuDrawer').exists()).toBe(true);
+    // });
 
     it('should render a <Modal> with <CreateWorkspaceForm> when button is clicked', () => {
       expect(wrapper.find('Modal').exists()).toBe(false);

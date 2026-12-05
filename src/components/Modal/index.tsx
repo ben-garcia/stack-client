@@ -20,7 +20,7 @@ const Modal: FC<ModalProps> = ({
   size = 'md',
   className = '',
   onClose = () => {},
-  background = true,
+  withOverlay = true,
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
   // Track the element that triggered to modal, so that focus can return
@@ -49,12 +49,21 @@ const Modal: FC<ModalProps> = ({
     const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
       'button:enabled, input:enabled, textarea:enabled'
     );
-    const focusableTagName = focusableElements![1].tagName;
 
-    if (focusableTagName === 'INPUT' || focusableTagName === 'TEXTAREA') {
-      focusableElements![1].focus();
-    } else {
-      focusableElements![0].focus();
+    if (focusableElements && focusableElements.length > 0) {
+      const secondElement = focusableElements[1];
+      const secondTagName = secondElement?.tagName;
+
+      if (
+        secondElement &&
+        (secondTagName === 'INPUT' || secondTagName === 'TEXTAREA')
+      ) {
+        // Focus for input or textarea element in forms.
+        secondElement.focus();
+      } else {
+        // Focus goes to logout button.
+        focusableElements[0].focus();
+      }
     }
 
     // eslint-disable-next-line consistent-return
@@ -68,7 +77,7 @@ const Modal: FC<ModalProps> = ({
 
   const handleKeypress = useCallback(
     (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && withOverlay) {
         onClose();
         return;
       }
@@ -125,7 +134,7 @@ const Modal: FC<ModalProps> = ({
       <div
         aria-hidden="true"
         className={
-          background
+          withOverlay
             ? 'modal-overlay modal-overlay--dark'
             : 'modal-overlay modal-overlay--transparent'
         }

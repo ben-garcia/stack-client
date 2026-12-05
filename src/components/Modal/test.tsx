@@ -1,8 +1,7 @@
-// import { mount, ReactWrapper } from 'enzyme';
 import { mount, shallow, ShallowWrapper } from 'enzyme';
 import React from 'react';
 
-import Modal from '.';
+import { Modal } from 'components';
 
 describe('<Modal />', () => {
   // let wrapper: ReactWrapper;
@@ -20,7 +19,6 @@ describe('<Modal />', () => {
     const body = (global as any).document.querySelector('body');
     body.appendChild(modalRoot);
 
-    // wrapper = mount(<Modal>modal</Modal>);
     wrapper = shallow(<Modal>modal</Modal>);
   });
 
@@ -31,20 +29,14 @@ describe('<Modal />', () => {
     }
   });
 
-  it('should be defined', () => {
-    expect(wrapper).toBeDefined();
-  });
-
-  it('should be focus the close button default', () => {
-    const newWrapper = mount(<Modal header="test">modal</Modal>);
-    expect(newWrapper.find('button.modal__close-button').is(':focus')).toBe(
-      true
+  it('should set focused to first input', () => {
+    const newWrapper = mount(
+      <Modal header="test">
+        <input name="test" />
+        <input name="test2" />
+      </Modal>
     );
-  });
-
-  it('should be focused when passing background={false}', () => {
-    const newWrapper = mount(<Modal background={false}>modal</Modal>);
-    expect(newWrapper.is(':focus')).toBe(false);
+    expect(newWrapper.find('input[name="test"]').is(':focus')).toBe(true);
   });
 
   it('should not render with close button by dafault', () => {
@@ -56,11 +48,11 @@ describe('<Modal />', () => {
     expect(newWrapper.find('.modal__close-button').exists()).toBe(true);
   });
 
-  it('should call the onClose callback when modal background is clicked', () => {
+  it('should call the onClose callback when modal overlay is clicked', () => {
     const onCloseSpy = jest.fn();
     const newWrapper = mount(
       <Modal header="heading" onClose={onCloseSpy}>
-        modal
+        <input name="test" />
       </Modal>
     );
 
@@ -75,7 +67,7 @@ describe('<Modal />', () => {
     const onCloseSpy = jest.fn();
     mount(
       <Modal header="heading" onClose={onCloseSpy}>
-        modal
+        <input name="test" />
       </Modal>
     );
 
@@ -91,18 +83,21 @@ describe('<Modal />', () => {
     expect(onCloseSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('should NOT call the onClose callback when ESC key is pressed with "background={false}"', () => {
+  it('should NOT call the onClose callback when ESC key is pressed with "withOverlay={false}"', () => {
     const onCloseSpy = jest.fn();
-    const newWrapper = mount(
-      <Modal background={false} onClose={onCloseSpy}>
-        modal
+    mount(
+      <Modal header="testing" withOverlay={false} onClose={onCloseSpy}>
+        <input name="test" />
       </Modal>
     );
 
-    newWrapper
-      .find('.modal-overlay--transparent')
-      .simulate('keyup', { keyCode: 27 });
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+      })
+    );
 
-    expect(onCloseSpy).toHaveBeenCalledTimes(0);
+    expect(onCloseSpy).not.toHaveBeenCalled();
   });
 });

@@ -88,7 +88,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ className = '' }) => {
       {logoutModalIsOpen && (
         <Modal
           nonModal
-          background={false}
+          withOverlay={false}
           className="workspace__drawer"
           onClose={() => setLogoutModalIsOpen(false)}
         >

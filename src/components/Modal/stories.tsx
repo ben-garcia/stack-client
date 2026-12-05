@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 
 import { RegisterPage } from 'pages';
-import Modal from '.';
+import { Modal } from 'components';
 
 storiesOf('Modal', module)
   .add('sm', () => (
@@ -27,7 +27,7 @@ storiesOf('Modal', module)
   ))
   .add('with no header', () => <Modal>This is a Modal with no header</Modal>)
   .add('transparent background', () => (
-    <Modal header="Modal" background={false}>
+    <Modal header="Modal" withOverlay={false}>
       This is a Modal without dark background
     </Modal>
   ))
