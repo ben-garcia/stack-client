@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Icon, Text } from 'components';
-import { AppState } from 'store';
-import { DirectMessage } from 'store/directMessages';
-import { ChannelMessage } from 'store/channelMessages';
+import { AppState, ChannelMessage, DirectMessage } from 'store';
 import { getTime, printFormattedDate } from 'utils';
 import './styles.scss';
 

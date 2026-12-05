@@ -3,7 +3,7 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
 
-import { channelMessagesReducer } from 'store/channelMessages';
+import { channelMessagesReducer } from 'store';
 
 import MessageList from '.';
 

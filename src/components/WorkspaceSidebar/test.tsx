@@ -3,10 +3,12 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelsReducer } from 'store/channels';
-import { teammatesReducer } from 'store/teammates';
-import { workspaceReducer } from 'store/workspace';
-import { userReducer } from 'store/user';
+import {
+  channelsReducer,
+  teammatesReducer,
+  userReducer,
+  workspaceReducer,
+} from 'store';
 
 import WorkspaceSidebar from '.';
 

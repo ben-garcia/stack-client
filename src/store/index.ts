@@ -14,7 +14,6 @@ import {
   DirectMessagesActions,
   getUserDirectMessages,
 } from './directMessages';
-
 import { editChannelDescriptionModalReducer } from './editChannelDescriptionModal';
 import { editChannelTopicModalReducer } from './editChannelTopicModal';
 import { invitePeopleModalReducer } from './invitePeopleModal';
@@ -23,6 +22,7 @@ import {
   membersReducer,
   getAllCurrentChannelMembers,
 } from './members';
+
 import {
   channelMessagesReducer,
   ChannelMessagesActions,
@@ -35,6 +35,7 @@ import {
   TeammatesActions,
   teammatesReducer,
 } from './teammates';
+
 import { userReducer } from './user';
 import { viewportReducer } from './viewport';
 import { workspaceReducer } from './workspace';
@@ -43,6 +44,24 @@ import {
   WorkspacesActions,
   workspacesReducer,
 } from './workspaces';
+
+export * from './addPeopleModal';
+export * from './channel';
+export * from './channelDetails';
+export * from './channels';
+export * from './channelMessages';
+export * from './directMessages';
+export * from './editChannelDescriptionModal';
+export * from './editChannelTopicModal';
+export * from './invitePeopleModal';
+export * from './members';
+export * from './mobileSidebar';
+export * from './teammate';
+export * from './teammates';
+export * from './user';
+export * from './viewport';
+export * from './workspace';
+export * from './workspaces';
 
 export const rootReducer = combineReducers({
   addPeopleModalIsOpen: addPeopleModalReducer,

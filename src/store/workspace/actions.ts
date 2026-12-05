@@ -1,4 +1,4 @@
-import { Workspace } from 'store/workspaces';
+import { Workspace } from 'store';
 import { WorkspaceActions, WorkspaceActionTypes } from './types';
 
 const GetCurrentWorkspace = (workspace: Workspace): WorkspaceActionTypes => ({

@@ -4,15 +4,18 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useForm from 'hooks/useForm';
-import { AppState } from 'store';
-import { getCurrentChannel } from 'store/channel';
-import { addChannel } from 'store/channels';
-import { clearDirectMessages } from 'store/directMessages';
-import { addMember, clearMembers } from 'store/members';
-import { clearChannelMessages } from 'store/channelMessages';
-import { getCurrentTeammate } from 'store/teammate';
-import { Teammate } from 'store/teammates';
+import { useForm } from 'hooks';
+import {
+  AppState,
+  Teammate,
+  addChannel,
+  addMember,
+  clearChannelMessages,
+  clearDirectMessages,
+  clearMembers,
+  getCurrentChannel,
+  getCurrentTeammate,
+} from 'store';
 import { channelSchema } from 'utils';
 import { Channel, CreateChannelFormProps } from './types';
 import './styles.scss';

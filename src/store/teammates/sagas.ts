@@ -1,12 +1,12 @@
 import { call, put, select } from 'redux-saga/effects';
 
 import { sendRequest, userColors } from 'api';
-import { AppState } from 'store';
-import { Teammate } from 'store/teammates';
 import {
+  AppState,
+  Teammate,
   receivedWorkspaceTeammates,
   receivedWorkspaceTeammatesError,
-} from './actions';
+} from 'store';
 
 // selector to get the current workspace id
 export const getCurrentWorkspaceId = (state: AppState) =>

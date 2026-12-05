@@ -4,7 +4,7 @@ import { useHistory } from 'react-router-dom';
 
 import { sendRequest } from 'api';
 import { Button } from 'components';
-import { userLoggedOut } from 'store/user';
+import { userLoggedOut } from 'store';
 import './styles.scss';
 
 const MenuDrawer: React.FC = () => {

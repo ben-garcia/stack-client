@@ -4,10 +4,13 @@ import io, { Socket } from 'socket.io-client';
 
 import { sendRequest } from 'api';
 import { Form } from 'components';
-import { AppState } from 'store';
-import { addUserDirectMessage } from 'store/directMessages';
-import { addChannelMessage } from 'store/channelMessages';
-import { teammateConnected, teammateDisconnected } from 'store/teammates';
+import {
+  AppState,
+  addUserDirectMessage,
+  addChannelMessage,
+  teammateConnected,
+  teammateDisconnected,
+} from 'store';
 import { CreateMessageProps, UserConnected } from './types';
 import './styles.scss';
 

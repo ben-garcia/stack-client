@@ -2,13 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, Icon, List, Text } from 'components';
-import useMediaQuery from 'hooks/useMediaQuery';
-import { AppState } from 'store';
-import { openAddPeopleModal } from 'store/addPeopleModal';
-import { closeChannelDetails } from 'store/channelDetails';
-import { openEditChannelDescriptionModal } from 'store/editChannelDescriptionModal';
-import { openEditChannelTopicModal } from 'store/editChannelTopicModal';
-import { Member } from 'store/members';
+import { useMediaQuery } from 'hooks';
+import {
+  AppState,
+  Member,
+  closeChannelDetails,
+  openAddPeopleModal,
+  openEditChannelDescriptionModal,
+  openEditChannelTopicModal,
+} from 'store';
 import { printFormattedDate } from 'utils';
 import { ChannelDetailsProps } from './types';
 import './styles.scss';

@@ -1,7 +1,3 @@
-import useMediaQuery from './useMediaQuery';
-import useRovingTabIndex from './useRovingTabIndex';
-
-export default {
-  useMediaQuery,
-  useRovingTabIndex,
-};
+export { default as useForm } from './useForm';
+export { default as useMediaQuery } from './useMediaQuery';
+export { default as useRovingTabIndex } from './useRovingTabIndex';

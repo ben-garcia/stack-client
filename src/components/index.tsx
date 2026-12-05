@@ -1,69 +1,33 @@
-import AddPeople from './AddPeople';
-import Button from './Button';
-import ChannelDetails from './ChannelDetails';
-import ChannelInfo from './ChannelInfo';
-import ChannelList from './ChannelList';
-import ChannelView from './ChannelView';
-import CreateChannelForm from './CreateChannelForm';
-import CreateMessage from './CreateMessage';
-import CreateWorkspaceForm from './CreateWorkspaceForm';
-import Dialog from './Dialog';
-import EditChannelDescription from './EditChannelDescription';
-import EditChannelTopic from './EditChannelTopic';
-import Form from './Form';
-import Header from './Header';
-import Icon from './Icon';
-import Image from './Image';
-import InvitePeopleForm from './InvitePeopleForm';
-import List from './List';
-import MenuDrawer from './MenuDrawer';
-import MessageList from './MessageList';
-import Modal from './Modal';
-import Placeholder from './Placeholder';
-import Navbar from './Navbar';
-import Scrollbar from './Scrollbar';
-import TeammateInfo from './TeammateInfo';
-import TeammatesList from './TeammatesList';
-import TeammateView from './TeammateView';
-import Text from './Text';
-import ViewWrapper from './ViewWrapper';
-import Workspace from './Workspace';
-import WorkspaceInfo from './WorkspaceInfo';
-import WorkspaceList from './WorkspaceList';
-import WorkspaceSidebar from './WorkspaceSidebar';
-
-export {
-  AddPeople,
-  Button,
-  ChannelDetails,
-  ChannelInfo,
-  ChannelList,
-  ChannelView,
-  CreateChannelForm,
-  CreateMessage,
-  CreateWorkspaceForm,
-  Dialog,
-  EditChannelDescription,
-  EditChannelTopic,
-  Form,
-  Header,
-  Icon,
-  Image,
-  InvitePeopleForm,
-  List,
-  MenuDrawer,
-  MessageList,
-  Modal,
-  Navbar,
-  Placeholder,
-  Scrollbar,
-  TeammateInfo,
-  TeammatesList,
-  TeammateView,
-  Text,
-  ViewWrapper,
-  Workspace,
-  WorkspaceInfo,
-  WorkspaceList,
-  WorkspaceSidebar,
-};
+export { default as AddPeople } from './AddPeople';
+export { default as Button } from './Button';
+export { default as ChannelDetails } from './ChannelDetails';
+export { default as ChannelInfo } from './ChannelInfo';
+export { default as ChannelList } from './ChannelList';
+export { default as ChannelView } from './ChannelView';
+export { default as CreateChannelForm } from './CreateChannelForm';
+export { default as CreateMessage } from './CreateMessage';
+export { default as CreateWorkspaceForm } from './CreateWorkspaceForm';
+export { default as Dialog } from './Dialog';
+export { default as EditChannelDescription } from './EditChannelDescription';
+export { default as EditChannelTopic } from './EditChannelTopic';
+export { default as Form } from './Form';
+export { default as Header } from './Header';
+export { default as Icon } from './Icon';
+export { default as Image } from './Image';
+export { default as InvitePeopleForm } from './InvitePeopleForm';
+export { default as List } from './List';
+export { default as MenuDrawer } from './MenuDrawer';
+export { default as MessageList } from './MessageList';
+export { default as Modal } from './Modal';
+export { default as Placeholder } from './Placeholder';
+export { default as Navbar } from './Navbar';
+export { default as Scrollbar } from './Scrollbar';
+export { default as TeammateInfo } from './TeammateInfo';
+export { default as TeammatesList } from './TeammatesList';
+export { default as TeammateView } from './TeammateView';
+export { default as Text } from './Text';
+export { default as ViewWrapper } from './ViewWrapper';
+export { default as Workspace } from './Workspace';
+export { default as WorkspaceInfo } from './WorkspaceInfo';
+export { default as WorkspaceList } from './WorkspaceList';
+export { default as WorkspaceSidebar } from './WorkspaceSidebar';

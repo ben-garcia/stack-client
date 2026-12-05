@@ -3,11 +3,14 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, Form, Icon, Text } from 'components';
 import { sendRequest } from 'api';
-import { AppState } from 'store';
-import { closeAddPeopleModal } from 'store/addPeopleModal';
-import { openInvitePeopleModal } from 'store/invitePeopleModal';
-import { addMember, Member } from 'store/members';
-import { Teammate } from 'store/teammates/types';
+import {
+  AppState,
+  closeAddPeopleModal,
+  openInvitePeopleModal,
+  addMember,
+  Member,
+  Teammate,
+} from 'store';
 import { AddPeopleProps } from './types';
 import './styles.scss';
 

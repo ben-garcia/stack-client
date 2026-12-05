@@ -10,12 +10,13 @@ import {
   Modal,
   Text,
 } from 'components';
-import { AppState } from 'store';
-import { closeAddPeopleModal, openAddPeopleModal } from 'store/addPeopleModal';
 import {
+  AppState,
+  closeAddPeopleModal,
+  openAddPeopleModal,
   closeEditChannelDescriptionModal,
   openEditChannelDescriptionModal,
-} from 'store/editChannelDescriptionModal';
+} from 'store';
 import { printFormattedDate } from 'utils';
 import { ChannelViewProps } from './types';
 import './styles.scss';

@@ -3,14 +3,16 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelReducer } from 'store/channel';
-import { channelDetailsReducer } from 'store/channelDetails';
-import { teammateReducer } from 'store/teammate';
-import { teammatesReducer } from 'store/teammates';
-import { viewportReducer } from 'store/viewport';
-import { editChannelTopicModalReducer } from 'store/editChannelTopicModal';
-import { membersReducer } from 'store/members';
-import { userReducer } from 'store/user';
+import {
+  channelReducer,
+  channelDetailsReducer,
+  teammateReducer,
+  teammatesReducer,
+  viewportReducer,
+  editChannelTopicModalReducer,
+  membersReducer,
+  userReducer,
+} from 'store';
 import InvitePeopleForm from '.';
 
 describe('<InvitePeopleForm />', () => {

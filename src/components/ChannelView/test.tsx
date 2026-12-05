@@ -3,18 +3,20 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { addPeopleModalReducer } from 'store/addPeopleModal';
-import { channelReducer } from 'store/channel';
-import { channelDetailsReducer } from 'store/channelDetails';
-import { directMessagesReducer } from 'store/directMessages';
-import { editChannelDescriptionModalReducer } from 'store/editChannelDescriptionModal';
-import { membersReducer } from 'store/members';
-import { channelMessagesReducer } from 'store/channelMessages';
-import { teammateReducer } from 'store/teammate';
-import { teammatesReducer } from 'store/teammates';
-import { userReducer } from 'store/user';
-import { viewportReducer } from 'store/viewport';
-import { workspaceReducer } from 'store/workspace';
+import {
+  addPeopleModalReducer,
+  channelReducer,
+  channelDetailsReducer,
+  directMessagesReducer,
+  editChannelDescriptionModalReducer,
+  membersReducer,
+  channelMessagesReducer,
+  teammateReducer,
+  teammatesReducer,
+  userReducer,
+  viewportReducer,
+  workspaceReducer,
+} from 'store';
 import ChannelView from '.';
 
 describe('<ChannelView />', () => {

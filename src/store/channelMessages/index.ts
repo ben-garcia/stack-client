@@ -20,7 +20,7 @@ export {
 export { ChannelMessagesActions } from './types';
 
 export type ChannelMessage = ChannelMessageAlias;
-export type MessagesState = ChannelMessagesStateAlias;
-export type MessagesActionTypes = ChannelMessagesActionTypesAlias;
+export type ChannelMessagesState = ChannelMessagesStateAlias;
+export type ChannelMessagesActionTypes = ChannelMessagesActionTypesAlias;
 export const channelMessagesReducer = MessagesReducer;
 export const getAllChannelMessages = GetAllChannelMessages;

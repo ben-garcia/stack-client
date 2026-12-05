@@ -3,16 +3,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
 import { Button } from 'components';
-import { AppState } from 'store';
-import { getCurrentChannel } from 'store/channel';
-import { requestWorkspaceChannels } from 'store/channels';
-import { clearDirectMessages } from 'store/directMessages';
-import { clearChannelMessages } from 'store/channelMessages';
-import { getCurrentTeammate } from 'store/teammate';
-import { requestWorkspaceTeammates } from 'store/teammates';
-import { getCurrentWorkspace } from 'store/workspace';
-import { Workspace } from 'store/workspaces';
-import useRovingTabIndex from 'hooks/useRovingTabIndex';
+import {
+  AppState,
+  Workspace,
+  clearChannelMessages,
+  clearDirectMessages,
+  getCurrentChannel,
+  getCurrentTeammate,
+  getCurrentWorkspace,
+  requestWorkspaceChannels,
+  requestWorkspaceTeammates,
+} from 'store';
+import { useRovingTabIndex } from 'hooks';
 import { WorkspaceListProps } from './types';
 import './styles.scss';
 

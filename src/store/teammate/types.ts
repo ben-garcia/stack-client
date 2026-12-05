@@ -1,4 +1,4 @@
-import { Teammate } from 'store/teammates';
+import { Teammate } from 'store';
 
 export enum TeammateActions {
   GET_CURRENT_TEAMMATE = 'GET_CURRENT_TEAMMATE',

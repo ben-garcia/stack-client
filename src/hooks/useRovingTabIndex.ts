@@ -1,8 +1,6 @@
 import { KeyboardEvent, useEffect, useRef, useState } from 'react';
 
-import { Workspace } from 'store/workspaces';
-import { Channel } from 'store/channels';
-import { Teammate } from 'store/teammates';
+import { Workspace, Channel, Teammate } from 'store';
 
 type ItemType = Workspace | Channel | Teammate;
 

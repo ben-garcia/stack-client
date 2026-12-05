@@ -4,15 +4,18 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useForm from 'hooks/useForm';
-import { AppState } from 'store';
+import { useForm } from 'hooks';
+import {
+  AppState,
+  clearChannels,
+  clearDirectMessages,
+  clearChannelMessages,
+  clearTeammates,
+  requestWorkspaceTeammates,
+  getCurrentWorkspace,
+  addWorkspace,
+} from 'store';
 import { workspaceSchema } from 'utils';
-import { clearChannels } from 'store/channels';
-import { clearDirectMessages } from 'store/directMessages';
-import { clearChannelMessages } from 'store/channelMessages';
-import { clearTeammates, requestWorkspaceTeammates } from 'store/teammates';
-import { getCurrentWorkspace } from 'store/workspace';
-import { addWorkspace } from 'store/workspaces';
 import { CreateWorkspaceFormProps } from './types';
 import './styles.scss';
 

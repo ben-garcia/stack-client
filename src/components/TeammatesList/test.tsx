@@ -3,7 +3,7 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
 
-import { teammatesReducer } from 'store/teammates';
+import { teammatesReducer } from 'store';
 
 import TeammatesList from '.';
 

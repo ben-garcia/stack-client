@@ -5,10 +5,9 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useForm from 'hooks/useForm';
+import { useForm } from 'hooks';
+import { requestUserWorkspaces, userLoggedIn } from 'store';
 import { userSchema } from 'utils';
-import { userLoggedIn } from 'store/user';
-import { requestUserWorkspaces } from 'store/workspaces';
 import { LoginPageProps, User } from './types';
 import './styles.scss';
 

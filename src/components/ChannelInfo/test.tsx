@@ -3,9 +3,11 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelReducer } from 'store/channel';
-import { editChannelTopicModalReducer } from 'store/editChannelTopicModal';
-import { membersReducer } from 'store/members';
+import {
+  channelReducer,
+  editChannelTopicModalReducer,
+  membersReducer,
+} from 'store';
 import ChannelInfo from '.';
 
 describe('<ChannelInfo />', () => {

@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useForm from 'hooks/useForm';
+import { useForm } from 'hooks';
 import { userSchema } from 'utils';
 import { RegisterPageProps, User } from './types';
 import './styles.scss';

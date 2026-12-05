@@ -2,8 +2,7 @@ import React, { FC } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Icon, Text } from 'components';
-import { AppState } from 'store';
-import { Teammate } from 'store/teammates';
+import { AppState, Teammate } from 'store';
 import { TeammateInfoProps } from './types';
 import './styles.scss';
 

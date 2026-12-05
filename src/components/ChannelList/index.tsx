@@ -1,21 +1,23 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
 import { Button, CreateChannelForm, Icon, Modal, Text } from 'components';
-import useRovingTabIndex from 'hooks/useRovingTabIndex';
-import { AppState } from 'store';
-import { getCurrentChannel } from 'store/channel';
-import { Channel } from 'store/channels';
-import { clearDirectMessages } from 'store/directMessages';
-import { requestChannelMembers } from 'store/members';
-import { requestChannelMessages } from 'store/channelMessages';
-import { closeMobileSidebar } from 'store/mobileSidebar';
-import { getCurrentTeammate } from 'store/teammate';
+import { useRovingTabIndex } from 'hooks';
+import {
+  AppState,
+  Channel,
+  clearDirectMessages,
+  closeMobileSidebar,
+  getCurrentChannel,
+  getCurrentTeammate,
+  requestChannelMembers,
+  requestChannelMessages,
+} from 'store';
 import { ChannelListProps } from './types';
 import './styles.scss';
 
-const ChannelList: React.FC<ChannelListProps> = ({ className = '' }) => {
+const ChannelList: FC<ChannelListProps> = ({ className = '' }) => {
   const dispatch: Dispatch = useDispatch();
   const { channels, currentChannel, mobileSidebarIsOpen } = useSelector(
     (state: AppState) => ({

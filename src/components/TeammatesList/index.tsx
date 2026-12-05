@@ -3,18 +3,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
 import { Button, Icon, InvitePeopleForm, Modal, Text } from 'components';
-import useRovingTabIndex from 'hooks/useRovingTabIndex';
-import { AppState } from 'store';
-import { getCurrentChannel } from 'store/channel';
+import { useRovingTabIndex } from 'hooks';
 import {
+  AppState,
+  Teammate,
+  getCurrentChannel,
   openInvitePeopleModal,
   closeInvitePeopleModal,
-} from 'store/invitePeopleModal';
-import { requestUserDirectMessages } from 'store/directMessages';
-import { clearChannelMessages } from 'store/channelMessages';
-import { closeMobileSidebar } from 'store/mobileSidebar';
-import { getCurrentTeammate } from 'store/teammate';
-import { Teammate } from 'store/teammates/types';
+  requestUserDirectMessages,
+  clearChannelMessages,
+  closeMobileSidebar,
+  getCurrentTeammate,
+} from 'store';
 import { TeammatesListProps } from './types';
 import './styles.scss';
 

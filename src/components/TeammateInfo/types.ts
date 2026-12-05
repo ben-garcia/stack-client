@@ -1,4 +1,4 @@
-import { Teammate } from 'store/teammates/types';
+import { Teammate } from 'store';
 
 export interface TeammateInfoProps {
   className?: string;

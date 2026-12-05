@@ -28,10 +28,16 @@
     "jsx": "react",
     "isolatedModules": true,
     "paths": {
-      "utils": ["./utils"],
       "components": ["./components"],
+      "components/*": ["./components/*"],
+      "hooks": ["./hooks"],
+      "hooks/*": ["./hooks/*"],
+      "pages": ["./pages"],
+      "pages/*": ["./pages/*"],
       "store": ["./store"],
-      "store/*": ["./store/*"]
+      "store/*": ["./store/*"],
+      "utils": ["./utils"],
+      "utils/*": ["./utils/*"]
     } 
   },
   "include": ["src", "setupTests.ts"],

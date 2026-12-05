@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
-import { Button, Image, Modal, Navbar, Text } from 'components';
 import logo from 'logo.svg';
-import { RegisterPage, LoginPage } from '..';
+import { Button, Image, Modal, Navbar, Text } from 'components';
+import { RegisterPage, LoginPage } from 'pages';
 import { LandingPageProps } from './types';
 import './styles.scss';
 

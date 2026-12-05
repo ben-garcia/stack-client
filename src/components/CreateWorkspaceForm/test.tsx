@@ -3,13 +3,15 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelReducer } from 'store/channel';
-import { teammateReducer } from 'store/teammate';
-import { channelMessagesReducer } from 'store/channelMessages';
-import { directMessagesReducer } from 'store/directMessages';
-import { teammatesReducer } from 'store/teammates';
-import { workspaceReducer } from 'store/workspace';
-import { userReducer } from 'store/user';
+import {
+  channelMessagesReducer,
+  channelReducer,
+  directMessagesReducer,
+  teammateReducer,
+  teammatesReducer,
+  userReducer,
+  workspaceReducer,
+} from 'store';
 import CreateWorkspaceForm from '.';
 
 describe('<CreateWorkspaceForm />', () => {

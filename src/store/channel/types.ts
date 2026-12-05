@@ -1,4 +1,4 @@
-import { Channel } from 'store/channels';
+import { Channel } from 'store';
 
 export enum ChannelActions {
   GET_CURRENT_CHANNEL = 'GET_CURRENT_CHANNEL',

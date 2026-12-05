@@ -2,12 +2,12 @@ import React, { FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, EditChannelTopic, Icon, Modal, Text } from 'components';
-import { AppState } from 'store';
-import { openChannelDetailsWithMembers } from 'store/channelDetails';
 import {
+  AppState,
+  openChannelDetailsWithMembers,
   openEditChannelTopicModal,
   closeEditChannelTopicModal,
-} from 'store/editChannelTopicModal';
+} from 'store';
 import { ChannelInfoProps } from './types';
 import './styles.scss';
 

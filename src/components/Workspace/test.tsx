@@ -4,8 +4,7 @@ import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
 import { createStore, combineReducers } from 'redux';
 
-import { userReducer } from 'store/user';
-import { workspaceReducer } from 'store/workspace';
+import { userReducer, workspaceReducer } from 'store';
 import Workspace from '.';
 
 describe('<Workspace />', () => {

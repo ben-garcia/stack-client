@@ -1,4 +1,4 @@
-import { Teammate } from 'store/teammates';
+import { Teammate } from 'store';
 import { TeammateActions, TeammateActionTypes } from './types';
 
 const GetCurrentTeammate = (teammate: Teammate): TeammateActionTypes => ({

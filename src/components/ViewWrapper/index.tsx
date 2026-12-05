@@ -12,7 +12,7 @@ import {
   Text,
   WorkspaceInfo,
 } from 'components';
-import useMediaQuery from 'hooks/useMediaQuery';
+import { useMediaQuery } from 'hooks';
 import { AppState } from 'store';
 import { ViewWrapperProps } from './types';
 import './styles.scss';

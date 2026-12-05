@@ -10,24 +10,25 @@ import {
   WorkspaceList,
   WorkspaceSidebar,
 } from 'components';
-import useMediaQuery from 'hooks/useMediaQuery';
-import { AppState } from 'store';
-import { getCurrentChannel, updateChannelTopic } from 'store/channel';
-import { requestWorkspaceChannels } from 'store/channels';
-import { requestUserDirectMessages } from 'store/directMessages';
-import { requestChannelMembers } from 'store/members';
-import { requestChannelMessages } from 'store/channelMessages';
-import { closeMobileSidebar } from 'store/mobileSidebar';
-import { getCurrentTeammate } from 'store/teammate';
-import { requestWorkspaceTeammates } from 'store/teammates';
-import { userLoggedIn } from 'store/user';
+import { useMediaQuery } from 'hooks';
 import {
+  AppState,
+  closeMobileSidebar,
+  getCurrentChannel,
+  getCurrentTeammate,
+  getCurrentWorkspace,
+  requestChannelMembers,
+  requestChannelMessages,
+  requestUserDirectMessages,
+  requestUserWorkspaces,
+  requestWorkspaceChannels,
+  requestWorkspaceTeammates,
+  updateChannelTopic,
+  userLoggedIn,
+  viewportIsDesktop,
   viewportIsPhone,
   viewportIsTablet,
-  viewportIsDesktop,
-} from 'store/viewport';
-import { getCurrentWorkspace } from 'store/workspace';
-import { requestUserWorkspaces } from 'store/workspaces';
+} from 'store';
 import { DashboardProps } from './types';
 import './styles.scss';
 

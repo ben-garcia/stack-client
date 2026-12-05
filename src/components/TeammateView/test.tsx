@@ -3,9 +3,7 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelReducer } from 'store/channel';
-import { teammateReducer } from 'store/teammate';
-import { userReducer } from 'store/user';
+import { channelReducer, teammateReducer, userReducer } from 'store';
 import TeammateView from '.';
 
 describe('<TeammateView />', () => {

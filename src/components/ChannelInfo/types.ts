@@ -1,4 +1,4 @@
-import { Channel } from 'store/channels';
+import { Channel } from 'store';
 
 export interface ChannelInfoProps {
   channel?: Channel;

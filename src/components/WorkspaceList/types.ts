@@ -1,4 +1,4 @@
-import { Workspace } from 'store/workspaces';
+import { Workspace } from 'store';
 
 export interface WorkspaceListProps {
   className?: string;

@@ -3,10 +3,12 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelDetailsReducer } from 'store/channelDetails';
-import { channelReducer } from 'store/channel';
-import { membersReducer } from 'store/members';
-import { userReducer } from 'store/user';
+import {
+  channelDetailsReducer,
+  channelReducer,
+  membersReducer,
+  userReducer,
+} from 'store';
 import ChannelDetails from '.';
 
 describe('<ChannelDetails />', () => {

@@ -1,16 +1,18 @@
-import React from 'react';
+import React, { FC } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, ChannelInfo, Icon, TeammateInfo, Text } from 'components';
-import { AppState } from 'store';
-import { Channel } from 'store/channels/types';
-import { openChannelDetails } from 'store/channelDetails';
-import { openMobileSidebar } from 'store/mobileSidebar';
-import { Teammate } from 'store/teammates';
+import {
+  AppState,
+  Channel,
+  openChannelDetails,
+  openMobileSidebar,
+  Teammate,
+} from 'store';
 import { WorkspaceInfoProps } from './types';
 import './styles.scss';
 
-const WorkspaceInfo: React.FC<WorkspaceInfoProps> = ({ className = '' }) => {
+const WorkspaceInfo: FC<WorkspaceInfoProps> = ({ className = '' }) => {
   const dispatch = useDispatch();
   const {
     channelDetails,

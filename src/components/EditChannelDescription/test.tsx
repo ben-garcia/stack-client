@@ -3,8 +3,7 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
 
-import { channelReducer } from 'store/channel';
-import { userReducer } from 'store/user';
+import { channelReducer, userReducer } from 'store';
 import EditChannelDescription from '.';
 
 describe('<EditChannelDescription />', () => {

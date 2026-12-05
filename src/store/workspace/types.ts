@@ -1,4 +1,4 @@
-import { Workspace } from 'store/workspaces';
+import { Workspace } from 'store';
 
 export enum WorkspaceActions {
   GET_CURRENT_WORKSPACE = 'GET_CURRENT_WORKSPACE',

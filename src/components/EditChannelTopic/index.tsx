@@ -4,9 +4,11 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Form, Text } from 'components';
-import { AppState } from 'store';
-import { updateChannelTopic } from 'store/channel';
-import { closeEditChannelTopicModal } from 'store/editChannelTopicModal';
+import {
+  AppState,
+  updateChannelTopic,
+  closeEditChannelTopicModal,
+} from 'store';
 import { EditChannelTopicProps } from './types';
 import './styles.scss';
 
