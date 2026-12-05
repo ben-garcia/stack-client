@@ -5,7 +5,6 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useInitialFocus from 'hooks/useInitialFocus';
 import useForm from 'hooks/useForm';
 import { userSchema } from 'utils';
 import { userLoggedIn } from 'store/user';
@@ -29,7 +28,6 @@ const LoginPage: FC<LoginPageProps> = ({
   modalId = undefined,
 }) => {
   const dispatch: Dispatch = useDispatch();
-  const emailInitialRef = useInitialFocus<HTMLInputElement>();
   const history = useHistory();
 
   const onSubmit = async (values: User) => {
@@ -90,7 +88,6 @@ const LoginPage: FC<LoginPageProps> = ({
             onBlur={handleBlur}
             onChange={handleChange}
             onFocus={handleFocus}
-            ref={emailInitialRef}
             type="email"
             value={user.email}
           />

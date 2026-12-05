@@ -2,7 +2,6 @@ import React, { FC } from 'react';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useInitialFocus from 'hooks/useInitialFocus';
 import useForm from 'hooks/useForm';
 import { userSchema } from 'utils';
 import { RegisterPageProps, User } from './types';
@@ -19,7 +18,6 @@ const RegisterPage: FC<RegisterPageProps> = ({
   setLoginModalIsOpen,
   modalId = undefined,
 }) => {
-  const emailInitialRef = useInitialFocus<HTMLInputElement>();
   const onSubmit = async (values: User) => {
     sendRequest({
       method: 'POST',
@@ -67,7 +65,6 @@ const RegisterPage: FC<RegisterPageProps> = ({
             onFocus={handleFocus}
             onChange={handleChange}
             onBlur={handleBlur}
-            ref={emailInitialRef}
             type="email"
             value={user.email}
           />

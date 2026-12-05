@@ -4,7 +4,6 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Dialog, Form, Icon, Text } from 'components';
-import useInitialFocus from 'hooks/useInitialFocus';
 import useForm from 'hooks/useForm';
 import { AppState } from 'store';
 import { workspaceSchema } from 'utils';
@@ -109,7 +108,6 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
     isSubmitting,
     values: workspace,
   } = useForm<Workspace>(initialWorkspace, workspaceSchema, onSubmit);
-  const nameInitialRef = useInitialFocus<HTMLInputElement>();
 
   return (
     <div className="create-workspace">
@@ -134,7 +132,6 @@ const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
             onBlur={handleBlur}
             onChange={handleChange}
             onFocus={handleFocus}
-            ref={nameInitialRef}
             type="text"
             value={workspace.name}
           />

@@ -9,7 +9,7 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Button, Header, Icon } from '..';
+import { Button, Header, Icon } from 'components';
 import { ModalProps } from './types';
 import './styles.scss';
 
@@ -47,12 +47,15 @@ const Modal: FC<ModalProps> = ({
     triggerRef.current = document.activeElement as HTMLElement;
 
     const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-      'button:enabled, input:enabled, textarea:enabled, select:enabled, a[href]'
+      'button:enabled, input:enabled, textarea:enabled'
     );
-    const first = focusableElements![0];
-    if (!first) return;
+    const focusableTagName = focusableElements![1].tagName;
 
-    first.focus();
+    if (focusableTagName === 'INPUT' || focusableTagName === 'TEXTAREA') {
+      focusableElements![1].focus();
+    } else {
+      focusableElements![0].focus();
+    }
 
     // eslint-disable-next-line consistent-return
     return () => {

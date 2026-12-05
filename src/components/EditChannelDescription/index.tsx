@@ -4,7 +4,6 @@ import { Dispatch } from 'redux';
 
 import { sendRequest } from 'api';
 import { Button, Form, Text } from 'components';
-import useInitialFocus from 'hooks/useInitialFocus';
 import { AppState } from 'store';
 import { updateChannelDescription } from 'store/channel';
 import { closeEditChannelDescriptionModal } from 'store/editChannelDescriptionModal';
@@ -21,7 +20,6 @@ const EditChannelDescription: FC<EditChannelDescriptionProps> = ({
     user: state.user,
   }));
   const [description, setDescription] = useState<string>(value || '');
-  const channelDescriptionRef = useInitialFocus<HTMLTextAreaElement>();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,7 +71,6 @@ const EditChannelDescription: FC<EditChannelDescriptionProps> = ({
       <textarea
         className="form__textarea"
         onChange={handleChange}
-        ref={channelDescriptionRef}
         value={description}
       />
       <Button type="submit">Update description</Button>

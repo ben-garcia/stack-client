@@ -41,7 +41,7 @@ describe('<CreateWorkspaceForm />', () => {
   const mountComponent = (mockStore = store): ReactWrapper =>
     mount(
       <Provider store={mockStore}>
-        <CreateWorkspaceForm createWorkspaceFormIsOpen={() => { }} />
+        <CreateWorkspaceForm createWorkspaceFormIsOpen={() => {}} />
       </Provider>
     );
   let wrapper: ReactWrapper;

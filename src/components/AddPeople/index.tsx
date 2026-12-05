@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Button, Form, Icon, Text } from 'components';
 import { sendRequest } from 'api';
-import useInitialFocus from 'hooks/useInitialFocus';
 import { AppState } from 'store';
 import { closeAddPeopleModal } from 'store/addPeopleModal';
 import { openInvitePeopleModal } from 'store/invitePeopleModal';
@@ -33,7 +32,6 @@ const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
   // list of the possible teammates that can be added to the channel
   // starts by being the same as teammates
   const [membersToAdd, setMembersToAdd] = useState<Teammate[]>(teammates);
-  const initialFocusRef = useInitialFocus<HTMLButtonElement>();
 
   // determine the teammates that are available to add as members
   // that is, teammates that aren't already members of the channel
@@ -94,7 +92,7 @@ const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
       </Text>
 
       <div className="form__inner">
-        {membersToAdd.map((t, i) => {
+        {membersToAdd.map(t => {
           const active = usernames.includes(t.username);
           return (
             <Button
@@ -113,7 +111,6 @@ const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
                   setUsernames([...usernames, t.username]);
                 }
               }}
-              ref={i === 0 ? initialFocusRef : undefined}
             >
               {t.username}
               <Icon
