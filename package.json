@@ -97,8 +97,8 @@
       "stylelint --fix"
     ],
     "*.{ts,tsx}": [
-      "prettier --write",
-      "eslint --fix"
+      "eslint --fix",
+      "prettier --write"
     ]
   }
 }

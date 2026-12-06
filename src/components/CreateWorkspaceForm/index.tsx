@@ -30,7 +30,7 @@ const initialWorkspace = {
 const CreateWorkspaceForm: FC<
   CreateWorkspaceFormProps & {
     // eslint-disable-next-line
-  modalId?: string;
+    modalId?: string;
   }
 > = ({ createWorkspaceFormIsOpen, modalId = undefined }) => {
   const dispatch: Dispatch = useDispatch();

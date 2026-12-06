@@ -6,12 +6,12 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/preset-create-react-app',
     '@storybook/addon-essentials',
-    '@chromatic-com/storybook'
+    '@chromatic-com/storybook',
   ],
 
   core: {
     disableTelemetry: true,
-},
+  },
 
   framework: {
     name: '@storybook/react-webpack5',
@@ -21,12 +21,12 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
 
   docs: {
-    autodocs: true
+    autodocs: true,
   },
 
   typescript: {
-    reactDocgen: 'react-docgen-typescript'
-  }
+    reactDocgen: 'react-docgen-typescript',
+  },
 };
 
 export default config;
