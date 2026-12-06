@@ -26,13 +26,7 @@ const Modal: FC<ModalProps> = ({
   // Track the element that triggered to modal, so that focus can return
   // when modal is closed.
   const triggerRef = useRef<HTMLElement | null>(null);
-  const modalId = useMemo(
-    () =>
-      Math.random()
-        .toString(36)
-        .substring(2, 8),
-    []
-  );
+  const modalId = useMemo(() => Math.random().toString(36).substring(2, 8), []);
   const classesToAdd = [className.trim(), 'modal', `modal--${size}`]
     .filter(Boolean)
     .join(' ');
@@ -83,11 +77,10 @@ const Modal: FC<ModalProps> = ({
       }
 
       if (event.key === 'Tab') {
-        const focusableElements = modalRef.current!.querySelectorAll<
-          HTMLElement
-        >(
-          'button:enabled, input:enabled, textarea:enabled, select:enabled, a[href]'
-        );
+        const focusableElements =
+          modalRef.current!.querySelectorAll<HTMLElement>(
+            'button:enabled, input:enabled, textarea:enabled, select:enabled, a[href]'
+          );
 
         if (focusableElements.length === 0) return;
 

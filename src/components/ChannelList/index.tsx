@@ -31,9 +31,8 @@ const ChannelList: FC<ChannelListProps> = ({ className = '' }) => {
     channels,
     currentChannel as Channel
   );
-  const [createChannelFormIsOpen, setCreateChannelFormIsOpen] = useState<
-    boolean
-  >(false);
+  const [createChannelFormIsOpen, setCreateChannelFormIsOpen] =
+    useState<boolean>(false);
   const classesToAdd = ['channel-list', className?.trim()]
     .filter(Boolean)
     .join(' ');

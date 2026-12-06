@@ -50,9 +50,8 @@ describe('<CreateMessage />', () => {
   });
 
   it('should render as a <Form>', () => {
-    const createChannelFormWrapper: ReactWrapper = wrapper.find(
-      'CreateMessage'
-    );
+    const createChannelFormWrapper: ReactWrapper =
+      wrapper.find('CreateMessage');
     expect(createChannelFormWrapper.childAt(0).name()).toBe('Form');
   });
 

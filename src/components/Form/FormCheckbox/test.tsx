@@ -21,12 +21,9 @@ describe('<FormCheckbox />', () => {
   it('should contain label element with "this-label" by default', () => {
     const labelWrapper = wrapper.find('label');
 
-    expect(
-      labelWrapper
-        .find('Text.label-message')
-        .dive()
-        .text()
-    ).toBe('this-label');
+    expect(labelWrapper.find('Text.label-message').dive().text()).toBe(
+      'this-label'
+    );
     expect(labelWrapper.prop('htmlFor')).toBe('input-id');
   });
 

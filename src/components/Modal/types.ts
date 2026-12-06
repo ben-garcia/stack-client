@@ -1,8 +1,8 @@
-import React from 'react';
+import { ReactNode } from 'react';
 
 export interface ModalProps {
   className?: string;
-  children: React.ReactNode;
+  children: ReactNode;
   header?: string;
   nonModal?: boolean; // true when using as popover(false by default)
   onClose?: () => void; // function to be called when close button is clicked

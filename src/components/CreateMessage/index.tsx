@@ -17,17 +17,13 @@ import './styles.scss';
 const CreateMessage: React.FC<CreateMessageProps> = () => {
   const [socket, setSocket] = useState<typeof Socket | null>(null);
   const dispatch = useDispatch();
-  const {
-    currentChannel,
-    currentTeammate,
-    currentWorkspace,
-    user,
-  } = useSelector((state: AppState) => ({
-    currentChannel: state.currentChannel,
-    currentTeammate: state.currentTeammate,
-    currentWorkspace: state.currentWorkspace,
-    user: state.user,
-  }));
+  const { currentChannel, currentTeammate, currentWorkspace, user } =
+    useSelector((state: AppState) => ({
+      currentChannel: state.currentChannel,
+      currentTeammate: state.currentTeammate,
+      currentWorkspace: state.currentWorkspace,
+      user: state.user,
+    }));
   const store = useStore();
   const [message, setMessage] = useState<string>('');
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {

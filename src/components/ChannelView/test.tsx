@@ -80,21 +80,13 @@ describe('<ChannelView />', () => {
   });
 
   it('should render currentChannel.createdAt', () => {
-    expect(
-      wrapper
-        .find('div.text')
-        .first()
-        .text()
-    ).toMatch('You created this channel onToday');
+    expect(wrapper.find('div.text').first().text()).toMatch(
+      'You created this channel onToday'
+    );
   });
 
   it('should render currentChannel.description', () => {
-    expect(
-      wrapper
-        .find('div.text')
-        .first()
-        .text()
-    ).toContain(
+    expect(wrapper.find('div.text').first().text()).toContain(
       `This is the very beginning of the${mockState.currentChannel.name}`
     );
   });

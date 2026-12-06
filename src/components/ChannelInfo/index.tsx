@@ -13,15 +13,12 @@ import './styles.scss';
 
 const ChannelInfo: FC<ChannelInfoProps> = ({ channel, className = '' }) => {
   const dispatch = useDispatch();
-  const {
-    currentChannel,
-    editChannelTopicModalIsOpen,
-    membersSize,
-  } = useSelector((state: AppState) => ({
-    currentChannel: state.currentChannel,
-    editChannelTopicModalIsOpen: state.editChannelTopicModalIsOpen,
-    membersSize: state.members.list.length,
-  }));
+  const { currentChannel, editChannelTopicModalIsOpen, membersSize } =
+    useSelector((state: AppState) => ({
+      currentChannel: state.currentChannel,
+      editChannelTopicModalIsOpen: state.editChannelTopicModalIsOpen,
+      membersSize: state.members.list.length,
+    }));
   const classesToAdd = ['channel-info', className?.trim()]
     .filter(Boolean)
     .join(' ');

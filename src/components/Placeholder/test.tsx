@@ -36,10 +36,8 @@ describe('<Plaeholder />', () => {
       );
       expect(newWrapper.find('div.p-info__wrapper').length).toBe(3);
       expect(
-        (newWrapper
-          .find('div.p-info__wrapper')
-          .at(0)
-          .props() as any).style.height
+        (newWrapper.find('div.p-info__wrapper').at(0).props() as any).style
+          .height
       ).toBe(`${(1 / 3) * 100}%`);
     });
   });

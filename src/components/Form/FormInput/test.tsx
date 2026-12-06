@@ -33,12 +33,9 @@ describe('<FormInput />', () => {
 
       const labelWrapper = newWrapper.find('label');
 
-      expect(
-        labelWrapper
-          .find('.form__message')
-          .first()
-          .text()
-      ).toBe(' (Optional)');
+      expect(labelWrapper.find('.form__message').first().text()).toBe(
+        ' (Optional)'
+      );
       expect(labelWrapper.text()).toMatch(/label/);
       expect(labelWrapper.prop('htmlFor')).toBe('input-id');
     });
@@ -54,12 +51,9 @@ describe('<FormInput />', () => {
       );
       const labelWrapper = newWrapper.find('label');
 
-      expect(
-        labelWrapper
-          .find('.form__message')
-          .first()
-          .text()
-      ).toBe(' (Required)');
+      expect(labelWrapper.find('.form__message').first().text()).toBe(
+        ' (Required)'
+      );
       expect(labelWrapper.text()).toMatch(/this is a label/);
       expect(labelWrapper.prop('htmlFor')).toBe('secret-id');
     });

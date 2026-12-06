@@ -18,9 +18,8 @@ const Workspace: React.FC<WorkspaceProps> = ({ className = '' }) => {
     username: state.user.username,
     workspaceName: state.currentWorkspace.name,
   }));
-  const [createWorkspaceFormIsOpen, setCreateWorkspaceFormIsOpen] = useState<
-    boolean
-  >(false);
+  const [createWorkspaceFormIsOpen, setCreateWorkspaceFormIsOpen] =
+    useState<boolean>(false);
   const [logoutModalIsOpen, setLogoutModalIsOpen] = useState<boolean>(false);
   const classesToAdd = [className.trim(), 'workspace']
     .filter(Boolean)

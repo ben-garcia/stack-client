@@ -15,5 +15,6 @@ export {
 export { EditChannelTopicModalActions } from './types';
 
 export type EditChannelTopicModalState = EditChannelTopicModalStateAlias;
-export type EditChannelTopicModalActionTyeps = EditChannelTopicModalActionTypesAlias;
+export type EditChannelTopicModalActionTyeps =
+  EditChannelTopicModalActionTypesAlias;
 export const editChannelTopicModalReducer = EditChannelTopicModalReducer;

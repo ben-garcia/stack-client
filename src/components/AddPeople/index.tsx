@@ -16,19 +16,14 @@ import './styles.scss';
 
 const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
   const dispatch = useDispatch();
-  const {
-    currentChannelId,
-    channelName,
-    members,
-    teammates,
-    user,
-  } = useSelector((state: AppState) => ({
-    currentChannelId: state.currentChannel.id,
-    channelName: state.currentChannel.name,
-    members: state.members.list,
-    teammates: state.teammates.list,
-    user: state.user,
-  }));
+  const { currentChannelId, channelName, members, teammates, user } =
+    useSelector((state: AppState) => ({
+      currentChannelId: state.currentChannel.id,
+      channelName: state.currentChannel.name,
+      members: state.members.list,
+      teammates: state.teammates.list,
+      user: state.user,
+    }));
   // usernames that the user has selected
   // to be added to the channel member's list
   const [usernames, setUsernames] = useState<string[]>([]);

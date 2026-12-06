@@ -14,6 +14,9 @@ export {
 } from './actions';
 export { EditChannelDescriptionModalActions } from './types';
 
-export type EditChannelDescriptionModalState = EditChannelDescriptionModalStateAlias;
-export type EditChannelDescriptionModalActionTypes = EditChannelDescriptionModalActionTypesAlias;
-export const editChannelDescriptionModalReducer = EditChannelDescriptionodalReducer;
+export type EditChannelDescriptionModalState =
+  EditChannelDescriptionModalStateAlias;
+export type EditChannelDescriptionModalActionTypes =
+  EditChannelDescriptionModalActionTypesAlias;
+export const editChannelDescriptionModalReducer =
+  EditChannelDescriptionodalReducer;

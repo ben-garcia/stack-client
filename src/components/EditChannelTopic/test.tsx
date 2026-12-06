@@ -37,9 +37,8 @@ describe('<EditChannelTopic />', () => {
   });
 
   it('should render as a <Form>', () => {
-    const editChannelTopicWrapper: ReactWrapper = wrapper.find(
-      'EditChannelTopic'
-    );
+    const editChannelTopicWrapper: ReactWrapper =
+      wrapper.find('EditChannelTopic');
     expect(editChannelTopicWrapper.childAt(0).name()).toBe('Form');
   });
 

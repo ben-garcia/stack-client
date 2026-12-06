@@ -1,63 +1,43 @@
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
-import Text from '.';
+import { Text } from 'components';
+import { TextProps } from './types';
 
-storiesOf('Text', module)
-  .add('with p', () => (
-    <div>
-      <Text size="xm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xm)
-      </Text>
-      <Text size="sm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: sm)
-      </Text>
-      <Text size="md">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: md)
-      </Text>
-      <Text size="lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: lg)
-      </Text>
-      <Text size="xlg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xlg)
-      </Text>
-    </div>
-  ))
-  .add('with div', () => (
-    <div>
-      <Text tag="div" size="xm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xm)
-      </Text>
-      <Text tag="div" size="sm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: sm)
-      </Text>
-      <Text tag="div" size="md">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: md)
-      </Text>
-      <Text tag="div" size="lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: lg)
-      </Text>
-      <Text tag="div" size="xlg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xlg)
-      </Text>
-    </div>
-  ))
-  .add('with span', () => (
-    <div>
-      <Text tag="span" size="xm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xm)
-      </Text>
-      <Text tag="span" size="sm">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: sm)
-      </Text>
-      <Text tag="span" size="md">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: md)
-      </Text>
-      <Text tag="span" size="lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: lg)
-      </Text>
-      <Text tag="span" size="xlg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xlg)
-      </Text>
-    </div>
-  ));
+export default {
+  args: {
+    // textPosition: 'center',
+    tag: 'p',
+    size: 'md',
+  },
+  argTypes: {
+    textPosition: {
+      control: 'select',
+      options: ['left', 'center', 'right'],
+    },
+    tag: {
+      control: 'select',
+      options: ['p', 'span', 'div'],
+    },
+    size: {
+      control: 'select',
+      options: ['xm', 'sm', 'md', 'lg', 'xlg'],
+    },
+  },
+  component: Text,
+  title: 'components/Text',
+} as Meta<typeof Text>;
+
+const Template: StoryFn<TextProps> = args => (
+  <Text {...args}>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.(size: xm)
+  </Text>
+);
+
+export const Basic = {
+  render: Template,
+  args: {},
+  parameters: {
+    controls: { include: ['textPosition', 'tag', 'size'] },
+  },
+};

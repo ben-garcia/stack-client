@@ -17,9 +17,8 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
   const lastPageY = useRef(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const scrollbarRef = useRef<HTMLDivElement | null>(null);
-  const [scrollbarIsBeingDragged, setScrollbarIsBeingDragged] = useState<
-    boolean
-  >(false);
+  const [scrollbarIsBeingDragged, setScrollbarIsBeingDragged] =
+    useState<boolean>(false);
   const [containerScrollHeight, setContainerScrollHeight] = useState<
     number | undefined
   >(containerRef.current?.scrollHeight);
@@ -37,14 +36,16 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
         // scrollHeight is the height of the container (including the hidden vertical scrollable content)
         // clientHeight is the height of the container (excluding the hidden content)
         const { clientHeight, scrollHeight, scrollTop } = containerRef.current;
-        scrollbarRef.current.style.height = `${(clientHeight / scrollHeight) *
-          100}%`;
+        scrollbarRef.current.style.height = `${
+          (clientHeight / scrollHeight) * 100
+        }%`;
         if (scrollbarPositionStartAtBottom) {
           // scroll all the way to the bottom of the content
           containerRef.current.scrollTop = scrollHeight;
           // scrollbar position starts at the bottom
-          scrollbarRef.current.style.top = `${(scrollTop / scrollHeight) *
-            100}%`;
+          scrollbarRef.current.style.top = `${
+            (scrollTop / scrollHeight) * 100
+          }%`;
         }
         setContainerScrollHeight(containerRef.current.scrollHeight);
         clearInterval(interval);
@@ -63,9 +64,10 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
       containerRef.current!.clientHeight / containerRef.current!.scrollHeight;
 
     containerRef.current!.scrollTop += delta / scrollRatio;
-    scrollbarRef.current!.style.top = `${(containerRef.current!.scrollTop /
-      containerRef.current!.scrollHeight) *
-      100}%`;
+    scrollbarRef.current!.style.top = `${
+      (containerRef.current!.scrollTop / containerRef.current!.scrollHeight) *
+      100
+    }%`;
   };
   const onDragEnd = (e: MouseEvent) => {
     e.preventDefault();
@@ -116,8 +118,9 @@ const Scrollbar: React.FC<ScrollbarProps> = ({
           onScroll={(e: React.UIEvent<HTMLDivElement>) => {
             if (scrollbarRef.current) {
               const { scrollHeight, scrollTop } = e.currentTarget;
-              scrollbarRef.current.style.top = `${(scrollTop / scrollHeight) *
-                100}%`;
+              scrollbarRef.current.style.top = `${
+                (scrollTop / scrollHeight) * 100
+              }%`;
             }
           }}
           ref={containerRef}

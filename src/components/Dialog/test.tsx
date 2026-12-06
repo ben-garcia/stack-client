@@ -44,20 +44,8 @@ describe('<Dialog />', () => {
     const textWrapper = liWrapper.find('Text');
 
     expect(ulWrapper.exists()).toBe(true);
-    expect(
-      ulWrapper
-        .childAt(0)
-        .find('Text')
-        .dive()
-        .text()
-    ).toBe('this');
-    expect(
-      ulWrapper
-        .childAt(1)
-        .find('Text')
-        .dive()
-        .text()
-    ).toBe('content');
+    expect(ulWrapper.childAt(0).find('Text').dive().text()).toBe('this');
+    expect(ulWrapper.childAt(1).find('Text').dive().text()).toBe('content');
     expect(liWrapper.length).toBe(2);
     expect(textWrapper.length).toBe(2);
   });
@@ -68,11 +56,6 @@ describe('<Dialog />', () => {
     );
 
     expect(newWrapper.find('Header').exists()).toBe(true);
-    expect(
-      newWrapper
-        .find('Text')
-        .dive()
-        .text()
-    ).toBe('content');
+    expect(newWrapper.find('Text').dive().text()).toBe('content');
   });
 });

@@ -57,9 +57,8 @@ describe('<CreateChannelForm />', () => {
   });
 
   it('should render as a <div>', () => {
-    const createChannelFormWrapper: ReactWrapper = wrapper.find(
-      'CreateChannelForm'
-    );
+    const createChannelFormWrapper: ReactWrapper =
+      wrapper.find('CreateChannelForm');
     expect(createChannelFormWrapper.childAt(0).name()).toBe('div');
   });
 

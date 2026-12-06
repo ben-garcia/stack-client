@@ -27,10 +27,12 @@ const initialWorkspace = {
   name: '',
 };
 
-const CreateWorkspaceForm: FC<CreateWorkspaceFormProps & {
-  // eslint-disable-next-line
+const CreateWorkspaceForm: FC<
+  CreateWorkspaceFormProps & {
+    // eslint-disable-next-line
   modalId?: string;
-}> = ({ createWorkspaceFormIsOpen, modalId = undefined }) => {
+  }
+> = ({ createWorkspaceFormIsOpen, modalId = undefined }) => {
   const dispatch: Dispatch = useDispatch();
   const { user } = useSelector((state: AppState) => ({
     user: state.user,

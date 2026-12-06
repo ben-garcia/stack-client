@@ -64,12 +64,7 @@ describe('<TeammateView />', () => {
     });
 
     it('should render correct text about teammate(user.id === currentTeammate.id)', () => {
-      expect(
-        newWrapper
-          .find('p')
-          .first()
-          .text()
-      ).toMatch(
+      expect(newWrapper.find('p').first().text()).toMatch(
         'This is your space.Draft messages, list your to-dos, or keep links and files handy. You can also talk to yourself here, but please bear in mind you’ll have to supply both sides of the conversation.'
       );
     });
@@ -83,12 +78,7 @@ describe('<TeammateView />', () => {
       const newNewStore = createStore(rootReducer, newNewState as any);
       const wrapperNew = mountComponent(newNewStore);
 
-      expect(
-        wrapperNew
-          .find('p')
-          .first()
-          .text()
-      ).toMatch(
+      expect(wrapperNew.find('p').first().text()).toMatch(
         `This is the very beginning of your direct message history with${newState.currentTeammate.username}`
       );
     });

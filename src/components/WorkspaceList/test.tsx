@@ -91,10 +91,7 @@ describe('<WorkspaceList />', () => {
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
 
-    newWrapper
-      .find('button')
-      .at(0)
-      .simulate('click');
+    newWrapper.find('button').at(0).simulate('click');
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(7);
     expect(storeWithSpy.dispatch).toHaveBeenNthCalledWith(

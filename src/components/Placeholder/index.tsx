@@ -1,9 +1,9 @@
-import React, { ReactNode } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import { PlaceholderProps } from './types';
 import './styles.scss';
 
-const Placeholder: React.FC<PlaceholderProps> = ({
+const Placeholder: FC<PlaceholderProps> = ({
   className = '',
   color = 'dark',
   height = '',

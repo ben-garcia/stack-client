@@ -139,10 +139,7 @@ describe('<TeammatesList />', () => {
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
 
-    newWrapper
-      .find('button[role="option"]')
-      .last()
-      .simulate('click');
+    newWrapper.find('button[role="option"]').last().simulate('click');
 
     expect(storeWithSpy.dispatch).toHaveBeenCalledTimes(0);
   });

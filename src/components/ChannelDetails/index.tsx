@@ -29,9 +29,8 @@ const ChannelDetails: React.FC<ChannelDetailsProps> = ({ className = '' }) => {
   // Store reference to the close button to give focus on mount.
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   // Keep track of when the user clicks the about dropdown
-  const [aboutDropdownIsOpen, setAboutDropdownIsOpen] = useState<boolean>(
-    false
-  );
+  const [aboutDropdownIsOpen, setAboutDropdownIsOpen] =
+    useState<boolean>(false);
   // keep track of when the user clicks the members dropdown
   const [membersDropdownIsOpen, setMembersDropdownIsOpen] = useState<
     boolean | undefined

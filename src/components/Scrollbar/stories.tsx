@@ -1,9 +1,19 @@
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
-import Scrollbar from '.';
+import { Scrollbar } from 'components';
+import { ScrollbarProps } from './types';
 
-storiesOf('Scrollbar', module).add('horizontal', () => (
+export default {
+  args: { color: 'dark' },
+  argTypes: {
+    color: { controls: 'boolean' },
+  },
+  component: Scrollbar,
+  title: 'components/Scrollbar',
+} as Meta<typeof Scrollbar>;
+
+const Template: StoryFn<ScrollbarProps> = args => (
   <div
     style={{
       border: '1px solid #ccc',
@@ -12,7 +22,7 @@ storiesOf('Scrollbar', module).add('horizontal', () => (
       width: '50vw',
     }}
   >
-    <Scrollbar color="dark">
+    <Scrollbar {...args}>
       <div>
         <p style={{ marginBottom: '1rem' }}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec luctus
@@ -44,4 +54,12 @@ storiesOf('Scrollbar', module).add('horizontal', () => (
       </div>
     </Scrollbar>
   </div>
-));
+);
+
+export const Basic = {
+  rendre: Template,
+  args: {},
+  parameters: {
+    controls: { include: ['color'] },
+  },
+};

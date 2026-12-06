@@ -1,10 +1,15 @@
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
-import Form from '.';
-import { Button } from '..';
+import { Button, Form } from 'components';
+import { FormProps } from './types';
 
-storiesOf('Form', module).add('with Checkbox, Input', () => (
+export default {
+  component: Form,
+  title: 'components/Form',
+} as Meta<typeof Form>;
+
+const Template: StoryFn<FormProps> = () => (
   <div style={{ width: '50vw', margin: '0 auto' }}>
     <Form>
       <Form.Group>
@@ -16,4 +21,12 @@ storiesOf('Form', module).add('with Checkbox, Input', () => (
       <Button type="submit">Submit</Button>
     </Form>
   </div>
-));
+);
+
+export const Basic = {
+  render: Template,
+  args: {},
+  parameters: {
+    controls: { include: [] },
+  },
+};

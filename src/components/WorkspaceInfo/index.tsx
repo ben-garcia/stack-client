@@ -14,17 +14,13 @@ import './styles.scss';
 
 const WorkspaceInfo: FC<WorkspaceInfoProps> = ({ className = '' }) => {
   const dispatch = useDispatch();
-  const {
-    channelDetails,
-    currentChannel,
-    currentTeammate,
-    viewport,
-  } = useSelector((state: AppState) => ({
-    channelDetails: state.channelDetails,
-    currentChannel: state.currentChannel,
-    currentTeammate: state.currentTeammate,
-    viewport: state.viewport,
-  }));
+  const { channelDetails, currentChannel, currentTeammate, viewport } =
+    useSelector((state: AppState) => ({
+      channelDetails: state.channelDetails,
+      currentChannel: state.currentChannel,
+      currentTeammate: state.currentTeammate,
+      viewport: state.viewport,
+    }));
   const classesToAdd = [className.trim(), 'workspace-info']
     .filter(Boolean)
     .join(' ');

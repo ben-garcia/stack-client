@@ -152,10 +152,7 @@ describe('<ChannelDetails />', () => {
         type: 'CLOSE_CHANNEL_DETAILS',
       };
 
-      newWrapper
-        .find('button[type="button"]')
-        .first()
-        .simulate('click');
+      newWrapper.find('button[type="button"]').first().simulate('click');
 
       expect(newStore.dispatch).toHaveBeenCalledTimes(1);
       expect(newStore.dispatch).toHaveBeenCalledWith(
