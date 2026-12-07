@@ -31,23 +31,28 @@ const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
   // starts by being the same as teammates
   const [membersToAdd, setMembersToAdd] = useState<Teammate[]>(teammates);
 
+  useEffect(() => {
+    const memberUsernames = new Set(members.map(m => m.username));
+    setMembersToAdd(teammates.filter(t => !memberUsernames.has(t.username)));
+  }, [members, teammates]);
+
   // determine the teammates that are available to add as members
   // that is, teammates that aren't already members of the channel
-  useEffect(() => {
-    // loop through both the members and teammates arrays
-    // to determine the users that are common in both
-    for (let i = 0; i < teammates.length; i += 1) {
-      for (let j = 0; j < members.length; j += 1) {
-        if (teammates[i]?.username === members[j]?.username) {
-          setMembersToAdd(state => {
-            return state.filter(t => t.username !== membersToAdd[i]?.username);
-          });
-        }
-      }
-    }
-    // Disable the warning in the dev tools
-    // eslint-disable-next-line
-  }, [members, teammates]);
+  // useEffect(() => {
+  //   // loop through both the members and teammates arrays
+  //   // to determine the users that are common in both
+  //   for (let i = 0; i < teammates.length; i += 1) {
+  //     for (let j = 0; j < members.length; j += 1) {
+  //       if (teammates[i]?.username === members[j]?.username) {
+  //         setMembersToAdd(state => {
+  //           return state.filter(t => t.username !== membersToAdd[i]?.username);
+  //         });
+  //       }
+  //     }
+  //   }
+  //   // Disable the warning in the dev tools
+  //   // eslint-disable-next-line
+  // }, [members, teammates]);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();

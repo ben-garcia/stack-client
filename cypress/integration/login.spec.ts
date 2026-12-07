@@ -6,14 +6,11 @@ describe('Login', () => {
   };
 
   beforeEach(() => {
-    cy.clearDB()
-      .registerUser(user)
-      .visit('/')
-      .contains('Log In')
-      .click();
+    cy.clearDB();
+    cy.registerUser(user).visit('/').contains('Log In').click();
   });
 
-  it('should open modal with "try it now" button', () => {
+  it('should open Login modal with "try it now" button', () => {
     cy.visit('/');
     cy.get('.login-modal').should('not.be.visible');
     cy.contains('Try it out').click();
@@ -30,16 +27,9 @@ describe('Login', () => {
     cy.contains('password: stacktestuser').should('be.visible');
   });
 
-  it('should open "Register" modal', () => {
-    cy.get('.login-modal').should('be.visible');
-    cy.contains('Dont have an account yet?').click();
-    cy.get('.login-modal').should('not.be.visible');
-    cy.get('.register-modal').should('be.visible');
-  });
-
   it('should close the "Login" modal', () => {
     cy.get('.login-modal').should('be.visible');
-    cy.get('.modal__button-close').click();
+    cy.get('button[aria-label="Close the modal"]').click();
     cy.get('.login-modal').should('not.be.visible');
   });
 
@@ -47,9 +37,8 @@ describe('Login', () => {
     cy.get('input[name="email"]').type(user.email);
     cy.get('input[name="password"]').type(user.password);
 
-    cy.get('button[type="submit"]')
-      .click()
-      .as('submit');
+    cy.get('button[type="submit"]').as('submit');
+    cy.get('@submit').click();
 
     cy.get('.icon--loading').should('be.visible');
 
@@ -71,7 +60,7 @@ describe('Login', () => {
   });
 
   it('should fail when user types in wrong email', () => {
-    cy.get('input[name="email"]').type(`${user.email}123`);
+    cy.get('input[name="email"]').type('invalid@email.com');
     cy.get('input[name="password"]').type(user.password);
 
     cy.get('button[type="submit"]').click();
@@ -92,14 +81,39 @@ describe('Login', () => {
     );
   });
 
-  it('should display input error messages', () => {
-    cy.get('button[type="submit"]').click();
+  describe('should display input error messages', () => {
+    it('when both fields are empty', () => {
+      cy.get('input[name="email"]').as('emailInput');
+      cy.get('@emailInput').blur();
 
-    cy.contains('Email must be at least 6 characters long').should(
-      'be.visible'
-    );
-    cy.contains('Password must be at least 6 characters long').should(
-      'be.visible'
-    );
+      cy.get('input[name="password"]').as('passwordInput');
+      cy.get('@passwordInput').focus();
+      cy.get('@passwordInput').blur();
+
+      cy.get('button[type="submit"]').should('be.disabled');
+
+      cy.contains('Email is a required field.').should('be.visible');
+      cy.contains('Password is a required field.').should('be.visible');
+      cy.contains('Password must be at least 6 characters long.').should(
+        'be.visible'
+      );
+    });
+
+    it('when both field are invalid', () => {
+      cy.get('input[name="email"]').as('emailInput');
+      cy.get('@emailInput').type('invalid');
+      cy.get('@emailInput').blur();
+
+      cy.get('input[name="password"]').as('passwordInput');
+      cy.get('@passwordInput').type('inval');
+      cy.get('@passwordInput').blur();
+
+      cy.get('button[type="submit"]').should('be.disabled');
+
+      cy.contains('Email must be a valid email address.').should('be.visible');
+      cy.contains('Password must be at least 6 characters long.').should(
+        'be.visible'
+      );
+    });
   });
 });

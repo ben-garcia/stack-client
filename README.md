@@ -28,8 +28,10 @@ This repo will hold the front-end code for stack which is a minuature slack clon
 - [PostgreSQL](https://www.postgresql.org/)
 - [Redis](https://redis.io/)
 - [Git](https://git-scm.com/)
+- [Cypress](https://www.cypress.io)
 
 ## Install Locally
+- create databases with `createdb stack_development` and `createdb stack_test`
 
 1. clone client repo with
 
@@ -37,30 +39,30 @@ This repo will hold the front-end code for stack which is a minuature slack clon
 
 2. install client dependencies with
 
-   `cd client` and `npm install` or `yarn`
+   `cd client` and `npm install`
 
 3. clone server repo with
    `git clone git@github.com:ben-garcia/stack-server.git server`
 
 4. install dependencies with
-   `cd server` and `npm install` or `yarn`
+   `cd server` and `npm install`
 
 5. run the tests
 
    - jest
 
-     `npm test` or `yarn test`
+     `npm test`
 
-   - cypress
+   - cypress (server MUST start via `npm run start:test`)
 
      - via gui
 
-       `npm run cy:open` or `yarn cy:open`
+       `npm run cy:open`
 
      - via terminal
 
-       `npm rn cy:run` or `yarn cy:run`
+       `npm rn cy:run`
 
-6) start the server `npm start` or `yarn start` which will start the server on port 8080.
+6) start the server `npm start` which will start the server on port 8080.
 
-7) start the client `npm start` or `yarn start` which will start the client on port 3000.
+7) start the client `npm start` which will start the client on port 3000.

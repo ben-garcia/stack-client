@@ -19,7 +19,7 @@ const RegisterPage: FC<RegisterPageProps> = ({
   modalId = undefined,
 }) => {
   const onSubmit = async (values: User) => {
-    sendRequest({
+    await sendRequest({
       method: 'POST',
       url: '/auth/register',
       data: values,

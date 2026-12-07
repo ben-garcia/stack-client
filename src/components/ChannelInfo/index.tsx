@@ -41,6 +41,7 @@ const ChannelInfo: FC<ChannelInfoProps> = ({ channel, className = '' }) => {
       <div className="channel-info__inner">
         <div>
           <Button
+            ariaLabel="View members list"
             className="channel-info__members-button"
             color="transparent"
             onClick={() => dispatch(openChannelDetailsWithMembers())}
@@ -65,7 +66,7 @@ const ChannelInfo: FC<ChannelInfoProps> = ({ channel, className = '' }) => {
         </span>
 
         <div className="channel-info__inner">
-          <div className="channel-info__topic">
+          <div>
             {currentChannel?.topic ? (
               <Text tag="div" className="channel-info__topic" size="md">
                 {currentChannel?.topic}

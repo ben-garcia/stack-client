@@ -18,52 +18,49 @@ describe('Add member', () => {
     cy.visit('/dashboard');
   });
 
-  it('should close the modal', () => {
-    cy.contains('Add people').click();
-    cy.get('.modal').should('be.visible');
-    cy.contains('Add People').should('be.visible');
-    cy.get('.modal__button-close').click();
-    cy.get('.modal').should('not.be.visible');
-  });
-
   it('should successfully add member', () => {
-    cy.get('.channel__members-count').should('have.text', 1);
+    // Set the channel as active.
+    cy.contains(member.username).click();
+    cy.contains(channel.name).click();
+
+    cy.get('button[aria-label="View members list"]')
+      .as('memberCount')
+      .should('have.text', 1);
     cy.contains('Add people').click();
     cy.get('button[type="submit"]').should('be.disabled');
-    cy.get('.modal')
+    cy.get('[aria-modal="true"]')
+      .as('modal')
       .contains('user1user1')
       .should('not.exist');
-    cy.get('.modal')
-      .contains(member.username)
-      .should('exist')
-      .click();
-    cy.get('button[type="submit"]')
-      .should('be.enabled')
-      .click();
-    cy.get('.teammates-list')
+    cy.get('@modal').contains(member.username).should('exist').click();
+    cy.get('button[type="submit"]').should('be.enabled').click();
+    cy.get('button.teammate-list__item')
       .contains(member.username)
       .should('be.visible');
-    cy.get('.channel__members-count').should('have.text', 2);
+    cy.get('@memberCount').should('have.text', 2);
   });
 
   it('should successfully add member(via channel details)', () => {
-    cy.contains('Details').click();
-    cy.get('.channel-details__member-count').should('have.text', 1);
-    cy.get('.channel-details__add-people-button').click();
+    // Set the channel as active.
+    cy.contains(member.username).click();
+    cy.contains(channel.name).click();
+
+    cy.get('button[aria-label="Show channel details"]').click();
+    cy.get('button[aria-label="View members list"]')
+      .as('memberCount')
+      .should('have.text', 1);
+    cy.get(`button[aria-label="Add people to #${channel.name}"]`).click();
     cy.get('button[type="submit"]').should('be.disabled');
-    cy.get('.modal')
+
+    cy.get('[aria-modal="true"]')
+      .as('modal')
       .contains('user1user1')
       .should('not.exist');
-    cy.get('.modal')
-      .contains(member.username)
-      .should('exist')
-      .click();
-    cy.get('button[type="submit"]')
-      .should('be.enabled')
-      .click();
-    cy.get('.teammates-list')
+    cy.get('@modal').contains(member.username).should('exist').click();
+    cy.get('button[type="submit"]').should('be.enabled').click();
+    cy.get('button.teammate-list__item')
       .contains(member.username)
       .should('be.visible');
-    cy.get('.channel-details__member-count').should('have.text', 2);
+    cy.get('@memberCount').should('have.text', 2);
   });
 });

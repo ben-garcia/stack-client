@@ -62,13 +62,14 @@ const ChannelView: FC<ChannelViewProps> = ({ className = '' }) => {
             <Text tag="span">{currentChannel.name}</Text>
           </Text>
           {currentChannel.description && (
-            <div className="channel-view__description">
+            <div>
               Description:
               <Text className="channel-view__description" tag="span">
                 {currentChannel.description}
               </Text>
               (
               <Button
+                ariaLabel="Edit channel description"
                 className="channel-view__edit-desc-cta"
                 color="transparent"
                 title="Edit Channel Description"

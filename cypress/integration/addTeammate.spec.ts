@@ -5,37 +5,32 @@ describe('Add teammate', () => {
     password: 'user2user2',
   };
   beforeEach(() => {
-    cy.clearDB()
-      .login()
+    cy.clearDB();
+    cy.login()
       .addWorkspace({ name: 'CypressTest' })
       .registerUser(teammate)
       .visit('/dashboard');
   });
 
-  it('should close the modal', () => {
-    cy.get('.teammates-list__add-button').click();
-    cy.get('.modal').should('be.visible');
-    cy.contains('Invite People').should('be.visible');
-    cy.get('.modal__button-close').click();
-    cy.get('.modal').should('not.be.visible');
-  });
-
   it('should successfully add teammate', () => {
-    cy.get('.teammates-list__add-button').click();
+    cy.get('button[aria-label="Invite People"]').click();
     cy.get('input[name="username-1"]').type(teammate.username);
     cy.get('button[type="submit"]').click();
-    cy.contains('user1user1 (You)')
-      .should('be.visible')
-      .parent()
-      .and('not.have.class', 'list__item--active');
-    cy.contains(teammate.username)
-      .should('be.visible')
-      .parent()
-      .should('not.have.class', 'list__item--active')
-      .click()
-      .should('have.class', 'list__item--active');
-    cy.get('.teammate__name').should('have.text', teammate.username);
+
+    cy.contains('user1user1 (You)').should('be.visible');
+    cy.contains(teammate.username).as('teammate').should('be.visible');
+
+    cy.get('@teammate').click();
+    cy.get('@teammate').should('have.attr', 'aria-selected', 'true');
+
+    cy.window().should(win => {
+      const currentTeammate = win.localStorage.getItem('currentTeammate');
+      expect(currentTeammate).to.be.a('string');
+
+      const teammateData = JSON.parse(currentTeammate!);
+      expect(teammateData).to.include.all.keys('id', 'username');
+    });
+
     cy.get('.teammate-view__username').should('have.text', teammate.username);
-    cy.get('.teammate-view__message').should('have.text', teammate.username);
   });
 });

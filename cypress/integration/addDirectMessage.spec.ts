@@ -1,15 +1,15 @@
 describe('Add direct message', () => {
   beforeEach(() => {
-    cy.clearDB()
-      .login()
-      .addWorkspace({ name: 'CypressTest' })
-      .visit('/dashboard');
+    cy.clearDB();
+    cy.login().addWorkspace({ name: 'CypressTest' }).visit('/dashboard');
   });
 
   it('should successfully add a direct message', () => {
-    cy.get('.teammates-list__button').click();
-    cy.get('.message__wrapper').should('not.exist');
-    cy.get('textarea').type('direct channel message{enter}');
-    cy.get('.message__wrapper').should('have.lengthOf', 1);
+    cy.get('button[aria-selected="false"]').click();
+
+    cy.get('[aria-label="Channel messages"]').should('not.exist');
+    cy.get('textarea').as('textarea').type('direct message{enter}');
+    cy.get('[aria-label="Channel messages"]').should('have.lengthOf', 1);
+    cy.contains('direct message').should('exist');
   });
 });

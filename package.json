@@ -66,8 +66,8 @@
   "scripts": {
     "build": "react-scripts build",
     "build-storybook": "storybook build -s public",
-    "cy:open": "cypress open",
-    "cy:run": "cypress run",
+    "cy:open": "cypress open --browser chromium:stable",
+    "cy:run": "cypress run --browser chromium:stable",
     "eject": "react-scripts eject",
     "lint": "eslint --fix 'src/**/*.{tsx,ts}'",
     "lint:scss": "stylelint --fix 'src/**/*.scss'",

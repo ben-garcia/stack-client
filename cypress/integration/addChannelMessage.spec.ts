@@ -5,16 +5,17 @@ describe('Add channel message', () => {
     private: false,
   };
   beforeEach(() => {
-    cy.clearDB()
-      .login()
+    cy.clearDB();
+    cy.login()
       .addWorkspace({ name: 'CypressTest' })
       .addChannel(channel)
       .visit('/dashboard');
   });
 
   it('should successfully add a channel message', () => {
-    cy.get('.message__wrapper').should('not.exist');
-    cy.get('textarea').type('channel message{enter}');
-    cy.get('.message__wrapper').should('have.lengthOf', 1);
+    cy.get('[aria-label="Channel messages"]').should('not.exist');
+    cy.get('textarea').as('textarea').type('channel message{enter}');
+    cy.get('[aria-label="Channel messages"]').should('have.lengthOf', 1);
+    cy.contains('channel message').should('exist');
   });
 });
