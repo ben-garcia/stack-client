@@ -86,7 +86,7 @@ describe('<ChannelInfo />', () => {
       </Provider>
     );
     const channelTopicWrapper: ReactWrapper = newWrapper.find(
-      'div.channel-info__topic'
+      'Text.channel-info__topic'
     );
     const channelNameWrapper: ReactWrapper = newWrapper
       .find('div.channel-info__name')
