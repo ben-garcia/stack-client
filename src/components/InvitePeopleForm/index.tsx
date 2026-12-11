@@ -10,11 +10,18 @@ import React, {
 import { useDispatch, useSelector } from 'react-redux';
 import { Dispatch } from 'redux';
 
-import { Button, Form, Icon, Text } from 'components';
+import { Button, Dialog, Form, Icon, Text } from 'components';
 import { sendRequest } from 'api';
 import { AppState, Teammate, addTeammate, closeInvitePeopleModal } from 'store';
-import { InvitePeopleFormProps, Username, UsernameValues } from './types';
+import { InvitePeopleFormProps } from './types';
 import './styles.scss';
+
+interface UserValue {
+  isVisible: boolean;
+  value: string;
+}
+
+type UserMap = Map<string, UserValue>;
 
 const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
   modalId = undefined,
@@ -24,136 +31,133 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
     currentWorkspace: state.currentWorkspace,
     user: state.user,
   }));
-  // variable used to map through the number of input fields
-  const [usernames, setUsernames] = useState<Username[]>([
-    {
-      id: 1,
-      key: Math.random() * 100,
-      visible: true,
-    },
-  ]);
-  // keep track of the user inputs
-  const [values, setValues] = useState<UsernameValues>({
-    'username-1': '',
-  });
+  const [users, setUsers] = useState<UserMap>(
+    new Map(Object.entries({ 1: { isVisible: true, value: '' } }))
+  );
+  const [errors, setErrors] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   // References for all rendered inputs.
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const areFieldsValid = Array.from(users.values())
+    .filter(({ isVisible }) => isVisible)
+    .every(({ value }) => value !== '' && value.length >= 6);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setIsSubmitting(true);
 
-    // close the modal
-    dispatch(closeInvitePeopleModal());
+    const newErrors: string[] = [];
 
-    let isSubmittable: boolean = false;
-    const invalidIds: number[] = [];
-    usernames
-      .filter(u => !u.visible)
-      .forEach(u => {
-        invalidIds.push(u.id);
+    Array.from(users)
+      // Ignore delete inputs
+      .filter(([_, { isVisible }]) => isVisible)
+      .forEach(([, { value }]) => {
+        if (value === 'stackguest' || value === 'stacktestuser') {
+          newErrors.push('You cannot add a test account.');
+        }
+        if (value === user.username) {
+          newErrors.push('You cannot add yourself.');
+        }
+        if (value === '') {
+          newErrors.push('Username is a required field.');
+        }
+        if (value.length < 6) {
+          newErrors.push('Username must be at least 6 characters long.');
+        }
       });
 
-    // add ids of those usernames that aren't at least 5 characters
-    // or the username entered is equal to the owner of the workspace
-    // to the invalidIds array.
-    Object.entries(values).forEach(([key, value]) => {
-      if (value.length < 6 || value === user.username) {
-        invalidIds.push(Number(key[key.length - 1]));
-      }
-    });
+    if (newErrors.length > 0) {
+      // Render errors messages and exit.
+      setErrors(newErrors);
+      setIsSubmitting(false);
+      return;
+    }
 
-    // copy of the state
-    const members = { ...values };
+    const members = Array.from(users.values()).map(({ value }) => value);
 
-    // loop through the members array and delete
-    // those usernames that the usernames has removed.
-    invalidIds.forEach((i: number) => {
-      delete members[`username-${i}`];
-    });
-
-    // make sure inputs have values before submitting
-    Object.values(members).forEach((value: string) => {
-      if (value.length !== 0) {
-        isSubmittable = true;
-      }
-    });
-
-    if (isSubmittable) {
+    if (user.username === 'stackguest' || user.username === 'stacktestuser') {
+      // loop through the usernames
+      Array.from(users).forEach(([_, { value: username }]) => {
+        const teammate = {
+          id: Math.random(),
+          username,
+        };
+        // add to the store
+        dispatch(addTeammate(teammate));
+      });
+    } else {
       try {
-        if (
-          user.username === 'stackguest' ||
-          user.username === 'stacktestuser'
-        ) {
-          // loop through the usernames
-          Object.values(values).forEach((username: string) => {
-            const teammate = {
-              id: Math.random(),
-              username,
-            };
-            // add to the store
-            dispatch(addTeammate(teammate));
-          });
-        } else {
-          const {
-            data: { teammates },
-          } = await sendRequest({
-            method: 'PUT',
-            url: `/workspaces/${currentWorkspace.id}`,
-            data: members,
-          });
+        const {
+          data: { teammates },
+        } = await sendRequest({
+          method: 'PUT',
+          url: `/workspaces/${currentWorkspace.id}`,
+          data: members,
+        });
 
-          // loop through each teamate returned from the server
-          // which are the teammates added.
-          teammates.forEach((teammate: Teammate) => {
-            // dispatch action to add new teammate
-            dispatch(addTeammate(teammate));
-          });
-        }
+        // loop through each teamate returned from the server
+        // which are the teammates added.
+        teammates.forEach((teammate: Teammate) => {
+          // dispatch action to add new teammate
+          dispatch(addTeammate(teammate));
+        });
+        // close the modal
+        dispatch(closeInvitePeopleModal());
       } catch (err) {
         // eslint-disable-next-line
-        console.log('InvitePeopleForm handleSubmit error: ', { err });
+        // console.log('InvitePeopleForm handleSubmit error: ', err);
+        if ((err as any).response?.status === 400) {
+          const updatedErrors: string[] = [];
+          (err as any).response?.data.invalidUsernames.forEach(
+            (username: string) => {
+              updatedErrors.push(`${username} not found.`);
+            }
+          );
+          setErrors(updatedErrors);
+        } else {
+          setErrors((err as any).message);
+        }
+      } finally {
         setIsSubmitting(false);
       }
     }
   };
 
   const hideInput = (e: SyntheticEvent) => {
-    if (usernames.length > 1) {
-      const usernameId = Number(
-        e.currentTarget.getAttribute('data-usernameid')
-      );
-      // find the correct username from the state
-      const usernameToDismiss = usernames.find(
-        (u: Username) => u.id === usernameId
-      );
-      // make sure it isn't rendered
-      // as the user has choosen to remove it
-      usernameToDismiss!.visible = false;
-
-      setUsernames([...usernames]);
+    const visibleInputs = Array.from(users.values()).map(
+      ({ isVisible }) => isVisible
+    );
+    if (visibleInputs.length > 1) {
+      const id = e.currentTarget.getAttribute('data-usernameid');
+      setUsers(prev => {
+        const updatedUsers = new Map(prev);
+        const updateUser = updatedUsers.get(id as string);
+        updateUser!.isVisible = false;
+        return updatedUsers;
+      });
     }
   };
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const id = Number(e.target.name.split('-')[1]);
+    const { name, value } = e.target;
+    const id = name.split('-')[1];
 
-    setValues({
-      ...values,
-      [`username-${id}`]: e.target.value,
+    setUsers(prev => {
+      const newUsers = new Map(prev);
+      newUsers.set(id, { isVisible: true, value });
+
+      return newUsers;
     });
   };
 
   useEffect(() => {
-    const { length } = Object.values(values);
-    inputRefs.current = inputRefs.current.slice(0, length);
+    inputRefs.current = inputRefs.current.slice(0, users.size);
 
     // Using setTimeout here to focus the initial input.
     setTimeout(() => {
-      inputRefs.current[length - 1]!.focus();
+      inputRefs.current[users.size - 1]!.focus();
     }, 0);
-  }, [values]);
+  }, [users.size]);
 
   return (
     <div className="invite-people-form">
@@ -164,37 +168,41 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
         Invite people who are part of your team.
       </Text>
 
+      {/* Render api response error messages. */}
+      {errors && errors.length > 0 && (
+        <div role="alert" className="invite-people-form__error">
+          <Dialog content={errors} failure />
+        </div>
+      )}
+
       <Form onSubmit={handleSubmit}>
         <Form.Group>
-          {usernames.map(
-            (u: Username, index: number) =>
-              u.visible && (
-                <div
-                  key={`${u.key}--${u.id}`}
-                  className="invite-people-form__group"
-                >
+          {Array.from(users).map(
+            ([key, value], index) =>
+              value.isVisible && (
+                <div className="invite-people-form__group" key={key}>
                   <Form.Input
-                    inputId={`username-${u.id}`}
+                    inputId={`username-${key}`}
                     label="Username"
                     onChange={handleChange}
                     ref={(el: HTMLInputElement) => {
                       inputRefs.current[index] = el;
                     }}
                     type="text"
-                    value={values[`username-${u.id}`]}
+                    value={value.value}
                   />
 
                   <Button
                     className="invite-people-form__delete-button"
                     color="transparent"
-                    customAttribute={{ usernameId: `${u.id}` }}
+                    customAttribute={{ usernameId: `${key}` }}
                     onClick={hideInput}
                     /* NOTE: NO NOT REMOVE
-                             Historically, button element was designed primarily
-                             to submit forms. So, browsers treat type="submit" as fallback
-                             when it's omitted or invalid.
-                             OMITTING IT CAUSES THE FORM TO SUBMIT AND CLOSES THE MODAL.
-                   */
+                               Historically, button element was designed primarily
+                               to submit forms. So, browsers treat type="submit" as fallback
+                               when it's omitted or invalid.
+                               OMITTING IT CAUSES THE FORM TO SUBMIT AND CLOSES THE MODAL.
+                     */
                     type="button"
                   >
                     <Icon
@@ -212,27 +220,23 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
           className="invite-people-form__add-input-button"
           color="transparent"
           onClick={() => {
-            setUsernames([
-              ...usernames,
-              {
-                id: usernames.length + 1,
-                key: Math.random() * (usernames.length + 100),
-                visible: true,
-              },
-            ]);
-            setValues({
-              ...values,
-              [`username-${usernames.length + 1}`]: '',
+            setUsers(prev => {
+              const newUsers = new Map(prev);
+              newUsers.set(String(users.size + 1), {
+                isVisible: true,
+                value: '',
+              });
+              return newUsers;
             });
           }}
           /* NOTE: NO NOT REMOVE
-                   Historically, button element was designed primarily
-                   to submit forms. So, browsers treat type="submit" as fallback
-                   when it's omitted or invalid.
-                   OMITTING IT CAUSES THE FORM TO SUBMIT INSTEAD OF ADDING A
-                   NEW INPUT FIELD.
-                   Fixes: Uncaught TypeError: can't access property "focus", inputRefs.current[(length - 1)] is null  
-          */
+                     Historically, button element was designed primarily
+                     to submit forms. So, browsers treat type="submit" as fallback
+                     when it's omitted or invalid.
+                     OMITTING IT CAUSES THE FORM TO SUBMIT INSTEAD OF ADDING A
+                     NEW INPUT FIELD.
+                     Fixes: Uncaught TypeError: can't access property "focus", inputRefs.current[(length - 1)] is null
+            */
           type="button"
         >
           <Icon
@@ -249,7 +253,7 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
           New members will automatically join public channels.
         </Text>
 
-        <Button type="submit">
+        <Button disabled={isSubmitting || !areFieldsValid} type="submit">
           {isSubmitting ? (
             <Icon color="white" isLoading size="sm" type="spinner" />
           ) : (

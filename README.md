@@ -47,7 +47,7 @@ This repo will hold the front-end code for stack which is a minuature slack clon
 4. install dependencies with
    `cd server` and `npm install`
 
-5. run the tests
+5. run the tests (start a separate Redis instance `redis-server --port 6380`)
 
    - jest
 
