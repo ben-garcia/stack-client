@@ -3,13 +3,24 @@
 .invite-people-form {
   width: 100%;
 
+
   &__sub-header {
     color: $color-dark-grey;
+    margin-left: 0.6rem;
+  }
+
+  &__error {
+    margin-left: 0.6rem;
   }
 
   &__group {
+    max-height: 210px;
+    overflow-y: scroll;
+  }
+
+  &__inner {
     display: flex;
-    width: 100%;
+    width: 96%;
   }
 
   &__delete-button {
@@ -55,7 +66,7 @@
 
   &__message {
     align-self: flex-start;
-    margin: 0.5rem 0;
+    margin: 0.5rem 0 0.5rem 0.6rem;
     color: $color-dark-grey;
   }
 }

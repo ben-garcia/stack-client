@@ -170,17 +170,17 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
 
       {/* Render api response error messages. */}
       {errors && errors.length > 0 && (
-        <div role="alert" className="invite-people-form__error">
+        <div role="alert" className="invite-people-orm__error">
           <Dialog content={errors} failure />
         </div>
       )}
 
       <Form onSubmit={handleSubmit}>
-        <Form.Group>
+        <Form.Group className="invite-people-form__group">
           {Array.from(users).map(
             ([key, value], index) =>
               value.isVisible && (
-                <div className="invite-people-form__group" key={key}>
+                <div className="invite-people-form__inner" key={key}>
                   <Form.Input
                     inputId={`username-${key}`}
                     label="Username"
