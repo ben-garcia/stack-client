@@ -74,18 +74,25 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
       return;
     }
 
-    const members = Array.from(users.values()).map(({ value }) => value);
+    // Data to send to the server.
+    // Given that users map includes the usernames from the deleted inputs.
+    // So, filter them out.
+    const members = Array.from(users.values()).filter(({isVisible}) => isVisible).map(({ value }) => value);
 
     if (user.username === 'stackguest' || user.username === 'stacktestuser') {
-      // loop through the usernames
+      // Test accounts don't modify the database.
+      // Update the Redux store with the new teammates.
       Array.from(users).forEach(([_, { value: username }]) => {
-        const teammate = {
-          id: Math.random(),
-          username,
-        };
-        // add to the store
-        dispatch(addTeammate(teammate));
+        dispatch(
+          addTeammate({
+            id: Math.random(),
+            username,
+          })
+        );
       });
+      setIsSubmitting(false);
+      dispatch(closeInvitePeopleModal());
+      return;
     } else {
       try {
         const {
@@ -116,7 +123,8 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
           );
           setErrors(updatedErrors);
         } else {
-          setErrors((err as any).message);
+          const message = (err as any)?.message || 'Something went wrong. Please try again.';
+          setErrors([message]);
         }
       } finally {
         setIsSubmitting(false);
