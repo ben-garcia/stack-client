@@ -1,5 +1,8 @@
 {
   "settings": {
+    "react": {
+      "version": "16.12.0"
+    },
     "import/resolver": {
       "node": {
         "extensions": [".tsx", ".ts"]
@@ -13,9 +16,7 @@
   },
   "extends": [
     "plugin:react/recommended",
-    "airbnb",
-    "prettier/@typescript-eslint",
-    "plugin:prettier/recommended"
+    "prettier"
   ],
   "globals": {
     "Atomics": "readonly",
@@ -29,9 +30,13 @@
     "ecmaVersion": 2018,
     "sourceType": "module"
   },
-  "plugins": ["react", "@typescript-eslint"],
+  "plugins": [
+    "react",
+    "@typescript-eslint"
+  ],
   "rules": {
     "react/jsx-filename-extension": 0,
+    "react/display-name": 0,
     "import/no-extraneous-dependencies": 0,
     "import/no-unresolved": 0,
     "jsx-a11y/control-has-associated-label": 0,
