@@ -57,8 +57,8 @@ const ViewWrapper: FC<ViewWrapperProps> = ({ className = '' }) => {
   const activeMessageCount = isChannelView
     ? channelMessages.list.length
     : isTeammateView
-    ? directMessages.list.length
-    : 0;
+      ? directMessages.list.length
+      : 0;
 
   return (
     <main className={classesToAdd} id="main-content" tabIndex={-1}>

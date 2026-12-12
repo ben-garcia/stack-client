@@ -2,14 +2,7 @@ import React from 'react';
 
 export interface ButtonProps {
   ariaCurrent?:
-    | boolean
-    | 'time'
-    | 'false'
-    | 'true'
-    | 'page'
-    | 'step'
-    | 'location'
-    | 'date';
+    boolean | 'time' | 'false' | 'true' | 'page' | 'step' | 'location' | 'date';
   ariaControls?: string;
   ariaExpanded?: boolean;
   ariaDescribedBy?: string;

@@ -32,6 +32,4 @@ interface UpdateChannelDescription {
 }
 
 export type ChannelActionTypes =
-  | GetCurrentChannel
-  | UpdateChannelTopic
-  | UpdateChannelDescription;
+  GetCurrentChannel | UpdateChannelTopic | UpdateChannelDescription;

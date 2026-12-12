@@ -72,7 +72,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      // eslint-disable-next-line jsx-a11y/role-supports-aria-props
       <button
         {...props}
         aria-controls={ariaControls}

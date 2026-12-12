@@ -23,6 +23,4 @@ interface ViewportIsDesktop {
 }
 
 export type ViewportActionTypes =
-  | ViewportIsPhone
-  | ViewportIsTablet
-  | ViewportIsDesktop;
+  ViewportIsPhone | ViewportIsTablet | ViewportIsDesktop;

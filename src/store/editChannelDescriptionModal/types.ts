@@ -14,5 +14,4 @@ interface CloseEditChannelDescriptionModal {
 }
 
 export type EditChannelDescriptionModalActionTypes =
-  | OpenEditChannelDescriptionModal
-  | CloseEditChannelDescriptionModal;
+  OpenEditChannelDescriptionModal | CloseEditChannelDescriptionModal;

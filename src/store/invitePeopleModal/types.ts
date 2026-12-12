@@ -14,5 +14,4 @@ interface CloseInvitePeopleModal {
 }
 
 export type InvitePeopleModalActionTypes =
-  | OpenInvitePeopleModal
-  | CloseInvitePeopleModal;
+  OpenInvitePeopleModal | CloseInvitePeopleModal;

@@ -22,6 +22,4 @@ interface CloseChannelDetails {
 }
 
 export type ChannelDetailsActionTypes =
-  | OpenChannelDetails
-  | OpenChannelDetailsWithMembers
-  | CloseChannelDetails;
+  OpenChannelDetails | OpenChannelDetailsWithMembers | CloseChannelDetails;
