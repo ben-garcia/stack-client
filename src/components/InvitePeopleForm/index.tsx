@@ -77,7 +77,9 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
     // Data to send to the server.
     // Given that users map includes the usernames from the deleted inputs.
     // So, filter them out.
-    const members = Array.from(users.values()).filter(({isVisible}) => isVisible).map(({ value }) => value);
+    const members = Array.from(users.values())
+      .filter(({ isVisible }) => isVisible)
+      .map(({ value }) => value);
 
     if (user.username === 'stackguest' || user.username === 'stacktestuser') {
       // Test accounts don't modify the database.
@@ -123,7 +125,8 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
           );
           setErrors(updatedErrors);
         } else {
-          const message = (err as any)?.message || 'Something went wrong. Please try again.';
+          const message =
+            (err as any)?.message || 'Something went wrong. Please try again.';
           setErrors([message]);
         }
       } finally {
