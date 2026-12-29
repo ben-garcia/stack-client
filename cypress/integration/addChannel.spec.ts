@@ -39,8 +39,7 @@ describe('Add channel', () => {
         'name',
         'description',
         'topic',
-        'private',
-        'updatedAt'
+        'private'
       );
     });
 

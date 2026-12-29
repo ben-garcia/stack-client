@@ -42,11 +42,15 @@ describe('Login', () => {
 
     cy.get('.icon--loading').should('be.visible');
 
-    cy.get('@submit').should(() => {
-      expect(localStorage.getItem('user')).to.matches(
-        /(?=.*id)(?=.*createdAt)(?=.*email)(?=.*updatedAt)(?=.*username)/
-      );
-    });
+    cy.window()
+      .its('localStorage')
+      .invoke('getItem', 'user')
+      .should('not.be.null')
+      .then(userInLocalStorage => {
+        const user = JSON.parse(userInLocalStorage as string);
+        expect(user).to.be.an('object');
+        expect(user).to.have.all.keys('id', 'email', 'username', 'createdAt');
+      });
 
     cy.url().should('include', '/dashboard');
     cy.getCookie('stackSessionId').should('exist');

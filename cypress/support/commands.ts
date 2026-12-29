@@ -69,11 +69,9 @@ Cypress.Commands.add('addTeammate', teammateUsername => {
     localStorage.getItem('currentWorkspace') as any
   );
   cy.request({
-    method: 'PUT',
+    method: 'PATCH',
     url: `localhost:8080/api/workspaces/${workspaceInLocalStorage.id}`,
-    body: {
-      'username-1': teammateUsername,
-    },
+    body: [teammateUsername],
   }).then(res => {
     localStorage.setItem('currentTeammate', JSON.stringify(res.body));
   });

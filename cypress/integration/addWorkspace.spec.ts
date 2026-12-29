@@ -43,7 +43,7 @@ describe('Add workspace', () => {
     cy.should(($el: any) => {
       expect($el.find('.icon--loading')).to.have.lengthOf(1);
       expect(localStorage.getItem('currentWorkspace')).to.matches(
-        /(?=.*id)(?=.*createdAt)(?=.*name)(?=.*updatedAt)/
+        /(?=.*id)(?=.*createdAt)(?=.*name)/
       );
     });
     cy.get('button.workspace-list__item').should('exist');
