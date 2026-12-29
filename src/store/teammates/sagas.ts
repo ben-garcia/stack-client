@@ -29,11 +29,9 @@ function* GetAllCurrentWorkspaceTeammates() {
     if (teammates.length < 13) {
       teammates.forEach((t: Teammate, i: number) => {
         if (currentUserId === t.id) {
-          // the user will have purple
-          // eslint-disable-next-line
+          // the current user will have purple
           t.color = 'purple';
         } else {
-          // eslint-disable-next-line
           t.color = userColors[i];
         }
       });
@@ -41,7 +39,6 @@ function* GetAllCurrentWorkspaceTeammates() {
     // dispatch the action
     yield put(receivedWorkspaceTeammates(teammates));
   } catch (e) {
-    // eslint-disable-next-line
     // console.log('getWorkspaceMembers saga error: ', e);
     // dispatch an error
     yield put(receivedWorkspaceTeammatesError((e as any).message));

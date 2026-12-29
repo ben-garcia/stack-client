@@ -114,7 +114,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
       // ONLY when the store has been updated with the current workspace id
       // dispatch action to get all current workspace's channels
       dispatch(requestWorkspaceChannels());
-      // ONLY when the store has been pudated with the curent workspace id
+      // ONLY when the store has been updated with the current workspace id
       // dispatch action to get all current workpace's teammates
       dispatch(requestWorkspaceTeammates());
     }
@@ -134,7 +134,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
 
   // make sure that workspace teammates have been received
   useEffect(() => {
-    if (!hasReloaded.current && teammates.length > 0) return;
+    if (hasReloaded.current && teammates.length > 0) return;
 
     // dispatch action to get the current channel's members
     dispatch(requestChannelMembers());
