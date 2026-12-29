@@ -35,7 +35,7 @@ const EditChannelDescription: FC<EditChannelDescriptionProps> = ({
         dispatch(closeEditChannelDescriptionModal());
       } else {
         await sendRequest({
-          method: 'PUT',
+          method: 'PATCH',
           url: `/channels/${currentChannel.id}`,
           data: { description },
         });

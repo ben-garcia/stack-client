@@ -35,7 +35,7 @@ const EditChannelTopic: React.FC<EditChannelTopicProps> = ({
         dispatch(closeEditChannelTopicModal());
       } else {
         await sendRequest({
-          method: 'PUT',
+          method: 'PATCH',
           url: `/channels/${currentChannel.id}`,
           data: { topic },
         });

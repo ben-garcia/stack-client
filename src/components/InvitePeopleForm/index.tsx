@@ -98,7 +98,7 @@ const InvitePeopleForm: FC<InvitePeopleFormProps> = ({
         const {
           data: { teammates },
         } = await sendRequest({
-          method: 'PUT',
+          method: 'PATCH',
           url: `/workspaces/${currentWorkspace.id}`,
           data: members,
         });

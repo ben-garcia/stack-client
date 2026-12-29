@@ -63,7 +63,7 @@ const AddPeople: FC<AddPeopleProps> = ({ modalId = undefined }) => {
       } else {
         // send request to the server
         await sendRequest({
-          method: 'PUT',
+          method: 'PATCH',
           url: `/channels/${currentChannelId}`,
           data: { members: usernames },
         });
